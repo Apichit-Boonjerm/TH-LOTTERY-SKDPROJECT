@@ -242,9 +242,9 @@ select{width:100%;min-height:46px;font-size:16px}
   <div id="t5" hidden><div class="card" id="hist"><h2>ประวัติการซื้อ</h2><div class="sub">เก็บใบที่ซื้อแยกตามงวด พร้อมผลถูกรางวัลและกำไร/ขาดทุน</div><div id="hsum"></div><div id="hlist"></div><div class="pager pgb" id="hpg" hidden></div></div>
   <div class="card" id="cmp"><h2>เทียบกับคนอื่น</h2><div class="sub">เลือกไฟล์สำรอง (.json) ของเพื่อนมาเทียบกับประวัติของเรา ดูอย่างเดียว ไม่ทับข้อมูลเรา และไม่เก็บไว้ ปิดหน้าเว็บแล้วหาย · นับเฉพาะงวดที่ออกผลแล้ว ใบ 6 หลักคิดเงิน N3 นับเฉพาะถูก/ไม่ถูก</div><div style="display:flex;gap:.5rem;margin:.6rem 0"><button id="cmpb" class="sbtn">เลือกไฟล์</button><button id="cmpc" class="sbtn" hidden>ล้างที่เทียบ</button><input id="cmpf" type="file" accept=".json,application/json" multiple hidden></div><div id="cmpo" style="overflow-x:auto"></div></div></div>
   <div id="t3" hidden><div class="cwrap"><nav id="cnav" class="card" aria-label="หัวข้อ"></nav><div id="cmain">
+  <div class="card" id="astc"><h2 id="asth" role="button" tabindex="0" aria-expanded="true" style="cursor:pointer;display:flex;justify-content:space-between">ดวงดาว &amp; เลขศาสตร์ <span id="astx">▾</span></h2><div id="astb"><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><label class="sub">วันเกิด (พิมพ์ตัวเลข 8 ตัว เช่น 21032533 · พ.ศ. หรือ ค.ศ. ก็ได้) <input type="text" id="bd" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป" autocomplete="off" style="width:9rem"></label><div id="asto"></div></div></div>
   <div class="card" id="cprob"><h2>ใส่เลข เพื่อประเมินโอกาสออก</h2><div class="sub">คำนวณโอกาสตามโครงสร้างรางวัลต่อ 1 งวด และย้อนทดสอบกับงวดในอดีตตามตัวกรองปัจจุบัน</div>
     <div id="cn" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div id="cout"></div></div>
-  <div class="card" id="astc"><h2>ดวงดาว &amp; เลขศาสตร์</h2><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><label class="sub">วันเกิด (พิมพ์ตัวเลข 8 ตัว เช่น 21032533 · พ.ศ. หรือ ค.ศ. ก็ได้) <input type="text" id="bd" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป" autocomplete="off" style="width:9rem"></label><div id="asto"></div></div>
   </div></div></div>
   <div class="note">สลากกินแบ่งเป็นการสุ่ม แต่ละงวดไม่ขึ้นกับงวดก่อนหน้า เลขที่ "ออกบ่อย" หรือ "หายไปนาน" ไม่ได้ทำให้งวดหน้ามีโอกาสออกมากขึ้นหรือน้อยลง หน้านี้มีไว้ดูข้อมูลเชิงสถิติเท่านั้น ไม่ใช่การทำนาย</div>
 </main>
@@ -519,6 +519,9 @@ $('bd').oninput=()=>{const d=$('bd').value.replace(/\D/g,'').slice(0,8);$('bd').
   if(d.length<8)return;let y=+d.slice(4);if(y>2400)y-=543;const m=+d.slice(2,4),dd=+d.slice(0,2),t=new Date(y,m-1,dd);
   if(y<1900||t>new Date()||t.getMonth()!=m-1||t.getDate()!=dd){$('asto').innerHTML='<div class="sub" style="color:var(--red)">วันเกิดไม่ถูกต้อง</div>';return}
   BD=y+'-'+String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0');try{localStorage.setItem('bd',BD)}catch(e){}astRender()};
+// หัวข้อกดหุบ/ขยายการ์ดได้
+const astTog=()=>{const h=$('astb').hidden=!$('astb').hidden;$('astx').textContent=h?'▸':'▾';$('asth').setAttribute('aria-expanded',!h)};
+$('asth').onclick=astTog;$('asth').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();astTog()}};
 $('bd').onblur=()=>{$('bd').value=bdFmt(BD)};
 // AI ภายนอก (Anthropic Messages API): ใช้คีย์ของผู้ใช้เอง เก็บในเครื่อง ไม่อยู่ในไฟล์สำรอง · ส่งไปเฉพาะสถิติผลรางวัล ไม่ส่งข้อมูลส่วนตัว
 let AK='';try{AK=localStorage.getItem('aik')||''}catch(e){}
@@ -547,7 +550,7 @@ function aiRender(){if(!all.length||!nd)return;
   $('rndo').innerHTML=pickHtml(aiR);
   astRender()}
 // เมนูซ้ายของหน้าคำนวณ: สร้างจากหัวข้อ h2 ของการ์ดในหน้า กดแล้วเลื่อนไปหัวข้อนั้น
-$('cnav').innerHTML=[...document.querySelectorAll('#cmain>.card')].map(c=>`<button data-go="${c.id}">${c.querySelector('h2').innerHTML}</button>`).join('');
+$('cnav').innerHTML=[...document.querySelectorAll('#cmain>.card')].map(c=>`<button data-go="${c.id}">${c.querySelector('h2').innerHTML.replace(/<span.*<\/span>/,'')}</button>`).join('');
 $('cnav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;$(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#cnav button').forEach(x=>x.classList.toggle('on',x==b))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc,#xa1,#xa2')){hAdd(nd.date,b.dataset.add);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓';return}
   const q=e.target.closest('[data-ai]');if(q&&!q.disabled)return aiClick(q);
