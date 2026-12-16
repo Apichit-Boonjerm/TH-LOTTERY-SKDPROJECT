@@ -310,15 +310,17 @@ const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+Stri
 // ตารางงวด: วันที่ 1 และ 16 ของเดือน (ย้อน 2 เดือน ถึงล่วงหน้า 3 เดือน) ปรับวันออกจริงได้ในแท็บตั้งค่า (S.shift)
 function sched(){const t=new Date(),L=[];for(let i=-2;i<=3;i++)for(const d of[1,16]){const k=iso(new Date(t.getFullYear(),t.getMonth()+i,d));L.push({k,a:(S.shift||{})[k]||k})}return L.sort((p,q)=>p.a<q.a?-1:p.a>q.a?1:0)}
 function nextDraw(){const T=iso(new Date()),L=sched();return{date:(L.find(x=>x.a>=T)||L[L.length-1]).a}}
-function reco(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate();
+function reco(){reco0();$('aic').hidden=buy!='0'} // การ์ด AI โชว์เฉพาะตอนกด "ยังไม่ได้ซื้อ"
+function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate();
   // งวดล่าสุด (1 หรือ 16 ที่ผ่านมาแล้วหรือเป็นวันนี้) · ถ้าวันนี้เป็นวันออกรางวัลก็ใช้งวดของวันนี้
   const T=iso(t),a=(sched().filter(x=>x.a<=T).pop()||sched()[0]).a,nx=new Date(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8)),isToday=a==T;
   $('rnext').textContent=(isToday?'งวดวันนี้ · ':'งวดล่าสุด · ')+nx.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   // วันออกรางวัลหลัง 14:00 ปิดรับ: เปลี่ยนปุ่มเป็น "หมดเวลาซื้อ"
   const closed=t>=new Date(nx.getFullYear(),nx.getMonth(),nx.getDate(),+S.close.slice(0,2),+S.close.slice(3,5)),bx=document.querySelector('.rbt');
-  if(closed){buy=null;bx.innerHTML='<button class="cl" disabled>หมดเวลาซื้อ</button>'} // ปิดรับแล้วยังแสดงสถิติของงวดถัดไป
-  if(!closed&&!bx.querySelector('[data-b]'))bx.innerHTML='<button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button>';
+  if(closed){buy=null;bx.innerHTML='<button class="cl" disabled>หมดเวลาซื้อ</button>';$('rout').innerHTML='';return}
+  if(!bx.querySelector('[data-b]'))bx.innerHTML='<button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button>';
   document.querySelectorAll('.rbt button').forEach(b=>b.classList.toggle('on',b.dataset.b===buy));
+  if(buy==null)return $('rout').innerHTML='';
   if(buy=='1')return $('rout').innerHTML='<div class="rg">ซื้อแล้ว ขอให้โชคดี กลับมาตรวจผลหลังวันออกรางวัล</div><div class="rw">ซื้อเท่าที่เสียได้ ผลแต่ละงวดไม่เกี่ยวกับงวดก่อน</div>';
   const cnt=L=>{const a=new Map(),b=new Map();L.forEach(x=>{a.set(x.last2,(a.get(x.last2)||0)+1);[...x.front3,...x.back3].forEach(k=>b.set(k,(b.get(k)||0)+1))});return[a,b]};
   const tp=(m,f)=>[...m].filter(([k])=>!f||!dimK(k)).sort((p,q)=>q[1]-p[1]||(p[0]<q[0]?-1:1)).slice(0,3);
@@ -334,7 +336,7 @@ function reco(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate(
     if(df||dt)C.push(['ช่วงวันที่',L=>L.filter(x=>(!df||x.date>=df)&&(!dt||x.date<=dt))]);
     if(nn)C.push(['ช่วง '+nn+' งวดล่าสุด',L=>L.slice(0,nn)]);
     if(patSel)C.push(['รูปแบบ '+patSel,L=>L,1]);
-  }else{const nu=closed&&nd?new Date(nd.date+'T00:00'):nx;C.push(['วันที่ '+nu.getDate()+' ('+(nu.getDate()%2?'คี่':'คู่')+')',L=>L.filter(x=>+x.date.slice(8)==nu.getDate())])}
+  }else C.push(['วันที่ '+nx.getDate()+' ('+(nx.getDate()%2?'คี่':'คู่')+')',L=>L.filter(x=>+x.date.slice(8)==nx.getDate())]);
   let q=C.length,R,a2,b2,pf;
   for(;;q--){R=C.slice(0,q).reduce((L,c)=>c[1](L),all);[a2,b2]=cnt(R);pf=C.slice(0,q).some(c=>c[2]);
     if(q==0||(tp(a2,pf).length>=3&&tp(b2,pf).length>=3))break}
