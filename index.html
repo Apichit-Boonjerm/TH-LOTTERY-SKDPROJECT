@@ -188,6 +188,8 @@ select{width:100%;min-height:46px;font-size:16px}
   <div id="t0">
   <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div class="rsec" id="aic"><h3>AI เลือกจากสถิติย้อนหลัง</h3><div class="sub">คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม</div><div id="rout"></div></div>
   <div class="rsec" id="rndc"><h3>AI สุ่มเลข</h3><div class="sub">สุ่มจริงในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย</div><div id="rndo"></div></div>
+  <div class="rsec" id="xa1"><h3>AI ภายนอก · วิเคราะห์สถิติย้อนหลัง</h3><div class="sub">ส่งสถิติผลรางวัลไปให้ Claude (Anthropic) ผ่านคีย์ของคุณ มีค่าใช้จ่ายตามการใช้งาน · ไม่ใช่การทำนาย</div><div id="xa1o"><button class="sbtn" data-ai="stat" data-o="xa1o">ถาม AI</button></div></div>
+  <div class="rsec" id="xa2"><h3>AI ภายนอก · สุ่มเลข</h3><div class="sub">ส่งสถิติผลรางวัลไปให้ Claude (Anthropic) ผ่านคีย์ของคุณ มีค่าใช้จ่ายตามการใช้งาน · ไม่ใช่การทำนาย</div><div id="xa2o"><button class="sbtn" data-ai="rand" data-o="xa2o">ถาม AI</button></div></div>
   </div>
   <div class="card" id="chk"><h2>ตรวจรางวัล</h2><div class="sub" id="cksub">ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ</div><div class="tablist ckm"><button data-m="6" class="on">สลาก 6 หลัก</button><button data-m="3">N3 · 3 หลัก</button></div><div class="ckrow"><div id="ckb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><button id="ckadd" aria-label="เพิ่มเลขนี้เป็นแท็บ" title="เก็บเลขนี้ (Enter)">+</button></div><div class="ck"><select id="ckd" aria-label="งวด"></select></div></div>
   <div class="card" id="ckbuy"><div class="ckhd"><h2>รายการที่ซื้อ</h2><div class="pager" id="ckbg" hidden><span id="ckbi"></span><button id="ckbp" aria-label="หน้าก่อนหน้า">◀</button><button id="ckbn" aria-label="หน้าถัดไป">▶</button></div><label class="ckpv">ยอดรวมที่จ่าย <input id="ckpr" type="number" inputmode="numeric" min="0" placeholder="80" aria-label="ยอดรวมที่จ่าย"> บาท <small>เว้นว่าง = คิดใบละ 80 บาท · ใส่ยอดรวมจริงถ้าซื้อแพงกว่า ระบบหารเฉลี่ยราคาต่อใบให้</small></label></div><div id="ckt"></div><div class="ckar" id="ckarw" hidden><label>งวดของใบเหล่านี้ <input type="date" id="ckad"></label><button id="ckarc" class="sbtn">บันทึกเข้าประวัติ</button><small>เว้นวันที่ว่าง = งวดที่เลือกตรวจด้านบน · ใส่วันที่ถ้าซื้อไว้ล่วงหน้าก่อนผลออก</small></div></div>
@@ -230,6 +232,7 @@ select{width:100%;min-height:46px;font-size:16px}
     <div class="srow"><div><b>โหมดสี</b><small>เลือกชุดสีของทั้งเว็บ รวมแถบแท็บ</small></div><select id="sth"><optgroup label="มืด"><option value="dark">มืด (ค่าเริ่มต้น)</option><option value="gold">ดำ-ทอง</option><option value="mono">ดำ-ขาว</option></optgroup><optgroup label="สว่าง"><option value="light">สว่าง (ค่าเริ่มต้น)</option><option value="l-orange">สว่าง · ส้ม</option><option value="l-mono">สว่าง · ขาว-ดำ</option></optgroup></select></div>
     <div class="srow"><div><b>ราคาสลาก 6 หลักต่อใบ (เริ่มต้น)</b><small>ใช้คำนวณยอดจ่ายในรายการที่ซื้อ เมื่อไม่ได้ใส่ยอดรวมเอง</small></div><span><input id="ssp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>ราคา N3 ต่อใบ</b><small>ใช้แสดงยอดรวมของใบ N3 (ไม่รวมในยอดจ่ายของสลาก 6 หลัก)</small></div><span><input id="snp" type="number" inputmode="numeric" min="0"> บาท</span></div>
+    <div class="srow"><div><b>คีย์ AI (Anthropic)</b><small>ใช้กับการ์ด "AI ภายนอก" ใส่คีย์ของคุณเอง เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง · อย่าใช้บนเครื่องที่คนอื่นใช้ร่วม และควรตั้งวงเงินที่ฝั่งผู้ให้บริการ</small></div><span><input id="sak" type="password" autocomplete="off" placeholder="sk-ant-…" style="width:11rem"></span></div>
     <div class="srow"><div><b>เวลาปิดรับซื้อ</b><small>ในวันออกรางวัล หลังเวลานี้ปุ่มจะเป็น "หมดเวลาซื้อ"</small></div><span><input id="ssh" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาปิดรับซื้อ 24 ชั่วโมง"> น.</span></div>
     <div class="srow"><div><b>คืนค่าเริ่มต้น</b><small>ราคา 80 บาท · N3 20 บาท · ปิดรับซื้อ 14:00 · โหมดมืด (ไม่ลบใบที่ซื้อ)</small></div><button id="srst" class="sbtn">คืนค่า</button></div>
   </div>
@@ -310,7 +313,7 @@ const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+Stri
 // ตารางงวด: วันที่ 1 และ 16 ของเดือน (ย้อน 2 เดือน ถึงล่วงหน้า 3 เดือน) ปรับวันออกจริงได้ในแท็บตั้งค่า (S.shift)
 function sched(){const t=new Date(),L=[];for(let i=-2;i<=3;i++)for(const d of[1,16]){const k=iso(new Date(t.getFullYear(),t.getMonth()+i,d));L.push({k,a:(S.shift||{})[k]||k})}return L.sort((p,q)=>p.a<q.a?-1:p.a>q.a?1:0)}
 function nextDraw(){const T=iso(new Date()),L=sched();return{date:(L.find(x=>x.a>=T)||L[L.length-1]).a}}
-function reco(){reco0();$('aic').hidden=$('rndc').hidden=buy!='0'} // การ์ด AI โชว์เฉพาะตอนกด "ยังไม่ได้ซื้อ"
+function reco(){reco0();$('aic').hidden=$('rndc').hidden=$('xa1').hidden=$('xa2').hidden=buy!='0'} // การ์ด AI โชว์เฉพาะตอนกด "ยังไม่ได้ซื้อ"
 function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate();
   // งวดล่าสุด (1 หรือ 16 ที่ผ่านมาแล้วหรือเป็นวันนี้) · ถ้าวันนี้เป็นวันออกรางวัลก็ใช้งวดของวันนี้
   const T=iso(t),a=(sched().filter(x=>x.a<=T).pop()||sched()[0]).a,nx=new Date(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8)),isToday=a==T;
@@ -464,8 +467,9 @@ function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1
 $('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
 $('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
 $('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
-function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
+function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sak').value=AK;$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
 $('sth').onchange=()=>setTheme($('sth').value);
+$('sak').onchange=()=>{AK=$('sak').value.trim();try{localStorage.setItem('aik',AK)}catch(e){}};
 $('snm').oninput=()=>{S.name=$('snm').value.trim().slice(0,30);sSave()};
 $('snp').oninput=()=>{S.n3p=Math.max(0,+$('snp').value||0);sSave();ckTabs();hRender()};
 $('ssp').oninput=()=>{S.price=Math.max(0,+$('ssp').value||0);sSave();ckTabs()};
@@ -509,15 +513,35 @@ function astRender(){const o=$('asto');$('bd').value=BD;if(!/^\d{4}-\d{2}-\d{2}$
   const dg=[];for(let i=0;i<6;i++){h=(Math.imul(h,1664525)+1013904223)>>>0;dg.push((h>>>16)%10)}dg[5]=lp;const n=dg.join('');
   o.innerHTML=`<div class="sub">ราศี${z} · เกิดวัน${DAYS[new Date(BD+'T00:00').getDay()][1]} · เลขชีวิต ${lp}</div><div class="pk">${n}</div><div class="sub">เลขประจำงวด ${th(nd.date)} ของคุณ (ผสมวันเกิดกับวันที่งวด ใช้เลขชีวิตเป็นหลักท้าย)</div><div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`}
 $('bd').onchange=()=>{BD=$('bd').value;try{localStorage.setItem('bd',BD)}catch(e){}astRender()};
+// AI ภายนอก (Anthropic Messages API): ใช้คีย์ของผู้ใช้เอง เก็บในเครื่อง ไม่อยู่ในไฟล์สำรอง · ส่งไปเฉพาะสถิติผลรางวัล ไม่ส่งข้อมูลส่วนตัว
+let AK='';try{AK=localStorage.getItem('aik')||''}catch(e){}
+// รูปแบบ: เลขท้าย 2 ตัว 3 ชุด · เลขท้าย 3 ตัว 3 ชุด (เก็บเป็น N3 ได้) · เลข 6 หลัก 1 ชุด
+const pickHtml=x=>`<div class="rg">2 ตัวท้าย</div><div class="rbt2">${x.d2.map(n=>`<span class="sbtn">${n}</span>`).join('')}</div><div class="rg">3 ตัวท้าย (กดเก็บเป็น N3)</div><div class="rbt2">${x.d3.map(n=>`<button class="sbtn" data-add="${n}">${n}</button>`).join('')}</div><div class="rg">6 หลัก</div><div class="pk">${x.n6}</div>${x.why?`<div class="sub">${esc(x.why)}</div>`:''}<div class="rbt2"><button class="sbtn" data-add="${x.n6}">เก็บเลข 6 หลักนี้</button></div>`;
+const AIM='claude-haiku-5-5',AIP={
+  stat:r=>'ผลรางวัลที่ 1 และเลขท้าย 2 ตัวของสลากกินแบ่งรัฐบาลไทยย้อนหลัง (ใหม่→เก่า):\n'+r+'\nช่วยเลือกเลขท้าย 2 ตัว 3 ชุด เลขท้าย 3 ตัว 3 ชุด และเลข 6 หลัก 1 ชุด โดยอ้างอิงรูปแบบจากสถิติข้างบน พร้อมเหตุผลสั้น ๆ 1-2 ประโยคภาษาไทย (เพื่อความบันเทิง ผลแต่ละงวดเป็นอิสระ) ตอบเป็น JSON อย่างเดียว: {"d2":["..","..",".."],"d3":["...","...","..."],"n6":"เลข 6 หลัก","why":"เหตุผล"}',
+  rand:()=>'สุ่มเลขท้าย 2 ตัว 3 ชุด เลขท้าย 3 ตัว 3 ชุด และเลข 6 หลัก 1 ชุดสำหรับซื้อสลากกินแบ่งรัฐบาลไทย แบบสุ่มสร้างสรรค์ ไม่ต้องอิงสถิติ พร้อมคำอวยพรสั้น ๆ 1 ประโยคภาษาไทย ตอบเป็น JSON อย่างเดียว: {"d2":["..","..",".."],"d3":["...","...","..."],"n6":"เลข 6 หลัก","why":"ข้อความ"}'};
+async function aiAsk(mode){
+  if(!AK)throw new Error('ยังไม่ได้ใส่คีย์ AI ที่ ตั้งค่า > ตั้งค่าระบบ');
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':AK,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:AIM,max_tokens:400,messages:[{role:'user',content:AIP[mode](all.slice(0,60).map(d=>d.date+' '+d.first+' ท้าย2='+d.last2).join('\n'))}]})});
+  if(!r.ok)throw new Error('AI ตอบกลับผิดพลาด ('+r.status+')');
+  const j=await r.json(),m=(j.content||[]).map(c=>c.text||'').join('').match(/\{[\s\S]*\}/);
+  const o=m&&JSON.parse(m[0]);if(!o||!/^\d{6}$/.test(String(o.n6)))throw new Error('AI ตอบรูปแบบที่อ่านไม่ได้ ลองกดใหม่');
+  const pk=(a,l)=>(Array.isArray(a)?a:[]).map(String).filter(v=>new RegExp('^\\d{'+l+'}$').test(v)).slice(0,3);
+  const d2=pk(o.d2,2),d3=pk(o.d3,3);if(!d2.length||!d3.length)throw new Error('AI ตอบรูปแบบที่อ่านไม่ได้ ลองกดใหม่');
+  return{d2,d3,n6:String(o.n6),why:String(o.why||'').slice(0,200)}}
+async function aiClick(b){const o=$(b.dataset.o);b.disabled=true;b.textContent='กำลังถาม AI…';
+  try{const x=await aiAsk(b.dataset.ai);o.innerHTML=pickHtml(x)+`<div class="rbt2"><button class="sbtn" data-ai="${b.dataset.ai}" data-o="${b.dataset.o}">ถามใหม่</button></div>`}
+  catch(e){o.innerHTML=`<div class="sub" style="color:var(--red)">${esc(e.message||'เรียก AI ไม่สำเร็จ (ตรวจคีย์/เครือข่าย)')}</div><div class="rbt2"><button class="sbtn" data-ai="${b.dataset.ai}" data-o="${b.dataset.o}">ลองใหม่</button></div>`}}
 // การ์ดเลขแนะนำ: ① AI จากสถิติ = บล็อก "ออกบ่อยที่สุด / เข้าเงื่อนไข" ใน reco() ② สุ่ม · เก็บลงประวัติของงวดที่กำลังจะออก
 const rnd10=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return[...a].map(x=>x%10).join('')};
-let aiR=rnd10();
+const rs=(n,k)=>{const q=new Set();while(q.size<k)q.add(rnd10().slice(0,n));return[...q]},rndSet=()=>({d2:rs(2,3),d3:rs(3,3),n6:rnd10(),why:''});let aiR=rndSet();
 function aiRender(){if(!all.length||!nd)return;
-  const box=(id,n,extra)=>$(id).innerHTML=`<div class="pk">${n}</div>${extra}<div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`;
-  box('rndo',aiR,'<div class="rbt2"><button class="sbtn" id="rndb">สุ่มใหม่</button></div>');
+  $('rndo').innerHTML=pickHtml(aiR)+'<div class="rbt2"><button class="sbtn" id="rndb">สุ่มใหม่</button></div>';
   astRender()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc')){hAdd(nd.date,b.dataset.add);b.textContent='เก็บแล้ว ✓';return}
-  if(e.target.id=='rndb'){aiR=rnd10();aiRender()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc,#xa1,#xa2')){hAdd(nd.date,b.dataset.add);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓';return}
+  const q=e.target.closest('[data-ai]');if(q&&!q.disabled)return aiClick(q);
+  if(e.target.id=='rndb'){aiR=rndSet();aiRender()}});
 // เทียบกับไฟล์ของคนอื่น: อ่านอย่างเดียว เก็บในหน่วยความจำ ไม่แตะ HL/ckL/localStorage
 let CMP=[];const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function hStats(hl){const by={};all.forEach(d=>by[d.date]=d);const o={n:0,t:0,w:0,p:0,won:0,a:0,aw:0};
