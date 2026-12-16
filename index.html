@@ -186,8 +186,7 @@ select{width:100%;min-height:46px;font-size:16px}
   <div class="toptabs" role="tablist"><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t2">สรุปการออก</button><button role="tab" data-tt="t3">การคำนวณ</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
   <div id="t0">
-  <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div id="rout"></div>
-  <div class="rsec" id="aic"><h3>AI เลือกจากสถิติย้อนหลัง</h3><div class="sub">คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม <span id="aiw"></span></div><div id="aio"></div></div>
+  <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div class="rsec" id="aic"><h3>AI เลือกจากสถิติย้อนหลัง</h3><div class="sub">คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม</div><div id="rout"></div></div>
   <div class="rsec" id="rndc"><h3>สุ่มเลข</h3><div id="rndo"></div></div>
   <div class="rsec" id="astc"><h3>ดวงดาว &amp; เลขศาสตร์</h3><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><label class="sub">วันเกิด (ค.ศ.) <input type="date" id="bd"></label><div id="asto"></div></div>
   </div>
@@ -317,10 +316,9 @@ function reco(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate(
   $('rnext').textContent=(isToday?'งวดวันนี้ · ':'งวดล่าสุด · ')+nx.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   // วันออกรางวัลหลัง 14:00 ปิดรับ: เปลี่ยนปุ่มเป็น "หมดเวลาซื้อ"
   const closed=t>=new Date(nx.getFullYear(),nx.getMonth(),nx.getDate(),+S.close.slice(0,2),+S.close.slice(3,5)),bx=document.querySelector('.rbt');
-  if(closed){buy=null;bx.innerHTML='<button class="cl" disabled>หมดเวลาซื้อ</button>';$('rout').innerHTML='';return}
-  if(!bx.querySelector('[data-b]'))bx.innerHTML='<button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button>';
+  if(closed){buy=null;bx.innerHTML='<button class="cl" disabled>หมดเวลาซื้อ</button>'} // ปิดรับแล้วยังแสดงสถิติของงวดถัดไป
+  if(!closed&&!bx.querySelector('[data-b]'))bx.innerHTML='<button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button>';
   document.querySelectorAll('.rbt button').forEach(b=>b.classList.toggle('on',b.dataset.b===buy));
-  if(buy==null)return $('rout').innerHTML='';
   if(buy=='1')return $('rout').innerHTML='<div class="rg">ซื้อแล้ว ขอให้โชคดี กลับมาตรวจผลหลังวันออกรางวัล</div><div class="rw">ซื้อเท่าที่เสียได้ ผลแต่ละงวดไม่เกี่ยวกับงวดก่อน</div>';
   const cnt=L=>{const a=new Map(),b=new Map();L.forEach(x=>{a.set(x.last2,(a.get(x.last2)||0)+1);[...x.front3,...x.back3].forEach(k=>b.set(k,(b.get(k)||0)+1))});return[a,b]};
   const tp=(m,f)=>[...m].filter(([k])=>!f||!dimK(k)).sort((p,q)=>q[1]-p[1]||(p[0]<q[0]?-1:1)).slice(0,3);
@@ -336,7 +334,7 @@ function reco(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate(
     if(df||dt)C.push(['ช่วงวันที่',L=>L.filter(x=>(!df||x.date>=df)&&(!dt||x.date<=dt))]);
     if(nn)C.push(['ช่วง '+nn+' งวดล่าสุด',L=>L.slice(0,nn)]);
     if(patSel)C.push(['รูปแบบ '+patSel,L=>L,1]);
-  }else C.push(['วันที่ '+nx.getDate()+' ('+(nx.getDate()%2?'คี่':'คู่')+')',L=>L.filter(x=>+x.date.slice(8)==nx.getDate())]);
+  }else{const nu=closed&&nd?new Date(nd.date+'T00:00'):nx;C.push(['วันที่ '+nu.getDate()+' ('+(nu.getDate()%2?'คี่':'คู่')+')',L=>L.filter(x=>+x.date.slice(8)==nu.getDate())])}
   let q=C.length,R,a2,b2,pf;
   for(;;q--){R=C.slice(0,q).reduce((L,c)=>c[1](L),all);[a2,b2]=cnt(R);pf=C.slice(0,q).some(c=>c[2]);
     if(q==0||(tp(a2,pf).length>=3&&tp(b2,pf).length>=3))break}
@@ -509,17 +507,13 @@ function astRender(){const o=$('asto');$('bd').value=BD;if(!/^\d{4}-\d{2}-\d{2}$
   const dg=[];for(let i=0;i<6;i++){h=(Math.imul(h,1664525)+1013904223)>>>0;dg.push((h>>>16)%10)}dg[5]=lp;const n=dg.join('');
   o.innerHTML=`<div class="sub">ราศี${z} · เกิดวัน${DAYS[new Date(BD+'T00:00').getDay()][1]} · เลขชีวิต ${lp}</div><div class="pk">${n}</div><div class="sub">เลขประจำงวด ${th(nd.date)} ของคุณ (ผสมวันเกิดกับวันที่งวด ใช้เลขชีวิตเป็นหลักท้าย)</div><div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`}
 $('bd').onchange=()=>{BD=$('bd').value;try{localStorage.setItem('bd',BD)}catch(e){}astRender()};
-// การ์ดเลขแนะนำ: ① จากสถิติย้อนหลัง (หลักละตัวที่ออกบ่อยสุดของรางวัลที่ 1) ② สุ่ม · เก็บลงประวัติของงวดที่กำลังจะออก
+// การ์ดเลขแนะนำ: ① AI จากสถิติ = บล็อก "ออกบ่อยที่สุด / เข้าเงื่อนไข" ใน reco() ② สุ่ม · เก็บลงประวัติของงวดที่กำลังจะออก
 const rnd10=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return[...a].map(x=>x%10).join('')};
 let aiR=rnd10();
 function aiRender(){if(!all.length||!nd)return;
-  const c=Array.from({length:6},()=>Array(10).fill(0));all.forEach(d=>[...d.first].forEach((x,i)=>c[i][+x]++));
-  const top=c.map(r=>r.indexOf(Math.max(...r))),n6=top.join(''),pc=c.map((r,i)=>(r[top[i]]/all.length*100).toFixed(0)+'%').join(' · ');
-  const l2=new Map();all.forEach(d=>l2.set(d.last2,(l2.get(d.last2)||0)+1));const [t2,v2]=[...l2].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1))[0];
   const box=(id,n,extra)=>$(id).innerHTML=`<div class="pk">${n}</div>${extra}<div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`;
-  box('aio',n6,`<div class="sub">หลักละตัวที่ออกบ่อยสุดจาก ${all.length} งวด (${pc}) · เลขท้าย 2 ตัวที่ออกบ่อยสุด ${t2} (${v2} ครั้ง)</div>`);
   box('rndo',aiR,'<div class="sub">สุ่มใหม่ทุกครั้งที่กด ไม่เกี่ยวกับสถิติ</div><div class="rbt2"><button class="sbtn" id="rndb">สุ่มใหม่</button></div>');
-  $('aiw').textContent='งวดที่เก็บลง: '+th(nd.date);astRender()}
+  astRender()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#aic,#rndc,#astc')){hAdd(nd.date,b.dataset.add);b.textContent='เก็บแล้ว ✓';return}
   if(e.target.id=='rndb'){aiR=rnd10();aiRender()}});
 // เทียบกับไฟล์ของคนอื่น: อ่านอย่างเดียว เก็บในหน่วยความจำ ไม่แตะ HL/ckL/localStorage
