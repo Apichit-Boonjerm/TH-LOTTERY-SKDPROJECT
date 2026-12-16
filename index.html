@@ -244,7 +244,7 @@ select{width:100%;min-height:46px;font-size:16px}
   <div id="t3" hidden><div class="cwrap"><nav id="cnav" class="card" aria-label="หัวข้อ"></nav><div id="cmain">
   <div class="card" id="cprob"><h2>ใส่เลข เพื่อประเมินโอกาสออก</h2><div class="sub">คำนวณโอกาสตามโครงสร้างรางวัลต่อ 1 งวด และย้อนทดสอบกับงวดในอดีตตามตัวกรองปัจจุบัน</div>
     <div id="cn" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div id="cout"></div></div>
-  <div class="card" id="astc"><h2>ดวงดาว &amp; เลขศาสตร์</h2><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><label class="sub">วันเกิด (ค.ศ.) <input type="date" id="bd"></label><div id="asto"></div></div>
+  <div class="card" id="astc"><h2>ดวงดาว &amp; เลขศาสตร์</h2><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><label class="sub">วันเกิด (พิมพ์ตัวเลข 8 ตัว เช่น 21032533 · พ.ศ. หรือ ค.ศ. ก็ได้) <input type="text" id="bd" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป" autocomplete="off" style="width:9rem"></label><div id="asto"></div></div>
   </div></div></div>
   <div class="note">สลากกินแบ่งเป็นการสุ่ม แต่ละงวดไม่ขึ้นกับงวดก่อนหน้า เลขที่ "ออกบ่อย" หรือ "หายไปนาน" ไม่ได้ทำให้งวดหน้ามีโอกาสออกมากขึ้นหรือน้อยลง หน้านี้มีไว้ดูข้อมูลเชิงสถิติเท่านั้น ไม่ใช่การทำนาย</div>
 </main>
@@ -507,13 +507,19 @@ const hSave=()=>{try{localStorage.setItem('hist',JSON.stringify(HL))}catch(e){}}
 // ศาสตร์ดวงดาว/เลขศาสตร์ (เพื่อความบันเทิง): ราศี + วันเกิด + เลขชีวิต จากวันเกิด → เลขประจำงวดที่ไม่ซ้ำกันในแต่ละงวด · วันเกิดเก็บในเครื่องเท่านั้น ไม่อยู่ในไฟล์สำรอง
 let BD='';try{BD=localStorage.getItem('bd')||''}catch(e){}
 const ZOD=[[1,20,'กุมภ์'],[2,19,'มีน'],[3,21,'เมษ'],[4,20,'พฤษภ'],[5,21,'เมถุน'],[6,21,'กรกฎ'],[7,23,'สิงห์'],[8,23,'กันย์'],[9,23,'ตุลย์'],[10,23,'พิจิก'],[11,22,'ธนู'],[12,22,'มังกร']];
-function astRender(){const o=$('asto');$('bd').value=BD;if(!/^\d{4}-\d{2}-\d{2}$/.test(BD)||!nd)return o.innerHTML='<div class="sub">ใส่วันเกิดเพื่อดูราศี เลขชีวิต และเลขประจำงวด</div>';
+const bdFmt=i=>/^\d{4}-\d{2}-\d{2}$/.test(i)?i.slice(8)+'/'+i.slice(5,7)+'/'+(+i.slice(0,4)+543):'';
+function astRender(){const o=$('asto');if(document.activeElement!=$('bd'))$('bd').value=bdFmt(BD);if(!/^\d{4}-\d{2}-\d{2}$/.test(BD)||!nd)return o.innerHTML='<div class="sub">ใส่วันเกิดเพื่อดูราศี เลขชีวิต และเลขประจำงวด</div>';
   const [y,m,d]=BD.split('-').map(Number);let z='มังกร';ZOD.forEach(([zm,zd,n])=>{if(m>zm||m==zm&&d>=zd)z=n});
   let lp=[...BD.replace(/\D/g,'')].reduce((a,c)=>a+ +c,0);while(lp>9)lp=[...String(lp)].reduce((a,c)=>a+ +c,0);
   let h=2166136261;for(const c of BD+nd.date)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
   const dg=[];for(let i=0;i<6;i++){h=(Math.imul(h,1664525)+1013904223)>>>0;dg.push((h>>>16)%10)}dg[5]=lp;const n=dg.join('');
   o.innerHTML=`<div class="sub">ราศี${z} · เกิดวัน${DAYS[new Date(BD+'T00:00').getDay()][1]} · เลขชีวิต ${lp}</div><div class="pk">${n}</div><div class="sub">เลขประจำงวด ${th(nd.date)} ของคุณ (ผสมวันเกิดกับวันที่งวด ใช้เลขชีวิตเป็นหลักท้าย)</div><div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`}
-$('bd').onchange=()=>{BD=$('bd').value;try{localStorage.setItem('bd',BD)}catch(e){}astRender()};
+// พิมพ์เลขล้วน ใส่ / ให้เอง · ปี > 2400 ถือเป็น พ.ศ.
+$('bd').oninput=()=>{const d=$('bd').value.replace(/\D/g,'').slice(0,8);$('bd').value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d;
+  if(d.length<8)return;let y=+d.slice(4);if(y>2400)y-=543;const m=+d.slice(2,4),dd=+d.slice(0,2),t=new Date(y,m-1,dd);
+  if(y<1900||t>new Date()||t.getMonth()!=m-1||t.getDate()!=dd){$('asto').innerHTML='<div class="sub" style="color:var(--red)">วันเกิดไม่ถูกต้อง</div>';return}
+  BD=y+'-'+String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0');try{localStorage.setItem('bd',BD)}catch(e){}astRender()};
+$('bd').onblur=()=>{$('bd').value=bdFmt(BD)};
 // AI ภายนอก (Anthropic Messages API): ใช้คีย์ของผู้ใช้เอง เก็บในเครื่อง ไม่อยู่ในไฟล์สำรอง · ส่งไปเฉพาะสถิติผลรางวัล ไม่ส่งข้อมูลส่วนตัว
 let AK='';try{AK=localStorage.getItem('aik')||''}catch(e){}
 // รูปแบบ: เลขท้าย 2 ตัว 3 ชุด · เลขท้าย 3 ตัว 3 ชุด (เก็บเป็น N3 ได้) · เลข 6 หลัก 1 ชุด
