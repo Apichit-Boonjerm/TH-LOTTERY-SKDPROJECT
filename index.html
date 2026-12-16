@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สถิติสลากกินแบ่งรัฐบาล</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700&display=swap" rel="stylesheet">
+<style>a{color:var(--lnk)}:root{color-scheme:dark}:is([data-theme=light],[data-theme^=l-]){color-scheme:light}
+:root{--red:#ff4d6d;--gold:#3ddc84;--gr:61,220,132;--on:#032111;--bdbg:#ff3b30;--bdtx:#fff;--navy:#f4f4f4;--bg:#060b16;--card:#0d1526;--line:#1b2840;--mute:#8393ad;--hbg:#060b16;--inp:#091020;--nbg:#131d33;--ntx:#cfcfcf;--lnk:#fff;--sh:#000a}
+[data-theme=gold]{--gold:#e6b450;--gr:230,180,80;--on:#1a1200;--bg:#0a0a0a;--card:#141414;--line:#2a2a2a;--mute:#9a9a92;--hbg:#0a0a0a;--inp:#0f0f0f;--nbg:#1d1d1d}
+[data-theme=mono]{--gold:#f4f4f4;--gr:244,244,244;--on:#0a0a0a;--bg:#0a0a0a;--card:#131313;--line:#262626;--mute:#8a8a8a;--hbg:#0a0a0a;--inp:#0e0e0e;--nbg:#1c1c1c}
+[data-theme=light]{--red:#c8102e;--gold:#15803d;--gr:22,163,74;--on:#fff;--bdbg:#ff3b30;--bdtx:#fff;--navy:#0a0a0a;--bg:#f3f0e8;--card:#fbf9f4;--line:#e4dfd2;--mute:#77736a;--hbg:#0a0a0a;--inp:#fbf9f4;--nbg:#ece8dd;--ntx:#333;--lnk:#000;--sh:#0000000f}
+[data-theme=l-orange]{--red:#c8102e;--gold:#c2410c;--gr:194,65,12;--on:#fff;--bdbg:#ff3b30;--bdtx:#fff;--navy:#0a0a0a;--bg:#f5efe5;--card:#fbf7f0;--line:#ebdfce;--mute:#80705c;--hbg:#1a0f07;--inp:#fbf7f0;--nbg:#f0e8da;--ntx:#333;--lnk:#000;--sh:#0000000f}
+[data-theme=l-mono]{--red:#c8102e;--gold:#111111;--gr:17,17,17;--on:#fff;--bdbg:#ff3b30;--bdtx:#fff;--navy:#0a0a0a;--bg:#f2f1ee;--card:#faf9f7;--line:#e1dfda;--mute:#76746f;--hbg:#0a0a0a;--inp:#faf9f7;--nbg:#ebe9e5;--ntx:#333;--lnk:#000;--sh:#0000000f}
+*{box-sizing:border-box}
+body{margin:0;transition:background .2s;font-family:Prompt,system-ui,sans-serif;background:var(--bg);color:var(--navy)}
+header{position:relative;background:var(--hbg);border-bottom:1px solid var(--line);color:#fff;text-align:center;padding:2rem 1rem 4.5rem}
+header h1{margin:0;font-size:clamp(1.5rem,5vw,2.2rem)}header p{margin:.3rem 0 0;opacity:.8}
+main{position:relative;z-index:1;max-width:1100px;margin:-3rem auto 2rem;padding:0 1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1rem;box-shadow:0 6px 24px var(--sh)}
+h2{margin:0 0 .2rem;font-size:1.1rem}.sub{font-size:.8rem;color:var(--mute);margin-bottom:.8rem}
+select{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--navy);padding:.5rem .8rem}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-top:.8rem;text-align:center}
+.kpi b{display:block;font-size:1.7rem;color:var(--gold)}.kpi span{font-size:.75rem;color:var(--mute)}
+.heat{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.heat div{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(.6rem,2vw,.85rem);line-height:1.1;font-weight:500}
+.heat small{font-size:.65em;opacity:.8}
+.rbt{display:flex;gap:.6rem;margin:.8rem 0}.rbt button{flex:1;padding:.7rem;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--navy);font:600 .95rem Prompt,sans-serif;cursor:pointer}
+.rbt button.cl{background:var(--nbg);color:var(--mute);cursor:not-allowed;border-color:var(--line)}.rbt button:hover{border-color:var(--gold)}.rbt button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}.rbt button[data-b="0"].on{background:#ff3b30;border-color:#ff3b30;color:#fff}.rbt button[data-b="0"]:hover{border-color:#ff3b30}
+.rg{margin:.7rem 0 .3rem;font-size:.8rem;color:var(--mute)}.rn{display:flex;gap:.4rem}.rn span{flex:1;text-align:center}.rn small b{color:var(--gold)}.rn span{background:var(--nbg);border:1px solid var(--line);border-radius:12px;padding:.4rem .6rem;font-weight:700;font-size:1.3rem;letter-spacing:.08em}.rn small{display:block;font-size:.62rem;font-weight:400;color:var(--mute);letter-spacing:0;text-align:center}
+.rcol{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.rcol>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem}@media(max-width:700px){.rcol{grid-template-columns:1fr}}
+.rw{margin-top:.9rem;font-size:.78rem;color:var(--mute);line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.bar{display:flex;align-items:center;gap:.5rem;margin:.25rem 0;font-size:.85rem}
+.bar i{display:block;height:.9rem;border-radius:5px;background:linear-gradient(90deg,var(--mute),var(--red))}
+.bar b{min-width:2.6rem;font-variant-numeric:tabular-nums}.bar em{font-style:normal;color:var(--mute)}
+.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem .8rem}
+.pos>div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.col{display:flex;align-items:flex-end;gap:2px;height:70px;width:100%}
+.col i{flex:1;background:linear-gradient(0deg,var(--mute),var(--gold));border-radius:3px 3px 0 0;opacity:.85}
+.lbl{display:flex;gap:2px;width:100%;font-size:.6rem;color:var(--mute)}.lbl span{flex:1;text-align:center}
+.note{font-size:.8rem;background:var(--nbg);color:var(--ntx);border-left:4px solid var(--gold);padding:.7rem 1rem;border-radius:8px}
+.ptabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 0}
+.ptabs button{flex:1;min-width:2.6rem;padding:.45rem .3rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 .8rem Prompt,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.ptabs button.ar{flex:none;min-width:2.4rem;color:var(--navy)}.ptabs button:disabled{opacity:.3;cursor:default}
+.ptabs button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
+:is([data-theme=light],[data-theme^=l-]) .ptabs button.ar{flex:none;min-width:2.4rem;color:var(--navy)}.ptabs button:disabled{opacity:.3;cursor:default}
+.ptabs button.on{color:#fff}
+[hidden]{display:none!important}
+.layout{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:1rem;align-items:start;margin-bottom:1rem}
+.layout>.card{margin-bottom:0}.sidecol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:stretch}.sidecol .card{display:flex;flex-direction:column}.sidecol .tablist{flex:1}.lcol{display:flex;flex-direction:column;gap:1rem;align-self:start;min-width:0}.lcol .card{margin-bottom:0}.sidecol .card{margin-bottom:0}
+.side h2{font-size:.95rem}.side .sub{margin-bottom:.6rem}
+.tablist{display:flex;flex-direction:row;gap:.5rem}
+.tablist button{flex:1;padding:.7rem 0;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--navy);font:700 1.3rem Prompt,sans-serif;cursor:pointer;line-height:1}
+.tablist button small{display:block;font-size:.7rem;font-weight:500;margin-top:.2rem}
+.tablist button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
+#days{display:flex;flex-direction:column;gap:.4rem}
+#days button{display:flex;align-items:center;gap:.6rem;width:100%;padding:.25rem .7rem .25rem .25rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--navy);font:500 .85rem Prompt,sans-serif;cursor:pointer;text-align:left}
+#days button i{position:relative;font-style:normal;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#111;font-weight:700;font-size:.75rem}
+#days button:hover{border-color:var(--gold)}
+#days button.on{border-color:var(--gold);background:rgba(var(--gr),.15)}
+
+.bd{position:absolute;top:-.35rem;right:-.55rem;min-width:1.1rem;height:1.1rem;padding:0 .18rem;border-radius:999px;display:grid;place-items:center;font-style:normal;font-size:.65rem;font-weight:700;line-height:1;background:var(--bdbg);color:var(--bdtx);border:2px solid var(--card);box-sizing:border-box;font-variant-numeric:tabular-nums;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+#dayinfo{margin-top:.7rem;min-height:2.6em;font-size:.85rem;font-weight:700;color:var(--gold)}
+:is([data-theme=light],[data-theme^=l-]) .tablist button.on
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidecol{grid-template-columns:1fr}
+.tablist{flex-direction:row}.tablist button{flex:1}
+#days{flex-direction:row;flex-wrap:wrap;justify-content:space-between}#days button{width:auto;padding:.2rem;gap:0}#days button span{display:none}}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.pager{display:flex;gap:.5rem;align-items:center}.pgb{justify-content:center;gap:.4rem;margin-top:.8rem}.pager.pgb{gap:.2rem}.pager.pgb button{width:1.1rem;height:1.1rem;font-size:.5rem;font-weight:500;padding:0;color:var(--mute);border-color:transparent;line-height:1}.pager.pgb button[data-d]{font-size:.4rem}.pager.pgb button.on{font-weight:700;background:var(--gold);border-color:var(--gold);color:var(--on)}
+.pager button{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);font-size:1rem;cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.pager button:disabled{opacity:.3;cursor:default}
+.rr{display:grid;grid-template-columns:minmax(10rem,1.3fr) auto 1fr;gap:.6rem 1.2rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line)}
+.rd{font-weight:500;font-size:.9rem}.rd small{display:block;color:var(--mute);font-size:.72rem}
+.r1{font-size:1.5rem;font-weight:700;letter-spacing:.15rem;color:var(--red);font-variant-numeric:tabular-nums}
+.rc{display:flex;flex-wrap:wrap;gap:.4rem}
+.rc span{background:var(--line);border-radius:8px;padding:.15rem .6rem;font-size:.8rem;color:var(--mute)}.rc b{color:var(--navy);margin-left:.2rem;font-variant-numeric:tabular-nums}
+.heat div,#h3 div{position:relative;cursor:pointer;transition:transform .1s}.heat div:hover,#h3 div:hover{transform:scale(1.08);z-index:3}
+.heat div.sel,#h3 div.sel{outline:3px solid var(--red);outline-offset:1px;position:relative;z-index:1}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(23rem,92vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 40px #0009;z-index:20;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto;padding:1.4rem 1.2rem}
+#drawer.open{transform:none}
+#dclose{position:absolute;top:.8rem;right:.8rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);cursor:pointer}
+.dn{font-size:3.2rem;font-weight:700;color:var(--gold);line-height:1;letter-spacing:.1rem}
+.dh{margin:1.2rem 0 .5rem;font-size:.85rem;color:var(--mute);font-weight:500}
+.dw{display:flex;align-items:center;gap:.5rem;margin:.25rem 0;font-size:.85rem}.dw span{width:4.6rem;flex:none}
+.dw i{display:block;height:.8rem;border-radius:5px;background:linear-gradient(90deg,var(--mute),var(--gold));min-width:2px}.dw b{font-variant-numeric:tabular-nums}.dw.z{opacity:.4}
+.dwk{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;text-align:center}
+.dc i{position:relative;font-style:normal;width:2.4rem;height:2.4rem;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#111;font-weight:700;font-size:.8rem}
+.dc small{display:block;margin-top:.3rem;font-size:.65rem;color:var(--mute)}.dc.z i{background:var(--line);color:var(--mute)}.dc.z{opacity:.7}
+.dk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.1rem;margin:.6rem 0}
+.dp{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
+.dp span{background:var(--gold);color:var(--on);font-weight:700;font-size:1.3rem;padding:.35rem 1.1rem;border-radius:999px}
+.dm{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}.dm span{background:var(--line);border-radius:8px;padding:.2rem .7rem;font-size:.85rem;font-weight:500}
+:is([data-theme=light],[data-theme^=l-]) .dp span{color:#fff}
+.dd{font-size:1rem;font-weight:500}.df{margin-top:.3rem;font-size:.8rem;color:var(--mute)}.df b{color:var(--red);letter-spacing:.1rem;margin-left:.3rem}
+.dl{display:flex;justify-content:space-between;gap:.5rem;padding:.45rem 0;border-top:1px solid var(--line);font-size:.85rem}.dl small{color:var(--mute)}
+.fl{display:flex;gap:.8rem 1rem;flex-wrap:wrap;align-items:flex-end}
+.fl label{flex:1;min-width:10rem;display:flex;flex-direction:column;gap:.35rem;font-size:.85rem}
+input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--navy);padding:.5rem .8rem;width:100%;min-height:2.6rem}
+#dclr{font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--navy);padding:.5rem 1rem;min-height:2.6rem;cursor:pointer}
+#dclr:hover{border-color:var(--gold);color:var(--gold)}
+#dom,#par{display:flex;flex-wrap:wrap;gap:.6rem .5rem}
+#dom button,#par button{position:relative;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);font:700 .85rem Prompt,sans-serif;cursor:pointer}
+#dom button:hover,#par button:hover{border-color:var(--gold)}
+#dom button.on,#par button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
+:is([data-theme=light],[data-theme^=l-]) #dom button.on,:is([data-theme=light],[data-theme^=l-]) #par button.on{color:#fff}
+.toptabs{display:flex;gap:.3rem;margin:0;padding:0;position:sticky;top:0;z-index:9}.toptabs.stuck{background:var(--hbg);box-shadow:0 1px 0 var(--line)}
+.toptabs button{flex:0 1 9.5rem;min-width:0;white-space:nowrap;padding:.75rem .3rem;border-radius:16px 16px 0 0;border:1px solid #ffffff30;border-bottom:0;background:#0006;color:#ffffffd0;font:600 1rem Prompt,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.toptabs button:hover{background:#0009}
+.toptabs button.on{position:relative;z-index:2;margin-bottom:-1px;background:var(--card);border-color:var(--line);color:var(--gold)}
+.toptabs+.card,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child{border-top-left-radius:0}
+#sum:not([hidden]),#sum[hidden]~#t0>.card:first-child,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child,#sum[hidden]~#t4>.card:first-child,#sum[hidden]~#t5>.card:first-child,#t1 .layout>:first-child>.card:first-child{border-top:0;border-top-left-radius:0}
+#sum .kpi{margin-top:0}
+#filter{position:fixed;right:1rem;top:6rem;width:15.5rem;max-height:calc(100vh - 7rem);overflow:auto;z-index:10;padding:.9rem;margin:0;box-shadow:0 8px 30px var(--sh)}
+#ftog{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--navy);font:700 1rem Prompt,sans-serif;cursor:pointer;padding:0}
+#fcnt:not(:empty){background:var(--bdbg);color:var(--bdtx);border-radius:999px;padding:.1rem .5rem;font-size:.7rem;margin-left:.3rem}
+#filter.col #fbody{display:none}#filter.col #ftog span:last-child{transform:rotate(-90deg)}
+#filter .fl{flex-direction:column;align-items:stretch;margin-top:.8rem}#filter .fl label{flex:none;min-width:0}
+@media(min-width:901px){:root{--T:min(1140px,calc(100vw - 2rem))}
+main{margin:-3rem 0 2rem calc((100vw - var(--T))/2);width:calc(var(--T) - 17rem);max-width:none}
+#filter{right:auto;left:calc((100vw - var(--T))/2 + var(--T) - 15.5rem)}body.wide main{width:calc(var(--T) + 1rem)}}
+@media(max-width:900px){#filter{top:auto;bottom:1rem;right:.6rem;width:min(18rem,calc(100% - 1.2rem));max-height:70vh}}
+@media(max-width:900px){#filter:not(.col){inset:0;width:auto;max-height:none;height:100dvh;border-radius:0;border:0;z-index:50;padding:0 1rem 1.5rem}#filter:not(.col) #ftog{position:sticky;top:0;z-index:1;background:var(--card);padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.1rem}#filter:not(.col) #ftog>span:last-child{font-size:0}#filter:not(.col) #ftog>span:last-child::after{content:'✕';font-size:1.3rem;display:inline-block;padding:.4rem .6rem;border:1px solid var(--line);border-radius:50%;line-height:1}}
+.dgs{display:flex;justify-content:center;gap:.5rem;margin:.8rem 0 .2rem}
+#t3>.card>h2,#t3>.card>.sub,#t3 .cbig{text-align:center}
+.dg{width:3.4rem;height:4.2rem;font:700 2rem Prompt,sans-serif;text-align:center;border-radius:12px;border:2px solid var(--line);background:var(--inp);color:var(--navy);padding:0;caret-color:var(--gold)}
+.dg:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gr),.25)}
+.dg:not(:placeholder-shown){border-color:var(--gold)}
+@media(max-width:600px){.dgs{gap:.3rem}.dg{width:calc((100% - 1.5rem)/6);height:3.6rem;font-size:1.6rem}}
+.cbig{margin:1.2rem 0 .4rem;font-size:.85rem;color:var(--mute)}.cbig b{display:block;font-size:2.4rem;color:var(--gold);line-height:1.1}
+.ct{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.9rem}
+.ct th{font-weight:500;color:var(--mute);font-size:.75rem;text-align:right;padding:.4rem .5rem;border-bottom:1px solid var(--line)}.ct th:first-child,.ct td:first-child{text-align:left}
+.ct td{text-align:right;padding:.55rem .5rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ct td small{display:block;color:var(--mute);font-size:.7rem}.ct tr.hit td:first-child{color:var(--gold);font-weight:700}
+.ct td.h{color:var(--gold);font-weight:700}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.ph select{flex:none;width:auto;max-width:13rem;margin-top:.1rem}
+@media(max-width:600px){.ph{flex-direction:column}.ph select{max-width:none;width:100%}}
+#pat{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .4rem}.pgl{grid-column:1/-1;font-size:.7rem;color:var(--mute);margin-top:.2rem}
+#pat button{position:relative;padding:.4rem .2rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--navy);font:600 .72rem Prompt,sans-serif;cursor:pointer;white-space:nowrap}
+#pat button:hover{border-color:var(--gold)}#pat button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
+:is([data-theme=light],[data-theme^=l-]) #pat button.on{color:#fff}
+.heat div.dim{opacity:.16}
+header h1{font-weight:500;letter-spacing:.06em}
+h2{letter-spacing:.02em}
+header{border-bottom:1px solid var(--line)}
+#dqn{font-size:.72rem;line-height:1.4;margin-top:.4rem}.dqw{color:#f5a524;margin-top:.2rem}.dqo{color:var(--gold)}
+.hh{margin:1.2rem 0 .5rem;font-weight:600;font-size:.9rem}.hl{display:grid;gap:.5rem}.hl>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem}
+.hl span{display:flex;gap:.3rem;flex-wrap:wrap}.hl i{font-style:normal;background:var(--gold);color:var(--on);border-radius:999px;padding:.1rem .6rem;font-size:.72rem;font-weight:700}.hl small{flex-basis:100%;color:var(--mute);font-size:.72rem}
+.ck{display:flex;gap:.6rem;margin:.8rem 0;flex-wrap:wrap}#ckd{flex:1;min-width:12rem;padding:.7rem;border-radius:12px;border:1px solid var(--line);background:var(--inp);color:var(--navy);font:500 .9rem Prompt,sans-serif}
+.ckw{font-weight:700;color:var(--gold);font-size:1.1rem;margin-bottom:.4rem}.ckrow{display:flex;align-items:center;justify-content:center;gap:.6rem}.ckrow .dgs{margin:.8rem 0 .2rem}#ckadd{flex:none;width:2.8rem;height:2.8rem;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font:700 1.6rem/1 Prompt,sans-serif;cursor:pointer;padding:0}#ckadd:hover{background:var(--gold);color:var(--on)}
+#ckt{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0}.ckc{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .3rem .25rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--nbg);font:600 .85rem Prompt,sans-serif;letter-spacing:.08em;cursor:pointer}.ckhd{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}.ckhd h2{margin:0;flex:1;min-width:0}.ckhd:not(:has(>.ckpv)){flex-wrap:nowrap}.ckhd:has(>.ckpv) h2{flex:none}.ckhd>.pager{flex:none;font-size:.8rem}.ckpv{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem auto;font-size:.85rem;text-align:right}.ckpv input{width:5rem;padding:.35rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--navy);font:600 .95rem Prompt,sans-serif;text-align:center}.ckpv small{flex-basis:100%;color:var(--mute);font-size:.7rem}
+.ckc .pr{width:auto;padding:0 .5rem;border-radius:999px;font:600 .7rem Prompt,sans-serif;background:var(--bg);border:1px solid var(--line)}.cks{flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}.cks>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;text-align:center}.cks small{display:block;font-size:.68rem;color:var(--mute)}.cks b{font-size:1rem}.cks .g{color:#3ddc84}.cks .r{color:#ff4d6d}:is([data-theme=light],[data-theme^=l-]) .cks .g{color:#15803d}:is([data-theme=light],[data-theme^=l-]) .cks .r{color:#c8102e}
+.ckar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-top:.9rem;font-size:.8rem}.ckar small{flex-basis:100%;color:var(--mute);font-size:.7rem}.ckar input{padding:.3rem .4rem;border-radius:8px;border:1px solid var(--line);background:var(--inp);color:var(--navy);font:500 .8rem Prompt,sans-serif}
+.hi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.5rem 0}.hi .hh{display:flex;justify-content:space-between;align-items:center;gap:.4rem .8rem;flex-wrap:wrap;margin-bottom:.5rem}.hi .hh>b{font-size:.9rem}.hi .g{color:var(--gold)}.hi .r{color:var(--red)}.hi .ckc{margin:.15rem .2rem .15rem 0}.hi .ckc .nm{font-size:.95rem}
+.ckc .nm{font-size:1rem;letter-spacing:.1em}.ckc.w{border-color:#3ddc84}.ckc.n{border-color:#ff4d6d}.ckc.on{box-shadow:0 0 0 2px var(--gold)}.ckh{flex-basis:100%;font-size:.75rem;color:var(--mute)}.ckc button{width:1.3rem;height:1.3rem;border-radius:50%;border:0;background:var(--line);color:var(--navy);cursor:pointer;line-height:1;padding:0}.dot{width:.5rem;height:.5rem;border-radius:50%;background:#ff4d6d}.dot.w{background:#3ddc84}
+.ckp{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.7rem;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.55rem .9rem;margin:.4rem 0;font-size:.85rem}.ckp.ok{border-color:var(--gold)}.ckp small{display:block;font-size:.62rem;color:var(--mute)}.ckp b{font-size:.78rem;min-width:5.5rem;text-align:right}.ckp.ok b{color:var(--gold)}.ckp.no b{color:#ff4d6d}.nm{font:700 1.15rem Prompt,sans-serif;letter-spacing:.12em}.nm i{font-style:normal}.nm .g{color:#3ddc84}.nm .r{color:#ff4d6d}:is([data-theme=light],[data-theme^=l-]) .nm .g{color:#15803d}:is([data-theme=light],[data-theme^=l-]) .nm .r{color:#c8102e}.ckl{color:var(--mute);padding:.4rem 0}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line)}.srow:first-of-type{border-top:0}.srow b{display:block;font-size:.95rem}.srow small{color:var(--mute);font-size:.75rem}
+.srow input,.srow select{padding:.45rem .6rem;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--navy);font:600 .9rem Prompt,sans-serif}.srow input[type=number]{width:5.5rem;text-align:center}
+.sbtn{padding:.5rem 1rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--navy);font:600 .85rem Prompt,sans-serif;cursor:pointer}.sbtn:hover{border-color:#ff4d6d;color:#ff4d6d}
+.stb{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.82rem}.stb th{text-align:left;color:var(--mute);font-weight:500;padding:.3rem .4rem}.stb td{padding:.45rem .4rem;border-top:1px solid var(--line)}.stb tr.past{opacity:.55}.stb input{padding:.3rem .4rem;border-radius:8px;border:1px solid var(--line);background:var(--inp);color:var(--navy);font:500 .8rem Prompt,sans-serif}.stb .mv{color:#f5a524}
+.pw{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:.2rem 0 .4rem}.pw b{color:var(--gold);font-weight:600}
+footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
+@media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px 12px 0 0}
+.ptabs button{min-width:2.2rem;font-size:.8rem}
+header{padding:1.2rem 3.4rem 3.4rem 1rem}
+header h1{font-size:1.35rem}
+main{margin-top:-2.4rem;padding:0 .6rem calc(1rem + env(safe-area-inset-bottom))}
+.card{padding:.9rem;border-radius:14px}
+label{display:flex;flex-direction:column;gap:.35rem;font-size:.85rem}
+select{width:100%;min-height:46px;font-size:16px}
+.kpi{gap:.6rem}.kpi b{font-size:1.5rem}.kpi span{font-size:.72rem}
+.heat{gap:2px}.heat div{border-radius:5px;font-size:.78rem;font-weight:700}.heat small{font-size:.62rem;font-weight:400}
+.bar{font-size:.9rem;margin:.4rem 0}.bar i{height:1rem}
+.pos{grid-template-columns:repeat(3,1fr);gap:.8rem .5rem}.col{height:80px}.lbl{font-size:.65rem}
+.note{font-size:.85rem}
+}
+@media(hover:none){select:active{transform:scale(.96)}}
+</style>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><p id="range" hidden>กำลังโหลด…</p></header>
+<main>
+  <div class="toptabs" role="tablist"><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t2">สรุปการออก</button><button role="tab" data-tt="t3">การคำนวณ</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
+  <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
+  <div id="t0">
+  <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div id="rout"></div></div>
+  <div class="card" id="chk"><h2>ตรวจรางวัล</h2><div class="sub">ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ</div><div class="ckrow"><div id="ckb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><button id="ckadd" aria-label="เพิ่มเลขนี้เป็นแท็บ" title="เก็บเลขนี้ (Enter)">+</button></div><div class="ck"><select id="ckd" aria-label="งวด"></select></div></div>
+  <div class="card" id="ckbuy"><div class="ckhd"><h2>รายการที่ซื้อ</h2><div class="pager" id="ckbg" hidden><span id="ckbi"></span><button id="ckbp" aria-label="หน้าก่อนหน้า">◀</button><button id="ckbn" aria-label="หน้าถัดไป">▶</button></div><label class="ckpv">ยอดรวมที่จ่าย <input id="ckpr" type="number" inputmode="numeric" min="0" placeholder="80" aria-label="ยอดรวมที่จ่าย"> บาท <small>เว้นว่าง = คิดใบละ 80 บาท · ใส่ยอดรวมจริงถ้าซื้อแพงกว่า ระบบหารเฉลี่ยราคาต่อใบให้</small></label></div><div id="ckt"></div><div class="ckar" id="ckarw" hidden><label>งวดของใบเหล่านี้ <input type="date" id="ckad"></label><button id="ckarc" class="sbtn">บันทึกเข้าประวัติ</button><small>เว้นวันที่ว่าง = งวดที่เลือกตรวจด้านบน · ใส่วันที่ถ้าซื้อไว้ล่วงหน้าก่อนผลออก</small></div></div>
+  <div class="card" id="ckres"><div class="ckhd"><h2>รางวัลที่ออก</h2><div class="pager" id="ckpg" hidden><span id="ckpi"></span><button id="ckpp" aria-label="หน้าก่อนหน้า">◀</button><button id="ckpn" aria-label="หน้าถัดไป">▶</button></div></div><div id="ckr" aria-live="polite"></div></div>
+  </div>
+  <div id="t1" hidden><div class="layout">
+  <div class="sidecol"><aside class="card side"><h2>ความถี่</h2><div class="tablist" id="tabrail" role="tablist"><button role="tab" data-t="p2" class="on">2<small>ตัว</small></button><button role="tab" data-t="p3">3<small>ตัว</small></button></div></aside>
+  <aside class="card side"><h2>วันที่ออก</h2><div class="sub">วันที่ของเดือน เลือกได้หลายวัน</div><div id="dom"></div></aside>
+    </div>
+  <div class="lcol">
+  <aside class="card side"><h2>คู่ / คี่</h2><div class="sub">กดรูปแบบเพื่อเน้นในตาราง</div><div id="pat"></div></aside>
+  <aside class="card side wk"><h2>วันที่สลากออก</h2><div class="sub">กดวันเพื่อดูจำนวนครั้ง</div><div id="days"></div><div id="dayinfo" aria-live="polite"></div></aside>
+  </div>
+  <div class="card"><section id="p2"><h2>ความถี่เลขท้าย 2 ตัว (00–99)</h2><div class="sub">สีเข้ม = ออกบ่อย · ป้ายแดงมุมขวาบน = จำนวนครั้ง · กดที่ช่องเพื่อดูรายละเอียด</div><div class="heat" id="heat"></div></section>
+  <section id="p3" hidden><div class="ph"><div><h2>ความถี่เลข 3 ตัว (000–999)</h2><div class="sub">นับจากรางวัลเลข 3 ตัว · สีเข้ม = ออกบ่อย · ป้ายแดงมุมขวาบน = จำนวนครั้ง · เลือกหน้าละ 100 เลข</div></div><select id="m3"><option value="all">หน้า 3 ตัว + ท้าย 3 ตัว</option><option value="front3">เลขหน้า 3 ตัว</option><option value="back3">เลขท้าย 3 ตัว</option><option value="first">3 ตัวท้ายของรางวัลที่ 1</option></select></div>
+    <div class="heat" id="h3"></div>
+    <div class="ptabs" id="pt" role="tablist"></div><div class="sub" id="prng" style="margin:.5rem 0 0;text-align:center"></div></section></div>
+  </div></div>
+  <div id="t2" hidden>
+  <div class="card" id="res"><div class="rh"><div><h2>ผลการออกรางวัล</h2><div class="sub" id="rinfo"></div></div></div>
+    <div id="rlist"></div><div class="pager pgb" id="rpg"></div></div>
+  <div class="two">
+    <div class="card"><h2>ออกบ่อยที่สุด</h2><div class="sub">เลขท้าย 2 ตัว</div><div id="hot"></div><div class="pager pgb" id="pg_hot" hidden></div></div>
+    <div class="card"><h2>หายไปนานที่สุด</h2><div class="sub">จำนวนงวดนับจากครั้งล่าสุดที่ออก</div><div id="cold"></div><div class="pager pgb" id="pg_cold" hidden></div></div>
+  </div>
+  <div class="two">
+    <div class="card"><h2>เลขท้าย 3 ตัว ที่ซ้ำบ่อย</h2><div class="sub">นับรวมรางวัลเลขท้าย 3 ตัวทุกงวด</div><div id="b3"></div><div class="pager pgb" id="pg_b3" hidden></div></div>
+    <div class="card"><h2>เลขหน้า 3 ตัว ที่ซ้ำบ่อย</h2><div class="sub">นับรวมรางวัลเลขหน้า 3 ตัวทุกงวด</div><div id="f3"></div><div class="pager pgb" id="pg_f3" hidden></div></div>
+  </div>
+  <div class="card"><h2>คู่ / คี่ ของเลขท้าย 2 ตัว</h2><div class="sub">ดูแต่ละหลัก เช่น 22 = คู่คู่ · 23 = คู่คี่ · 32 = คี่คู่ · 33 = คี่คี่ (ทางทฤษฎีแต่ละแบบ 25%)</div><div id="eo"></div></div>
+  <div class="card"><h2>การกระจายของหลักในรางวัลที่ 1</h2><div class="sub">แต่ละตำแหน่ง (หลักแสน → หลักหน่วย) นับว่าเลข 0–9 ออกกี่ครั้ง</div><div class="pos" id="pos"></div></div>
+  </div>
+  <div id="t4" hidden>
+  <div class="card" id="set"><h2>ตั้งค่า</h2>
+    <div class="srow"><div><b>โหมดสี</b><small>เลือกชุดสีของทั้งเว็บ รวมแถบแท็บ</small></div><select id="sth"><optgroup label="มืด"><option value="dark">มืด (ค่าเริ่มต้น)</option><option value="gold">ดำ-ทอง</option><option value="mono">ดำ-ขาว</option></optgroup><optgroup label="สว่าง"><option value="light">สว่าง (ค่าเริ่มต้น)</option><option value="l-orange">สว่าง · ส้ม</option><option value="l-mono">สว่าง · ขาว-ดำ</option></optgroup></select></div>
+    <div class="srow"><div><b>ราคาต่อใบ (เริ่มต้น)</b><small>ใช้คำนวณยอดจ่ายในรายการที่ซื้อ เมื่อไม่ได้ใส่ยอดรวมเอง</small></div><span><input id="ssp" type="number" inputmode="numeric" min="0"> บาท</span></div>
+    <div class="srow"><div><b>เวลาปิดรับซื้อ</b><small>ในวันออกรางวัล หลังเวลานี้ปุ่มจะเป็น "หมดเวลาซื้อ"</small></div><span><input id="ssh" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาปิดรับซื้อ 24 ชั่วโมง"> น.</span></div>
+    <div class="srow"><div><b>ใบที่ซื้อที่เก็บไว้</b><small id="ssn"></small></div><button id="sclr" class="sbtn">ล้างทั้งหมด</button></div>
+    <div class="srow"><div><b>สำรองข้อมูล</b><small id="sbk">บันทึกใบที่ซื้อ ยอดจ่าย และการตั้งค่าเป็นไฟล์ .json เอาไปนำเข้าในเครื่องอื่นได้</small></div><span style="display:flex;gap:.5rem"><button id="sexp" class="sbtn">ส่งออก</button><button id="simp" class="sbtn">นำเข้า</button><input id="sfile" type="file" accept=".json,application/json" hidden></span></div>
+    <div class="srow"><div><b>คืนค่าเริ่มต้น</b><small>ราคา 80 บาท · ปิดรับซื้อ 14:00 · โหมดมืด (ไม่ลบใบที่ซื้อ)</small></div><button id="srst" class="sbtn">คืนค่า</button></div>
+  </div>
+  <div class="card" id="schd"><h2>ตารางงวด</h2><div class="sub">งวดปกติออกวันที่ 1 และ 16 ถ้างวดไหนเลื่อน (เช่น ควรออก 16 แต่ไปออก 17) ให้แก้ "วันออกจริง" ระบบใช้วันนี้กับการ์ด "งวดนี้ซื้อหรือยัง?" และเวลาปิดรับซื้อ</div><table class="stb" id="stb"></table><div class="pager pgb" id="stpg" hidden></div></div>
+  </div>
+  <div id="t5" hidden><div class="card" id="hist"><h2>ประวัติการซื้อ</h2><div class="sub">เก็บใบที่ซื้อแยกตามงวด พร้อมผลถูกรางวัลและกำไร/ขาดทุน</div><div id="hsum"></div><div id="hlist"></div><div class="pager pgb" id="hpg" hidden></div></div></div>
+  <div id="t3" hidden>
+  <div class="card"><h2>ใส่เลข เพื่อประเมินโอกาสออก</h2><div class="sub">คำนวณโอกาสตามโครงสร้างรางวัลต่อ 1 งวด และย้อนทดสอบกับงวดในอดีตตามตัวกรองปัจจุบัน</div>
+    <div id="cn" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div id="cout"></div></div>
+  </div>
+  <div class="note">สลากกินแบ่งเป็นการสุ่ม แต่ละงวดไม่ขึ้นกับงวดก่อนหน้า เลขที่ "ออกบ่อย" หรือ "หายไปนาน" ไม่ได้ทำให้งวดหน้ามีโอกาสออกมากขึ้นหรือน้อยลง หน้านี้มีไว้ดูข้อมูลเชิงสถิติเท่านั้น ไม่ใช่การทำนาย</div>
+</main>
+<aside id="filter" class="card" aria-label="ตัวกรอง"><button id="ftog" type="button" aria-expanded="true"><span>ตัวกรอง <span id="fcnt"></span></span><span>▾</span></button>
+  <div id="fbody"><div class="fl"><label>เลือกงวด <select id="dq"><option value="">— ไม่เลือก —</option></select><div id="dqn" aria-live="polite"></div></label><label>ปี (ย้อนหลัง) <select id="yr"><option value="">ทุกปี</option></select></label><label>ช่วงข้อมูล <select id="n"><option value="0">ทั้งหมด</option><option value="100">100 งวดล่าสุด</option><option value="50">50 งวดล่าสุด</option><option value="24">24 งวดล่าสุด</option></select></label>
+    <label>ตั้งแต่วันที่ <input type="date" id="df"></label><label>ถึงวันที่ <input type="date" id="dt"></label>
+    <label>ข้างขึ้น / แรม <select id="ls"><option value="">ทั้งหมด</option><option value="ขึ้น">ข้างขึ้น</option><option value="แรม">ข้างแรม</option></select></label>
+    <label>ค่ำ <select id="ln"></select></label>
+    <button id="dclr" type="button">ล้างตัวกรอง</button></div></div></div></aside>
+<footer>ข้อมูลจาก <a href="https://github.com/commission888/lotto-thai-feed">lotto-thai-feed</a> (คัดลอกจาก GLO) ตั้งแต่ 16 ธ.ค. 2559 — ไม่ใช่ข้อมูลทางการ · ข้างขึ้น/แรมคำนวณจากตำแหน่งดวงจันทร์ ณ 06:00 น. อาจต่างจากปฏิทินจันทรคติไทย ±1 วัน</footer>
+<aside id="drawer" aria-hidden="true" aria-label="รายละเอียดเลข"><button id="dclose" aria-label="ปิด">✕</button><div id="dbody"></div></aside>
+<script>
+const URL_='https://commission888.github.io/lotto-thai-feed/public/all.json';
+const $=id=>document.getElementById(id);
+const CK=[['รางวัลที่ 1','6,000,000',(n,d)=>d.first==n],['รางวัลข้างเคียงรางวัลที่ 1','100,000',(n,d)=>d.adjacent.includes(n)],['รางวัลที่ 2','200,000',(n,d)=>d.second.includes(n)],['รางวัลที่ 3','80,000',(n,d)=>d.third.includes(n)],['รางวัลที่ 4','40,000',(n,d)=>d.fourth.includes(n)],['รางวัลที่ 5','20,000',(n,d)=>d.fifth.includes(n)],['เลขหน้า 3 ตัว','4,000',(n,d)=>d.front3.includes(n.slice(0,3))],['เลขท้าย 3 ตัว','4,000',(n,d)=>d.back3.includes(n.slice(3))],['เลขท้าย 2 ตัว','2,000',(n,d)=>d.last2==n.slice(4)]];
+// แต่ละรางวัล: เลขของงวด + ช่วงเลขของผู้ใช้ที่เทียบ (ตำแหน่งต่อตำแหน่ง) · รางวัลที่มีหลายเลขแสดงเลขที่ใกล้เคียงที่สุด
+const CKS=[d=>[d.first],d=>d.adjacent,d=>d.second,d=>d.third,d=>d.fourth,d=>d.fifth,d=>d.front3,d=>d.back3,d=>[d.last2]],CKG=[n=>n,n=>n,n=>n,n=>n,n=>n,n=>n,n=>n.slice(0,3),n=>n.slice(3),n=>n.slice(4)];
+const same=(a,b)=>[...a].filter((c,i)=>c==b[i]).length;
+let ckL=[],ckAct='',ckPg=0,ckKey='',ckPg2=0;try{ckL=JSON.parse(localStorage.getItem('ck')||'[]').filter(v=>/^\d{6}$/.test(v))}catch(e){} // จำใบที่ซื้อข้ามการเปิดเว็บ
+const ckSave=()=>{try{localStorage.setItem('ck',JSON.stringify(ckL))}catch(e){}};
+const ckCost=()=>$('ckpr').value!==''?Math.max(0,+$('ckpr').value):S.price*ckL.length,ckPay=(n,d)=>CK.reduce((s,[,m,f])=>s+(f(n,d)?+m.replace(/,/g,''):0),0),fm=v=>v.toLocaleString('th-TH');
+const ckWin=(n,d)=>CK.some(([,,f])=>f(n,d));
+// หลักที่ได้รางวัลเป็นเขียว หลักที่ไม่ได้อะไรเป็นแดง (หน้า 3 = หลัก 1-3, ท้าย 3 = หลัก 4-6, ท้าย 2 = หลัก 5-6, รางวัลอื่น = ทุกหลัก)
+const ckSeg=[[0,6],[0,6],[0,6],[0,6],[0,6],[0,6],[0,3],[3,6],[4,6]];
+const ckDig=(n,d)=>{const g=Array(6).fill(0);CK.forEach(([,,f],i)=>{if(f(n,d))for(let j=ckSeg[i][0];j<ckSeg[i][1];j++)g[j]=1});return[...n].map((c,j)=>'<i class="'+(g[j]?'g':'r')+'">'+c+'</i>').join('')};
+function ckSum(d){const cost=ckCost(),win=ckL.reduce((s,n)=>s+ckPay(n,d),0),net=win-cost;
+  return `<div class="cks"><div><small>ซื้อ ${ckL.length} ใบ</small><b>${fm(cost)} บาท</b></div><div><small>ถูกรางวัล</small><b class="${win?'g':''}">${fm(win)} บาท</b></div><div><small>${net>=0?'กำไร':'ขาดทุน'}</small><b class="${net>=0?'g':'r'}">${net>0?'+':''}${fm(net)} บาท</b></div></div><div class="cks"><div><small>เฉลี่ยต่อใบ · ราคา (หารจากยอดรวม)</small><b>${fm(+(cost/ckL.length).toFixed(2))} บาท</b></div><div><small>เฉลี่ยต่อใบ · รางวัล</small><b>${fm(+(win/ckL.length).toFixed(2))} บาท</b></div><div><small>เฉลี่ยต่อใบ · ${net>=0?'กำไร':'ขาดทุน'}</small><b class="${net>=0?'g':'r'}">${net>0?'+':''}${fm(+(net/ckL.length).toFixed(2))} บาท</b></div></div><div class="cks"><div style="grid-column:1/-1"><small>ใบที่ถูกรางวัล</small><b>${ckL.filter(n=>ckPay(n,d)).length} จาก ${ckL.length} ใบ (${(ckL.filter(n=>ckPay(n,d)).length/ckL.length*100).toFixed(1)}%)</b></div></div>`}
+function ckTabs(){const d=all[+$('ckd').value];ckSave();$('ckarw').hidden=!ckL.length;$('ckpr').placeholder=S.price*ckL.length||S.price;const PB=5,mb=Math.max(0,Math.ceil(ckL.length/PB)-1);ckPg2=Math.min(ckPg2,mb);$('ckbg').hidden=mb<1;$('ckbi').textContent=(ckPg2*PB+1)+'–'+Math.min(ckL.length,ckPg2*PB+PB)+' จาก '+ckL.length;$('ckbp').disabled=ckPg2<=0;$('ckbn').disabled=ckPg2>=mb;
+  $('ckt').innerHTML=ckL.length?ckL.slice(ckPg2*PB,ckPg2*PB+PB).map(n=>`<span class="ckc ${ckWin(n,d)?'w':'n'}${n==ckAct?' on':''}" data-n="${n}"><span class="nm">${ckDig(n,d)}</span><button data-x="${n}" aria-label="ลบ ${n}">×</button></span>`).join('')+ckSum(d):'<div class="sub">ยังไม่มีใบที่ซื้อ กรอกเลข 6 หลักแล้วกด + หรือ Enter เพื่อเก็บ</div>'}
+function ckAdd(){const n=ckNum();if(n.length<6)return;if(!ckL.includes(n))ckL.push(n);ckAct=n;ckPg2=Math.floor((ckL.length-1)/5);[...document.querySelectorAll('#ckb .dg')].forEach(x=>x.value='');document.querySelector('#ckb .dg').focus();ckPrize()}
+$('ckbp').onclick=()=>{ckPg2--;ckTabs()};$('ckbn').onclick=()=>{ckPg2++;ckTabs()};
+$('ckpp').onclick=()=>{ckPg--;ckPrize(ckPg)};$('ckpn').onclick=()=>{ckPg++;ckPrize(ckPg)};
+$('ckadd').onclick=ckAdd;$('ckpr').oninput=()=>{try{localStorage.setItem('ckpr',$('ckpr').value)}catch(e){}ckTabs()};try{$('ckpr').value=localStorage.getItem('ckpr')||''}catch(e){}
+$('ckb').addEventListener('keydown',e=>{if(e.key=='Enter')ckAdd()});
+$('ckt').onclick=e=>{const x=e.target.closest('[data-x]'),c=e.target.closest('[data-n]');
+  if(x){ckL=ckL.filter(v=>v!=x.dataset.x);if(ckAct==x.dataset.x)ckAct='';ckPrize();return}
+  if(c){ckAct=c.dataset.n;[...document.querySelectorAll('#ckb .dg')].forEach(v=>v.value='');ckPrize()}};
+function ckPrize(pg){const t=ckNum(),n=t.length==6?t:ckAct,d=all[+$('ckd').value],o=$('ckr');if(typeof pg!='number'){const k=n+'|'+$('ckd').value;if(k!=ckKey){ckKey=k;ckPg=0}}
+  if(t.length==6)ckAct='';ckTabs();
+  if(n.length<6){$('ckpg').hidden=true;return o.innerHTML='<div class="sub">กรอกเลข 6 หลัก หรือกดเลือกใบที่ซื้อ เพื่อดูรางวัลของงวดที่เลือก</div>'}
+  const rows=CK.map(([t,m],i)=>{const g=CKG[i](n),L=CKS[i](d)||[],best=L.reduce((a,x)=>same(x,g)>same(a,g)?x:a,L[0]||''),ok=!!best&&best==g;
+    const dig=[...best].map((c,j)=>`<i class="${c==g[j]?'g':'r'}">${c}</i>`).join('');
+    return`<div class="ckp ${ok?'ok':'no'}"><span>${t}${L.length>1&&!ok?'<small>เลขที่ใกล้เคียงที่สุด</small>':''}</span><span class="nm">${dig}</span><b>${ok?'ถูก '+m+' บาท':'ไม่ถูก'}</b></div>`}),w=CK.filter(([,,f])=>f(n,d)).length;
+  rows.sort((a,b)=>b.includes('ckp ok')-a.includes('ckp ok')); // รางวัลที่ถูกขึ้นก่อน
+  const PG=5,mx=Math.ceil(rows.length/PG)-1;ckPg=Math.min(ckPg,mx);
+  $('ckpg').hidden=mx<1;$('ckpi').textContent=(ckPg*PG+1)+'–'+Math.min(rows.length,ckPg*PG+PG)+' จาก '+rows.length;$('ckpp').disabled=ckPg<=0;$('ckpn').disabled=ckPg>=mx;
+  o.innerHTML=(w?'<div class="ckw">🎉 ถูก '+w+' รางวัล</div>':`<div class="ckl">เลข ${n} ไม่ถูกรางวัลในงวด ${th(d.date)} · ตัวเลขสีเขียวตรงกับเลขของคุณ สีแดงไม่ตรง</div>`)+rows.slice(ckPg*PG,ckPg*PG+PG).join('')+'<div class="sub">ตรวจกับสำนักงานสลากฯ อีกครั้งก่อนขึ้นเงิน (ข้อมูลจากฟีดไม่เป็นทางการ)</div>'}
+let S={price:80,close:'14:00',shift:{}};try{S={...S,...JSON.parse(localStorage.getItem('set')||'{}')}}catch(e){}
+const sSave=()=>{try{localStorage.setItem('set',JSON.stringify(S))}catch(e){}};
+let nd;function setNd(){nd=nextDraw();nd.lu=lunar(nd.date);nd.pending=1;const o=$('dq').options[1];if(o&&!o.textContent.includes('ก่อนหน้า')){o.value=nd.date;o.textContent='งวดที่กำลังจะออก · '+th(nd.date)}}
+let buy=null;
+const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+// ตารางงวด: วันที่ 1 และ 16 ของเดือน (ย้อน 2 เดือน ถึงล่วงหน้า 3 เดือน) ปรับวันออกจริงได้ในแท็บตั้งค่า (S.shift)
+function sched(){const t=new Date(),L=[];for(let i=-2;i<=3;i++)for(const d of[1,16]){const k=iso(new Date(t.getFullYear(),t.getMonth()+i,d));L.push({k,a:(S.shift||{})[k]||k})}return L.sort((p,q)=>p.a<q.a?-1:p.a>q.a?1:0)}
+function nextDraw(){const T=iso(new Date()),L=sched();return{date:(L.find(x=>x.a>=T)||L[L.length-1]).a}}
+function reco(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate();
+  // งวดล่าสุด (1 หรือ 16 ที่ผ่านมาแล้วหรือเป็นวันนี้) · ถ้าวันนี้เป็นวันออกรางวัลก็ใช้งวดของวันนี้
+  const T=iso(t),a=(sched().filter(x=>x.a<=T).pop()||sched()[0]).a,nx=new Date(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8)),isToday=a==T;
+  $('rnext').textContent=(isToday?'งวดวันนี้ · ':'งวดล่าสุด · ')+nx.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  // วันออกรางวัลหลัง 14:00 ปิดรับ: เปลี่ยนปุ่มเป็น "หมดเวลาซื้อ"
+  const closed=t>=new Date(nx.getFullYear(),nx.getMonth(),nx.getDate(),+S.close.slice(0,2),+S.close.slice(3,5)),bx=document.querySelector('.rbt');
+  if(closed){buy=null;bx.innerHTML='<button class="cl" disabled>หมดเวลาซื้อ</button>';$('rout').innerHTML='';return}
+  if(!bx.querySelector('[data-b]'))bx.innerHTML='<button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button>';
+  document.querySelectorAll('.rbt button').forEach(b=>b.classList.toggle('on',b.dataset.b===buy));
+  if(buy==null)return $('rout').innerHTML='';
+  if(buy=='1')return $('rout').innerHTML='<div class="rg">ซื้อแล้ว ขอให้โชคดี กลับมาตรวจผลหลังวันออกรางวัล</div><div class="rw">ซื้อเท่าที่เสียได้ ผลแต่ละงวดไม่เกี่ยวกับงวดก่อน</div>';
+  const cnt=L=>{const a=new Map(),b=new Map();L.forEach(x=>{a.set(x.last2,(a.get(x.last2)||0)+1);[...x.front3,...x.back3].forEach(k=>b.set(k,(b.get(k)||0)+1))});return[a,b]};
+  const tp=(m,f)=>[...m].filter(([k])=>!f||!dimK(k)).sort((p,q)=>q[1]-p[1]||(p[0]<q[0]?-1:1)).slice(0,3);
+  const sp=(a,N)=>a.map(([k,v])=>`<span>${k}<small>ออก ${v} ครั้ง</small><small><b>${(v/N*100).toFixed(1)}%</b> ของงวด</small></span>`).join('')||'<small>ไม่มีเลข</small>';
+  // เงื่อนไขเรียงตามความสำคัญ ถ้าเลขไม่ครบ 3 ตัดจากท้ายสุดทีละข้อ
+  const C=[],ls=$('ls').value,ln=$('ln').value,df=$('df').value,dt=$('dt').value,nn=+$('n').value;
+  if(act){
+    if(domSel.size)C.push(['วันที่ '+[...domSel].join('/'),L=>L.filter(x=>domSel.has(+x.date.slice(8)))]);
+    if(pick>=0)C.push(['วัน'+DAYS[pick][1],L=>L.filter(x=>new Date(x.date+'T00:00').getDay()==pick)]);
+    if(ls)C.push(['ข้าง'+ls,L=>L.filter(x=>x.lu.s==ls)]);
+    if(ln)C.push([ln+' ค่ำ',L=>L.filter(x=>x.lu.n==+ln)]);
+    if($('yr').value)C.push(['ปี '+(+$('yr').value+543),L=>L.filter(x=>x.date.slice(0,4)==$('yr').value)]);
+    if(df||dt)C.push(['ช่วงวันที่',L=>L.filter(x=>(!df||x.date>=df)&&(!dt||x.date<=dt))]);
+    if(nn)C.push(['ช่วง '+nn+' งวดล่าสุด',L=>L.slice(0,nn)]);
+    if(patSel)C.push(['รูปแบบ '+patSel,L=>L,1]);
+  }else C.push(['วันที่ '+nx.getDate()+' ('+(nx.getDate()%2?'คี่':'คู่')+')',L=>L.filter(x=>+x.date.slice(8)==nx.getDate())]);
+  let q=C.length,R,a2,b2,pf;
+  for(;;q--){R=C.slice(0,q).reduce((L,c)=>c[1](L),all);[a2,b2]=cnt(R);pf=C.slice(0,q).some(c=>c[2]);
+    if(q==0||(tp(a2,pf).length>=3&&tp(b2,pf).length>=3))break}
+  const dropped=C.slice(q).map(c=>c[0]),[a1,b1]=cnt(all);
+  const lbl=(q?C.slice(0,q).map(c=>c[0]).join(' · '):'ทุกงวด')+(dropped.length?' <b>(ตัดออก: '+dropped.join(', ')+')</b>':'');
+  $('rout').innerHTML='<div class="rcol"><div><div class="rg">ออกบ่อยที่สุด · ทั้งหมด '+all.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a1),all.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b1),all.length)+'</div></div><div><div class="rg">เข้าเงื่อนไข · '+lbl+' · '+R.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a2,pf),R.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b2,pf),R.length)+'</div></div></div><div class="rw">เป็นแค่เลขที่ออกบ่อยในอดีต ไม่ใช่การทำนาย โอกาสถูกของทุกเลขเท่ากัน (2 ตัวท้ายราว 1 ใน 100) หวยเป็นการเสี่ยงโชค ซื้อแล้วอาจไม่ได้อะไรเลย ซื้อเท่าที่เสียได้ และไม่ซื้อก็เป็นทางเลือกที่ดี</div>';}
+setInterval(reco,30000);
+document.querySelector('.rbt').onclick=e=>{const b=e.target.closest('button');if(!b)return;buy=buy==b.dataset.b?null:b.dataset.b;reco()};
+const th=d=>new Date(d+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+let act=false,patSel=null,patCnt={},domSel=new Set(),domCnt={},dsel=null,shown=[],rpage=0,page=0,mx3=1,cnt3=[],all=[],dayCount=Array(7).fill(0),pick=-1;
+const DAYS=[['อา','อาทิตย์'],['จ','จันทร์'],['อ','อังคาร'],['พ','พุธ'],['พฤ','พฤหัสบดี'],['ศ','ศุกร์'],['ส','เสาร์']],ORDER=[1,2,3,4,5,6,0];
+function draw3(){
+  $('pt').innerHTML=`<button class="ar" data-p="-1" aria-label="หน้าก่อนหน้า" ${page<=0?'disabled':''}>◀</button>`+[...Array(10).keys()].map(p=>`<button role="tab" data-p="${p}" class="${p==page?'on':''}">${p+1}</button>`).join('')+`<button class="ar" data-p="+1" aria-label="หน้าถัดไป" ${page>=9?'disabled':''}>▶</button>`;
+  $('prng').textContent=`หน้า ${page+1} จาก 10 · เลข ${String(page*100).padStart(3,'0')}–${String(page*100+99).padStart(3,'0')}`;
+  $('h3').innerHTML=cnt3.slice(page*100,page*100+100).map((v,j)=>{const k=String(page*100+j).padStart(3,'0');return `<div data-k="${k}" data-ty="3" data-v="${v}" class="${dsel&&dsel.ty=='3'&&dsel.k==k?'sel':''}${dimK(k)?' dim':''}" style="background:rgba(var(--gr),${.1+v/mx3*.8});color:${v/mx3>.5?'var(--on)':'var(--navy)'}">${k}${act&&v&&!dimK(k)?`<em class="bd">${v}</em>`:''}</div>`}).join('');syncSel()}
+const rad=Math.PI/180,sn=x=>Math.sin(x*rad);
+// shortcut: ดาราศาสตร์โดยประมาณ (ดวงจันทร์จริง ณ 06:00 น.) อาจต่างจากปฏิทินจันทรคติไทย ±1 วัน
+function lunar(ds){const[y,m,d]=ds.split('-').map(Number),T=(Date.UTC(y,m-1,d,-1)/864e5+2440587.5-2451545)/36525;
+  const L=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,Ms=357.5291092+35999.0502909*T,Mm=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T;
+  const moon=L+6.289*sn(Mm)+1.274*sn(2*D-Mm)+0.658*sn(2*D)+0.214*sn(2*Mm)-0.186*sn(Ms)-0.114*sn(2*F),sun=280.46646+36000.76983*T+1.914602*sn(Ms)+0.019993*sn(2*Ms);
+  const e=(((moon-sun)%360)+360)%360,t=Math.floor(e/12)+1,g=Math.min(e%12,12-e%12);return t<=15?{s:'ขึ้น',n:t,g}:{s:'แรม',n:t-15,g}}
+const dimK=k=>patSel&&patSel.length/3==k.length&&eo(k)!=patSel;
+const P2=['คู่คู่','คู่คี่','คี่คู่','คี่คี่'],P3=[];for(const a of['คู่','คี่'])for(const b of['คู่','คี่'])for(const c of['คู่','คี่'])P3.push(a+b+c);
+function drawPat(){const b=p=>`<button data-p="${p}" class="${patSel==p?'on':''}">${p}${patSel==p&&patCnt[p]?`<em class="bd">${patCnt[p]}</em>`:''}</button>`;
+  $('pat').innerHTML='<div class="pgl">2 หลัก</div>'+P2.map(b).join('')+'<div class="pgl">3 หลัก</div>'+P3.map(b).join('')}
+$('pat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;patSel=patSel==p?null:p;
+  if(patSel){const t=document.querySelector(`.tablist [data-t="${patSel.length/3==3?'p3':'p2'}"]`);if(t&&!t.classList.contains('on'))t.click()}
+  render()};
+const allDom=()=>[...new Set(all.map(d=>+d.date.slice(8)))].sort((a,b)=>a-b);
+function drawDom(){$('dom').innerHTML=allDom().map(k=>`<button data-k="${k}" class="${domSel.has(k)?'on':''}" aria-label="วันที่ ${k}">${k}${domSel.has(k)&&domCnt[k]?`<em class="bd">${domCnt[k]}</em>`:''}</button>`).join('')}
+document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('.toptabs button').forEach(x=>x.classList.toggle('on',x==b));
+  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd;document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
+// ช่องกรองเริ่มที่ระดับเดียวกับการ์ดความถี่ (หรือการ์ดแรกของแท็บ) แล้วตรึงที่ 16px เมื่อเลื่อนลง (ไม่สูงกว่าแท็บ)
+function placeFilter(){const f=$('filter');
+  if(innerWidth<900){f.style.top=f.style.maxHeight='';return}
+  const el=document.querySelector('#t1:not([hidden]) .layout,#t0:not([hidden])>.card,#t2:not([hidden])>.card,#t3:not([hidden])>.card')||document.querySelector('.toptabs'),t=Math.max(el.getBoundingClientRect().top,16);
+  f.style.top=t+'px';f.style.maxHeight='calc(100vh - '+(t+16)+'px)'}
+addEventListener('scroll',()=>{placeFilter();document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
+$('ftog').onclick=()=>{const c=$('filter').classList.toggle('col');$('ftog').setAttribute('aria-expanded',!c)};
+if(innerWidth<900)$('filter').classList.add('col');
+$('dom').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;domSel.has(k)?domSel.delete(k):domSel.add(k);render()};
+const PR=[['รางวัลที่ 1',1e-6,(n,d)=>d.first==n],['ข้างเคียงรางวัลที่ 1',2e-6,(n,d)=>d.adjacent.includes(n)],['รางวัลที่ 2',5e-6,(n,d)=>d.second.includes(n)],['รางวัลที่ 3',1e-5,(n,d)=>d.third.includes(n)],['รางวัลที่ 4',5e-5,(n,d)=>d.fourth.includes(n)],['รางวัลที่ 5',1e-4,(n,d)=>d.fifth.includes(n)],['เลขหน้า 3 ตัว',2e-3,(n,d)=>d.front3.includes(n.slice(0,3))],['เลขท้าย 3 ตัว',2e-3,(n,d)=>d.back3.includes(n.slice(3))],['เลขท้าย 2 ตัว',1e-2,(n,d)=>d.last2==n.slice(4)]];
+const pct=p=>(p*100>=0.1?(p*100).toFixed(2):(p*100).toPrecision(2))+'%',one=p=>'1 ใน '+Math.round(1/p).toLocaleString('th-TH');
+function calc(){const n=num(),o=$('cout');
+  if(!n){o.innerHTML='<div class="sub" style="margin-top:1rem">ใส่เลข 2, 3 หรือ 6 หลัก ระบบประเมินให้ทันที</div>';return}
+  // 6 หลัก = ทุกรางวัล · 3 หลัก = เลขหน้า/ท้าย 3 ตัว · 2 หลัก = เลขท้าย 2 ตัว
+  const PRr=n.length==6?PR:n.length==3?[['เลขหน้า 3 ตัว',2e-3,(n,d)=>d.front3.includes(n)],['เลขท้าย 3 ตัว',2e-3,(n,d)=>d.back3.includes(n)]]:n.length==2?[['เลขท้าย 2 ตัว',1e-2,(n,d)=>d.last2==n]]:[];
+  if(!PRr.length){o.innerHTML='<div class="sub" style="margin-top:1rem">เลข '+n.length+' หลักไม่มีรางวัลที่ตรงกัน ลองใส่ 2 หลัก (เลขท้าย 2 ตัว) 3 หลัก (หน้า/ท้าย 3 ตัว) หรือ 6 หลัก (ทุกรางวัล)</div>';return}
+  const hits=shown.map(d=>[d,PRr.filter(([,,f])=>f(n,d)).map(x=>x[0])]).filter(x=>x[1].length);
+  const N=shown.length,any=1-PRr.reduce((a,[,p])=>a*(1-p),1);let anyHist=0;
+  shown.forEach(d=>{if(PRr.some(([,,f])=>f(n,d)))anyHist++});
+  o.innerHTML=`<div class="cbig">โอกาสถูกอย่างน้อย 1 รางวัล ต่อ 1 งวด (ตามทฤษฎี)<b>≈ ${pct(any)}</b>${one(any)}</div>
+  <table class="ct"><tr><th>รางวัล</th><th>โอกาสต่องวด</th><th>ย้อนหลัง ${N} งวด</th></tr>${PRr.map(([t,p,f])=>{const c=shown.filter(d=>f(n,d)).length;
+    return `<tr class="${c?'hit':''}"><td>${t}</td><td>${pct(p)}<small>${one(p)}</small></td><td class="${c?'h':''}">${c} ครั้ง<small>${N?pct(c/N):'-'} · คาดหวัง ${(p*N).toFixed(2)}</small></td></tr>`}).join('')}
+  <tr><td><b>ถูกอย่างน้อย 1 รางวัล</b></td><td>${pct(any)}<small>${one(any)}</small></td><td class="${anyHist?'h':''}">${anyHist} ครั้ง<small>${N?pct(anyHist/N):'-'} · คาดหวัง ${(any*N).toFixed(2)}</small></td></tr></table>
+  <div class="hh">งวดที่เลข ${n} เคยออก (${hits.length} งวด)</div>${hits.length?'<div class="hl">'+hits.map(([d,ps])=>`<div><b>${thLong(d.date)}</b><span>${ps.map(p=>`<i>${p}</i>`).join('')}</span><small>${luTxt(d)} · รางวัลที่ 1 ${d.first}</small></div>`).join('')+'</div>':'<div class="sub">ยังไม่เคยออกในช่วงที่เลือก</div>'}
+  <div class="note" style="margin-top:1rem">เลข ${n} มีโอกาสเท่ากับเลขอื่นทุกเลข ผลย้อนหลังแสดงว่าถ้าถือเลขนี้มาตลอด จะเคยถูกกี่ครั้ง ไม่ได้บอกว่างวดหน้าจะออกหรือไม่ ค่าโอกาสคำนวณโดยประมาณ (ไม่รวมกรณีเลขซ้อนกันหลายรางวัล)</div>`}
+// ช่องกรอกเลขทีละหลัก (ใช้ทั้งแท็บคำนวณและตรวจรางวัล): พิมพ์แล้วเลื่อนช่องเอง ลบถอยหลัง ลูกศร และวางทั้งชุด
+function mkDg(sel,cb){const dg=[...document.querySelectorAll(sel+' .dg')];
+  const fill=(i,s)=>{for(const c of s){if(i>5)break;dg[i++].value=c}dg[Math.min(i,5)].focus();cb()};
+  dg.forEach((x,i)=>{x.placeholder=' ';
+    x.oninput=()=>{const s=x.value.replace(/\D/g,'');x.value='';if(s)fill(i,s);else cb()};
+    x.onkeydown=e=>{if(e.key=='Backspace'&&!x.value&&i>0){dg[i-1].value='';dg[i-1].focus();cb();e.preventDefault()}
+      else if(e.key=='ArrowLeft'&&i>0)dg[i-1].focus();else if(e.key=='ArrowRight'&&i<5)dg[i+1].focus()};
+    x.onfocus=()=>x.select();
+    x.onpaste=e=>{e.preventDefault();const s=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(s){dg.forEach(d=>d.value='');fill(0,s)}}});
+  return()=>dg.map(x=>x.value).join('')}
+const num=mkDg('#cn',calc),ckNum=mkDg('#ckb',()=>ckPrize());
+const eo=s=>[...s].map(c=>c%2?'คี่':'คู่').join('');
+const luTxt=d=>d.lu.s+' '+d.lu.n+' ค่ำ';
+const thLong=d=>new Date(d+'T00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function drawRes(){
+  const P=5,max=Math.max(0,Math.ceil(shown.length/P)-1);rpage=Math.min(rpage,max);
+  const s=shown.slice(rpage*P,rpage*P+P);
+  $('rinfo').textContent=shown.length?`งวดที่ ${rpage*P+1}–${rpage*P+s.length} จาก ${shown.length} (ใหม่ → เก่า)`:'ไม่มีงวดในช่วงที่เลือก';
+  $('rpg').innerHTML=pgHtml(rpage,max+1,'data-rs="1"');$('rpg').hidden=max<1;
+  $('rlist').innerHTML=s.map(d=>`<div class="rr"><div class="rd">${thLong(d.date)}</div><div class="r1">${d.first}</div><div class="rc"><span>หน้า 3<b>${d.front3.join(' ')}</b></span><span>ท้าย 3<b>${d.back3.join(' ')}</b></span><span>ท้าย 2<b>${d.last2}</b> · ${eo(d.last2)}</span><span>${luTxt(d)}</span></div></div>`).join('')}
+$('rpg').onclick=e=>{const b=e.target.closest('[data-rs]');if(!b||b.disabled)return;rpage='go' in b.dataset?+b.dataset.go:rpage+ +b.dataset.d;drawRes()};
+const hitsOf=(k,ty,d)=>{if(ty=='2')return d.last2==k?['ท้าย 2 ตัว']:[];const m=$('m3').value,o=[];
+  if((m=='all'||m=='front3')&&d.front3.includes(k))o.push('หน้า 3 ตัว');
+  if((m=='all'||m=='back3')&&d.back3.includes(k))o.push('ท้าย 3 ตัว');
+  if(m=='first'&&d.first.slice(3)==k)o.push('3 ตัวท้ายรางวัลที่ 1');return o};
+function drawDrawer(){
+  if(!dsel)return;const wd=Array(7).fill(0),L=[];
+  shown.forEach(d=>{const m=hitsOf(dsel.k,dsel.ty,d);if(m.length){wd[new Date(d.date+'T00:00').getDay()]+=m.length;L.push([d,m])}});
+  const tot=wd.reduce((a,b)=>a+b,0),mx=Math.max(...wd,1);
+  $('dbody').innerHTML=`<div class="sub" style="margin:0">เลข${dsel.ty=='2'?'ท้าย 2 ตัว':' 3 ตัว'}</div><div class="dn">${dsel.k}</div><div class="dp" style="margin:.5rem 0 0"><span>${eo(dsel.k)}</span></div>
+  <div style="margin-top:.4rem;font-weight:700">ออก ${tot} ครั้ง <span style="color:var(--mute);font-weight:400;font-size:.8rem">จาก ${shown.length} งวด${pick<0?'':' (เฉพาะวัน'+DAYS[pick][1]+')'}</span></div>
+  <div class="dh">ออกตรงวันไหน</div><div class="dwk">${ORDER.map(i=>`<div class="dc${wd[i]?'':' z'}" style="--c:${WC[i]}" title="วัน${DAYS[i][1]}: ${wd[i]} ครั้ง"><i>${DAYS[i][0]}${wd[i]?`<em class="bd">${wd[i]}</em>`:''}</i></div>`).join('')}</div>
+  <div class="dh">ออกวันไหนไปบ้าง</div>${L.length?L.map(([d,m])=>`<div class="dk"><div class="dp">${m.map(x=>`<span>${x}</span>`).join('')}</div><div class="dd">${thLong(d.date)}</div><div class="dm"><span>${luTxt(d)}</span><span>วันที่${+d.date.slice(8)%2?'คี่':'คู่'}</span></div><div class="df">รางวัลที่ 1 <b>${d.first}</b></div></div>`).join(''):'<div class="sub">ยังไม่เคยออกในช่วงนี้</div>'}`}
+// ช่องที่เลือกในตารางขึ้นป้ายแจ้งเตือนของตัวเอง แม้ยังไม่ได้ใช้ตัวกรอง
+function syncSel(){document.querySelectorAll('.heat div[data-k]').forEach(c=>{const s=c.classList.contains('sel'),b=c.querySelector('.bd'),v=+c.dataset.v;
+  if(s&&!b&&v&&!c.classList.contains('dim'))c.insertAdjacentHTML('beforeend',`<em class="bd">${v}</em>`);else if(!s&&b&&!act)b.remove()})}
+function closeDrawer(){dsel=null;$('drawer').classList.remove('open');$('drawer').setAttribute('aria-hidden','true');document.querySelectorAll('.heat .sel,#h3 .sel').forEach(x=>x.classList.remove('sel'));syncSel()}
+const pickCell=e=>{const c=e.target.closest('[data-k]');if(!c)return;
+  if(dsel&&dsel.k==c.dataset.k&&dsel.ty==c.dataset.ty)return closeDrawer();
+  document.querySelectorAll('.heat .sel,#h3 .sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');syncSel();
+  dsel={k:c.dataset.k,ty:c.dataset.ty};drawDrawer();$('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false')};
+$('heat').onclick=pickCell;$('h3').onclick=pickCell;$('dclose').onclick=closeDrawer;
+document.addEventListener('keydown',e=>e.key=='Escape'&&closeDrawer());
+const WC=["#ef4444","#facc15","#f472b6","#22c55e","#fb923c","#38bdf8","#a78bfa"]; // อา จ อ พ พฤ ศ ส ตามสีประจำวัน
+function days(){$('days').innerHTML=ORDER.map(i=>`<button class="${pick==i?'on':''}" data-d="${i}" style="--c:${WC[i]}" aria-label="วัน${DAYS[i][1]}"><i>${DAYS[i][0]}${pick==i?`<em class="bd">${dayCount[i]}</em>`:''}</i><span>${DAYS[i][1]}</span></button>`).join('');
+  $('dayinfo').textContent=pick<0?'':`วัน${DAYS[pick][1]} ออก ${dayCount[pick]} ครั้ง · ตารางด้านล่างนับเฉพาะวันนี้`}
+$('pt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.p;page=v=='-1'?page-1:v=='+1'?page+1:+v;draw3()};
+
+document.querySelector('.tablist').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('.tablist button').forEach(x=>x.classList.toggle('on',x==b));
+  document.querySelectorAll('#p2,#p3').forEach(s=>s.hidden=s.id!=b.dataset.t)};
+$('m3').onchange=()=>render();
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=pick==+b.dataset.d?-1:+b.dataset.d;render()};
+const THS=[...document.querySelectorAll('#sth option')].map(o=>o.value);
+const setTheme=t=>{if(!THS.includes(t))t='dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}};
+let saved;try{saved=localStorage.getItem('theme')}catch{}
+setTheme(saved||'dark');
+let stPg=null;
+function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1;if(stPg===null)stPg=Math.max(0,Math.min(mx,Math.floor(Math.max(0,L.findIndex(x=>x.a>=T))/5)));stPg=Math.min(stPg,mx);$('stpg').hidden=mx<1;$('stpg').innerHTML=pgHtml(stPg,mx+1,'data-st="1"');
+  dd=(a,b)=>Math.round((new Date(a+'T00:00')-new Date(b+'T00:00'))/864e5);
+  $('stb').innerHTML='<tr><th>งวดตามกำหนด</th><th>วันออกจริง</th><th>สถานะ</th><th></th></tr>'+L.slice(stPg*5,stPg*5+5).map(x=>{const df=dd(x.a,x.k),st=x.a<T?'ผ่านแล้ว':x.a==T?'วันนี้':'รอออก';
+    return `<tr class="${x.a<T?'past':''}"><td>${thLong(x.k)}</td><td><input type="date" class="sd" data-k="${x.k}" value="${x.a}"></td><td>${df?`<b class="mv">เลื่อน ${df>0?'+':''}${df} วัน</b> · `:''}${st}</td><td>${df?`<button class="sbtn" data-r="${x.k}">คืน</button>`:''}</td></tr>`}).join('')}
+$('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
+$('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
+$('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
+function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('ssh').value=S.close;$('ssn').textContent=ckL.length+' ใบ'}
+$('sth').onchange=()=>setTheme($('sth').value);
+$('ssp').oninput=()=>{S.price=Math.max(0,+$('ssp').value||0);sSave();ckTabs()};
+// พิมพ์เวลา 24 ชม. ช่องเดียว (เช่น 1430 หรือ 14:30) ใส่ : ให้เอง ถ้าไม่ถูกต้องคืนค่าเดิม
+$('ssh').oninput=()=>{const d=$('ssh').value.replace(/\D/g,'').slice(0,4);$('ssh').value=d.length==4?d.slice(0,2)+':'+d.slice(2):d};
+$('ssh').onchange=()=>{const m=$('ssh').value.match(/^(\d{1,2}):?(\d{2})$/); // 930 = 9:30
+  if(m&&+m[1]<24&&+m[2]<60){S.close=m[1].padStart(2,'0')+':'+m[2];sSave();reco()}
+  $('ssh').value=S.close};
+$('sclr').onclick=()=>{if(!ckL.length||!confirm('ล้างใบที่ซื้อทั้งหมด '+ckL.length+' ใบ?'))return;ckL=[];ckAct='';$('ckpr').value='';try{localStorage.removeItem('ckpr')}catch(e){}ckPrize();sUi()};
+$('srst').onclick=()=>{S={price:80,close:'14:00',shift:{}};sSave();setTheme('dark');sUi();ckTabs();reco()};
+// สำรอง/นำเข้า: ไฟล์ JSON {v,tickets,paid,settings,theme}
+$('sexp').onclick=()=>{const d={v:1,tickets:ckL,history:HL,paid:$('ckpr').value,settings:S,theme:document.documentElement.dataset.theme},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='lottery-backup-'+iso(new Date())+'.json';a.click();URL.revokeObjectURL(a.href);$('sbk').textContent='ส่งออกแล้ว · '+ckL.length+' ใบ'};
+$('simp').onclick=()=>$('sfile').click();
+$('sfile').onchange=async()=>{const f=$('sfile').files[0];$('sfile').value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d||d.v!==1||!Array.isArray(d.tickets))throw 0;
+    const t=[...new Set(d.tickets.filter(v=>/^\d{6}$/.test(v)))],s=d.settings||{},sh={};
+    for(const[k,v]of Object.entries(s.shift||{}))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(v))sh[k]=v;
+    const hv=hClean(d.history);if(!confirm('นำเข้า '+t.length+' ใบ ประวัติ '+hv.length+' งวด และการตั้งค่า? ข้อมูลปัจจุบันจะถูกแทนที่'))return;
+    ckL=t;ckAct='';ckSave();HL=hv;hSave();
+    $('ckpr').value=/^\d{0,7}$/.test(d.paid||'')?(d.paid||''):'';try{localStorage.setItem('ckpr',$('ckpr').value)}catch(e){}
+    S={price:+s.price>=0?+s.price:80,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh};sSave();
+    setTheme(d.theme);sUi();stRender();setNd();reco();ckPrize();hRender();$('sbk').textContent='นำเข้าแล้ว · '+t.length+' ใบ'}
+  catch(e){alert('ไฟล์ไม่ถูกต้อง ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้')}};
+// ประวัติการซื้อ: {k:วันที่งวด, t:[เลข], p:ยอดจ่าย, a:วันที่บันทึก}
+const hClean=a=>(Array.isArray(a)?a:[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.k)&&Array.isArray(e.t)&&+e.p>=0).map(e=>({k:e.k,t:e.t.filter(v=>/^\d{6}$/.test(v)),p:+e.p,a:String(e.a||'')}));
+let HL=[],hPg=0;try{HL=hClean(JSON.parse(localStorage.getItem('hist')||'[]'))}catch(e){}
+const hSave=()=>{try{localStorage.setItem('hist',JSON.stringify(HL))}catch(e){}};
+function hRender(){const by={};all.forEach(d=>by[d.date]=d);
+  const rows=HL.map((e,i)=>{const d=by[e.k];return{e,i,d,win:d?e.t.reduce((s,n)=>s+ckPay(n,d),0):0}}),st=rows.filter(x=>x.d),
+    paid=st.reduce((s,x)=>s+x.e.p,0),won=st.reduce((s,x)=>s+x.win,0),net=won-paid,wt=st.reduce((s,x)=>s+x.e.t.filter(n=>ckWin(n,x.d)).length,0),nt=st.reduce((s,x)=>s+x.e.t.length,0);
+  $('hsum').innerHTML=HL.length?`<div class="cks"><div><small>จ่ายรวม (${st.length} งวดที่ออกแล้ว)</small><b>${fm(paid)} บาท</b></div><div><small>ถูกรางวัลรวม</small><b class="${won?'g':''}">${fm(won)} บาท</b></div><div><small>${net>=0?'กำไร':'ขาดทุน'}รวม</small><b class="${net>=0?'g':'r'}">${net>0?'+':''}${fm(net)} บาท</b></div></div><div class="cks"><div style="grid-column:1/-1"><small>ใบที่ถูกรางวัล</small><b>${wt} จาก ${nt} ใบ${HL.length>st.length?' · รอผล '+(HL.length-st.length)+' งวด':''}</b></div></div>`:'';
+  const mx=Math.max(0,Math.ceil(rows.length/5)-1);hPg=Math.min(hPg,mx);$('hpg').hidden=mx<1;$('hpg').innerHTML=pgHtml(hPg,mx+1,'data-hs="1"');
+  $('hlist').innerHTML=rows.length?rows.slice(hPg*5,hPg*5+5).map(({e,i,d,win})=>{const nt=win-e.p;
+    return `<div class="hi"><div class="hh"><b>${thLong(e.k)}</b><span class="sub">${e.t.length} ใบ · จ่าย ${fm(e.p)} บาท</span><span>${d?(win?`<b class="g">ถูก ${fm(win)} บาท</b>`:'<span class="sub">ไม่ถูกรางวัล</span>')+` · <b class="${nt>=0?'g':'r'}">${nt>0?'+':''}${fm(nt)}</b>`:'<span class="sub">รอผลออก</span>'}</span><button class="sbtn" data-hx="${i}" aria-label="ลบประวัติงวดนี้">ลบ</button></div><div>${e.t.map(n=>`<span class="ckc${d?(ckWin(n,d)?' w':' n'):''}"><span class="nm">${d?ckDig(n,d):n}</span></span>`).join('')}</div></div>`}).join(''):'<div class="sub" style="margin-top:1rem">ยังไม่มีประวัติ — ที่การ์ด "รายการที่ซื้อ" ในหน้าแรก กด "บันทึกเข้าประวัติ"</div>'}
+$('hpg').onclick=e=>{const b=e.target.closest('[data-hs]');if(!b||b.disabled)return;hPg='go' in b.dataset?+b.dataset.go:hPg+ +b.dataset.d;hRender()};
+$('hlist').onclick=e=>{const b=e.target.closest('[data-hx]');if(!b||!confirm('ลบประวัติงวดนี้? ลบแล้วกู้คืนไม่ได้'))return;HL.splice(+b.dataset.hx,1);hSave();hRender()};
+$('ckarc').onclick=()=>{if(!ckL.length)return;const v=$('ckad').value,k=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:all[+$('ckd').value].date;
+  if(!confirm('บันทึก '+ckL.length+' ใบ เป็นประวัติของงวด '+thLong(k)+'? ใบที่ซื้อตอนนี้จะถูกเคลียร์'))return;
+  HL.unshift({k,t:[...ckL],p:ckCost(),a:iso(new Date())});hSave();hPg=0;ckL=[];ckAct='';$('ckpr').value='';$('ckad').value='';try{localStorage.removeItem('ckpr')}catch(e){}ckPrize();hRender()};
+sUi();
+const bars=(rows,fmt)=>{const m=Math.max(...rows.map(r=>r[1]),1);
+  return rows.map(([k,v,x])=>`<div class="bar"><b>${k}</b><i style="width:${v/m*55+3}%"></i><em>${fmt(v,x)}</em></div>`).join('')};
+// รายการแบบแบ่งหน้า 5 ต่อหน้า ลูกศรมุมขวาบนของการ์ด
+const PGS={},PGR={};
+function pbars(id,rows,fmt){PGR[id]=[rows,fmt];PGS[id]=Math.min(PGS[id]||0,Math.max(0,Math.ceil(rows.length/5)-1));pshow(id)}
+function pshow(id){const[rows,fmt]=PGR[id],p=PGS[id],mx=Math.ceil(rows.length/5)-1,m=Math.max(...rows.map(r=>r[1]),1),el=$('pg_'+id);
+  $(id).innerHTML=rows.slice(p*5,p*5+5).map(([k,v,x])=>`<div class="bar"><b>${k}</b><i style="width:${v/m*55+3}%"></i><em>${fmt(v,x)}</em></div>`).join('');
+  el.hidden=mx<1;el.innerHTML=pgHtml(p,mx+1,'data-pg="'+id+'"')}
+// ปุ่มเลขหน้า (ไข่ปลา) ครั้งละไม่เกิน 5 วง รอบหน้าปัจจุบัน + ลูกศร
+function pgHtml(cur,tot,att){const s=Math.max(0,Math.min(cur-2,tot-5)),e=Math.min(tot,s+5);
+  let b=`<button ${att} data-d="-1" aria-label="หน้าก่อนหน้า" ${cur<=0?'disabled':''}>◀</button>`;
+  for(let i=s;i<e;i++)b+=`<button ${att} data-go="${i}" aria-label="หน้า ${i+1}" class="${i==cur?'on':''}">${i+1}</button>`;
+  return b+`<button ${att} data-d="1" aria-label="หน้าถัดไป" ${cur>=tot-1?'disabled':''}>▶</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;const k=b.dataset.pg;PGS[k]='go' in b.dataset?+b.dataset.go:PGS[k]+ +b.dataset.d;pshow(k)});
+const topN=(map,n)=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,n);
+function render(){
+  let f=$('df').value,t=$('dt').value;if(f&&t&&f>t)[f,t]=[t,f];
+  const ls=$('ls').value,ln=$('ln').value,base=all.filter(d=>(!f||d.date>=f)&&(!t||d.date<=t)&&(!ls||d.lu.s==ls)&&(!ln||d.lu.n==+ln)&&(!$('yr').value||d.date.slice(0,4)==$('yr').value)),base2=base.filter(d=>(!domSel.size||domSel.has(+d.date.slice(8)))),n=+$('n').value,R=n?base2.slice(0,n):base2;
+  domCnt={};base.forEach(d=>{const k=+d.date.slice(8);domCnt[k]=(domCnt[k]||0)+1});drawDom();
+  const af=[n,f,t,ls,ln,$('yr').value].filter(Boolean).length+(domSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=af||'';
+  dayCount=Array(7).fill(0);R.forEach(d=>dayCount[new Date(d.date+'T00:00').getDay()]++);
+  const D=pick<0?R:R.filter(d=>new Date(d.date+'T00:00').getDay()==pick);
+  $('range').textContent=(D.length?`${D.length} งวด · ${th(D[D.length-1].date)} – ${th(D[0].date)}`:'ไม่มีงวดในช่วงที่เลือก')+(pick<0?'':` · เฉพาะวัน${DAYS[pick][1]}`)+(domSel.size?` · วันที่ ${[...domSel].sort((a,b)=>a-b).join(', ')}`:'')+(ls||ln?` · ${ls?'ข้าง'+ls:''}${ln?(ls?' ':'')+ln+' ค่ำ':''}`:'');
+  const c2=new Map(),seen=new Map(),f3=new Map(),b3=new Map();
+  for(let i=0;i<100;i++)c2.set(String(i).padStart(2,'0'),0);
+  D.forEach((d,i)=>{
+    c2.set(d.last2,c2.get(d.last2)+1);if(!seen.has(d.last2))seen.set(d.last2,i);
+    d.front3.forEach(x=>f3.set(x,(f3.get(x)||0)+1));d.back3.forEach(x=>b3.set(x,(b3.get(x)||0)+1));
+  });
+  const max=Math.max(...c2.values(),1),zero=[...c2.values()].filter(v=>!v).length;
+  $('kpi').innerHTML=`<div><b>${D.length}</b><span>งวดที่วิเคราะห์</span></div><div><b>${max}</b><span>ครั้งสูงสุดของเลขท้าย 2 ตัว</span></div><div><b>${zero}</b><span>เลขท้าย 2 ตัวที่ยังไม่เคยออก</span></div><div><b>${(D.length/100).toFixed(2)}</b><span>ค่าคาดหวังต่อเลข (ครั้ง)</span></div>`;
+  $('heat').innerHTML=[...c2].map(([k,v])=>`<div data-k="${k}" data-ty="2" data-v="${v}" class="${dsel&&dsel.ty=='2'&&dsel.k==k?'sel':''}${dimK(k)?' dim':''}" style="background:rgba(var(--gr),${.1+v/max*.8});color:${v/max>.5?'var(--on)':'var(--navy)'}">${k}${act&&v&&!dimK(k)?`<em class="bd">${v}</em>`:''}</div>`).join('');syncSel();
+  {const m=$('m3').value,c=Array(1000).fill(0);
+    D.forEach(d=>(m=='first'?[d.first.slice(3)]:m=='all'?[...d.front3,...d.back3]:d[m]).forEach(x=>c[+x]++));
+    const mx=Math.max(...c,1);cnt3=c;
+    mx3=mx;draw3();}
+  patCnt={};c2.forEach((v,k)=>{const p=eo(k);patCnt[p]=(patCnt[p]||0)+v});cnt3.forEach((v,i)=>{const p=eo(String(i).padStart(3,'0'));patCnt[p]=(patCnt[p]||0)+v});drawPat();
+  {const t=['คู่คู่','คู่คี่','คี่คู่','คี่คี่'],c=t.map(x=>D.filter(d=>eo(d.last2)==x).length);
+    $('eo').innerHTML=bars(t.map((x,i)=>[x,c[i]]),(v)=>`${v} ครั้ง · ${D.length?(v/D.length*100).toFixed(1):0}%`)}
+  pbars('hot',topN(c2,15),v=>v+' ครั้ง');
+  const cold=[...c2.keys()].map(k=>[k,seen.has(k)?seen.get(k):D.length,seen.has(k)]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,15);
+  pbars('cold',cold,(v,s)=>s?v+' งวด':'ไม่เคยออก');
+  pbars('b3',topN(b3,15),v=>v+' ครั้ง');pbars('f3',topN(f3,15),v=>v+' ครั้ง');
+  shown=D;rpage=0;reco();drawRes();drawDrawer();calc();placeFilter();days();$('pos').innerHTML=[0,1,2,3,4,5].map(p=>{
+    const c=Array(10).fill(0);D.forEach(d=>c[+d.first[p]]++);const m=Math.max(...c,1);
+    return `<div><b style="font-size:.8rem">หลักที่ ${p+1}</b><div class="col">${c.map((v,i)=>`<i title="เลข ${i}: ${v} ครั้ง" style="height:${v/m*100}%"></i>`).join('')}</div><div class="lbl">${c.map((_,i)=>`<span>${i}</span>`).join('')}</div></div>`}).join('');
+}
+fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+  all=(j.draws||j).filter(d=>d.complete!==false).sort((a,b)=>b.date.localeCompare(a.date));
+  all.forEach(d=>d.lu=lunar(d.date));
+  $('n').onchange=render;$('ln').innerHTML='<option value="">ทุกค่ำ</option>'+[...Array(15)].map((_,i)=>`<option value="${i+1}">${i+1} ค่ำ</option>`).join('');
+  $('ckd').innerHTML=all.map((d,i)=>`<option value="${i}">${i?'':'งวดล่าสุด · '}${thLong(d.date)}</option>`).join('');
+  $('ckd').onchange=()=>ckPrize();ckTabs();ckPrize();
+  $('yr').innerHTML+=[...new Set(all.map(d=>d.date.slice(0,4)))].map(y=>`<option value="${y}">พ.ศ. ${+y+543}</option>`).join('');
+  $('yr').onchange=$('df').onchange=$('dt').onchange=$('ls').onchange=$('ln').onchange=render;
+  // เลือกงวด = ตั้งตัวกรองตามวันที่ วัน ข้างขึ้น/แรม ค่ำ ของงวดนั้นอัตโนมัติ
+  setNd(); // งวดที่กำลังจะออก ยังไม่มีผลรางวัล
+  $('dq').innerHTML+=`<option value="${nd.date}">งวดที่กำลังจะออก · ${th(nd.date)}</option>`+all.map((d,i)=>`<option value="${d.date}">${i?'':'งวดก่อนหน้า · '}${th(d.date)}</option>`).join('');
+  $('dq').onchange=()=>{const d=$('dq').value==nd.date?nd:all.find(x=>x.date==$('dq').value);if(!d)return;
+    domSel=new Set([+d.date.slice(8)]);pick=new Date(d.date+'T00:00').getDay();patSel=null;
+    $('yr').value='';$('ls').value=d.lu.s;$('ln').value=d.lu.n;$('n').value='0';$('df').value=$('dt').value='';render();chk(d)};
+  // ตรวจความคลาดเคลื่อนของงวดที่เลือก: วันเลื่อน / ค่ำใกล้รอยต่อ / ข้อมูลรางวัลไม่ครบหรือไม่ตรงกัน
+  const chk=d=>{const w=[],dd=+d.date.slice(8);
+    if(dd!=1&&dd!=16)w.push('งวดเลื่อน: ออกวันที่ '+dd+' ไม่ใช่วันที่ 1 หรือ 16');
+    if(d.lu.g<1)w.push('ค่ำใกล้รอยต่อวัน อาจคลาดเคลื่อน ±1 วันเมื่อเทียบปฏิทินทางการ');
+    const L=d.pending?[]:[['second',5],['third',10],['fourth',50],['fifth',100],['front3',2],['back3',2],['adjacent',2]].filter(([k,n])=>(d[k]||[]).length!=n).map(([k,n])=>k+' '+(d[k]||[]).length+'/'+n);
+    if(L.length)w.push('ข้อมูลรางวัลไม่ครบ: '+L.join(', '));
+    if(!d.pending&&!/^\d{6}$/.test(d.first))w.push('เลขรางวัลที่ 1 ผิดรูปแบบ');if(!d.pending&&!/^\d{2}$/.test(d.last2))w.push('เลขท้าย 2 ตัวผิดรูปแบบ');
+    $('dqn').innerHTML=(d.pending?'<div class="dqo">ประเมินการออก · ใช้วันที่ วัน และค่ำของงวดนี้กรองสถิติในอดีต</div>':'')+(w.length?w.map(x=>'<div class="dqw">⚠ '+x+'</div>').join(''):d.pending?'':'<div class="dqo">✓ ไม่พบความคลาดเคลื่อน</div>')};
+  $('dclr').onclick=()=>{$('yr').value='';$('dq').value='';$('dqn').innerHTML='';domSel.clear();patSel=null;pick=-1;$('n').value='0';$('df').value=$('dt').value=$('ls').value=$('ln').value='';render()};
+  $('df').min=$('dt').min=all[all.length-1].date;$('df').max=$('dt').max=all[0].date;render();
+}).catch(e=>$('range').textContent='โหลดข้อมูลไม่สำเร็จ: '+e);
+</script>
+</html>
