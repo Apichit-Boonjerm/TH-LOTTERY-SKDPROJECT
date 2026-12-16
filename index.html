@@ -257,15 +257,17 @@ const CKS=[d=>[d.first],d=>d.adjacent,d=>d.second,d=>d.third,d=>d.fourth,d=>d.fi
 const same=(a,b)=>[...a].filter((c,i)=>c==b[i]).length;
 let n3=false,n3L=[];try{n3L=JSON.parse(localStorage.getItem('n3')||'[]').filter(v=>/^\d{3}$/.test(v))}catch(e){} // N3: ใบแยกจากสลาก 6 หลัก ไม่ปนในสรุปเงิน/ประวัติ
 let ckL=[],ckAct='',ckPg=0,ckKey='',ckPg2=0;try{ckL=JSON.parse(localStorage.getItem('ck')||'[]').filter(v=>/^\d{6}$/.test(v))}catch(e){} // จำใบที่ซื้อข้ามการเปิดเว็บ
-const ckSave=()=>{try{localStorage.setItem('ck',JSON.stringify(ckL))}catch(e){}};
-const ckCost=()=>$('ckpr').value!==''?Math.max(0,+$('ckpr').value):S.price*ckL.length,ckPay=(n,d)=>CK.reduce((s,[,m,f])=>s+(f(n,d)?+m.replace(/,/g,''):0),0),fm=v=>v.toLocaleString('th-TH');
+const ckSave=()=>{}; // ใบเก็บในประวัติ (HL) ตามงวด · ckL/n3L เป็นแค่มุมมองของงวดที่เลือก
+const curE=()=>{const d=all[+$('ckd').value];return d&&HL.find(x=>x.k==d.date)};
+function syncL(){const e=curE();ckL=e?[...e.t]:[];n3L=e?[...e.n]:[];ckPg2=0}
+const ckCost=()=>{const e=curE();return e?e.p:0},ckPay=(n,d)=>CK.reduce((s,[,m,f])=>s+(f(n,d)?+m.replace(/,/g,''):0),0),fm=v=>v.toLocaleString('th-TH');
 const ckWin=(n,d)=>CK.some(([,,f])=>f(n,d));
 // หลักที่ได้รางวัลเป็นเขียว หลักที่ไม่ได้อะไรเป็นแดง (หน้า 3 = หลัก 1-3, ท้าย 3 = หลัก 4-6, ท้าย 2 = หลัก 5-6, รางวัลอื่น = ทุกหลัก)
 const ckSeg=[[0,6],[0,6],[0,6],[0,6],[0,6],[0,6],[0,3],[3,6],[4,6]];
 const ckDig=(n,d)=>{const g=Array(6).fill(0);CK.forEach(([,,f],i)=>{if(f(n,d))for(let j=ckSeg[i][0];j<ckSeg[i][1];j++)g[j]=1});return[...n].map((c,j)=>'<i class="'+(g[j]?'g':'r')+'">'+c+'</i>').join('')};
 function ckSum(d){const cost=ckCost(),win=ckL.reduce((s,n)=>s+ckPay(n,d),0),net=win-cost;
   return `<div class="cks"><div><small>ซื้อ ${ckL.length} ใบ</small><b>${fm(cost)} บาท</b></div><div><small>ถูกรางวัล</small><b class="${win?'g':''}">${fm(win)} บาท</b></div><div><small>${net>=0?'กำไร':'ขาดทุน'}</small><b class="${net>=0?'g':'r'}">${net>0?'+':''}${fm(net)} บาท</b></div></div><div class="cks"><div><small>เฉลี่ยต่อใบ · ราคา (หารจากยอดรวม)</small><b>${fm(+(cost/ckL.length).toFixed(2))} บาท</b></div><div><small>เฉลี่ยต่อใบ · รางวัล</small><b>${fm(+(win/ckL.length).toFixed(2))} บาท</b></div><div><small>เฉลี่ยต่อใบ · ${net>=0?'กำไร':'ขาดทุน'}</small><b class="${net>=0?'g':'r'}">${net>0?'+':''}${fm(+(net/ckL.length).toFixed(2))} บาท</b></div></div><div class="cks"><div style="grid-column:1/-1"><small>ใบที่ถูกรางวัล</small><b>${ckL.filter(n=>ckPay(n,d)).length} จาก ${ckL.length} ใบ (${(ckL.filter(n=>ckPay(n,d)).length/ckL.length*100).toFixed(1)}%)</b></div></div>`}
-const n3Save=()=>{try{localStorage.setItem('n3',JSON.stringify(n3L))}catch(e){}};
+const n3Save=()=>{};
 // N3: สามตรง=3 ตัวท้ายรางวัลที่ 1 · โต๊ด=เลขชุดเดียวกันสลับหลัก (ถ้าถูกสามตรงแล้วไม่ได้โต๊ด) · สองตรง=รางวัลเลขท้าย 2 ตัว (last2) เทียบ 2 ตัวท้ายของ N3 — ข้อนี้ยังไม่ยืนยัน · ไม่คิดเงินรางวัล (ขึ้นกับยอดขาย)
 const srt=x=>[...x].sort().join(''),n3Res=(n,d)=>{const f=d.first.slice(3),s=n==f;return{s,t:!s&&srt(n)==srt(f),two:n.slice(1)==d.last2}};
 const n3Dig=(n,d)=>{const r=n3Res(n,d);return[...n].map((c,j)=>'<i class="'+(r.s||r.t||(r.two&&j>0)?'g':'r')+'">'+c+'</i>').join('')};
@@ -276,15 +278,15 @@ function n3Prize(){const t=ckNum(),d=all[+$('ckd').value],o=$('ckr');if(t.length
   o.innerHTML=(w?'<div class="ckw">🎉 ถูก '+w+' รางวัล</div>':`<div class="ckl">N3 ${n} ไม่ถูกรางวัลในงวด ${th(d.date)} · ตัวเลขสีเขียวตรงกับเลขของคุณ สีแดงไม่ตรง</div>`)+rows.map(([a,g,ok,h])=>`<div class="ckp ${ok?'ok':'no'}"><span>${a}<small>${h}</small></span><span class="nm">${g}</span><b>${ok?'ถูก':'ไม่ถูก'}</b></div>`).join('')+'<div class="sub">N3 เช็กถูก/ไม่ถูกเท่านั้น ไม่คิดเงิน (เงินรางวัลขึ้นกับยอดขาย · รางวัลพิเศษสุ่มจากผู้ถูกสามตรง) · อิงสลาก 6 หลักของงวดเดียวกัน ตรวจกับสำนักงานสลากฯ อีกครั้ง</div>'}
 function ckTabs(){const d=all[+$('ckd').value];
   if(n3){n3Save();$('ckarw').hidden=true;$('ckbg').hidden=true;return $('ckt').innerHTML=n3L.length?n3L.map(n=>`<span class="ckc ${n3Res(n,d).s||n3Res(n,d).t||n3Res(n,d).two?'w':'n'}${n==ckAct?' on':''}" data-n="${n}"><span class="nm">${n3Dig(n,d)}</span><button data-x="${n}" aria-label="ลบ N3 ${n}">×</button></span>`).join('')+`<div class="sub" style="flex-basis:100%">${n3L.length} ใบ · รวม ${fm(n3L.length*S.n3p)} บาท (ใบละ ${fm(S.n3p)} · ไม่รวมในสรุปเงินของสลาก 6 หลัก)</div>`:'<div class="sub">ยังไม่มีใบ N3 กรอกเลข 3 หลักแล้วกด + หรือ Enter เพื่อเก็บ</div>'}
-  ckSave();$('ckpr').placeholder=S.price*ckL.length||S.price;const PB=5,mb=Math.max(0,Math.ceil(ckL.length/PB)-1);ckPg2=Math.min(ckPg2,mb);$('ckbg').hidden=mb<1;$('ckbi').textContent=(ckPg2*PB+1)+'–'+Math.min(ckL.length,ckPg2*PB+PB)+' จาก '+ckL.length;$('ckbp').disabled=ckPg2<=0;$('ckbn').disabled=ckPg2>=mb;
+  {const e=curE();$('ckpr').placeholder=S.price*ckL.length||S.price;if(document.activeElement!=$('ckpr'))$('ckpr').value=e&&e.p!=S.price*e.t.length?e.p:''}const PB=5,mb=Math.max(0,Math.ceil(ckL.length/PB)-1);ckPg2=Math.min(ckPg2,mb);$('ckbg').hidden=mb<1;$('ckbi').textContent=(ckPg2*PB+1)+'–'+Math.min(ckL.length,ckPg2*PB+PB)+' จาก '+ckL.length;$('ckbp').disabled=ckPg2<=0;$('ckbn').disabled=ckPg2>=mb;
   $('ckt').innerHTML=ckL.length?ckL.slice(ckPg2*PB,ckPg2*PB+PB).map(n=>`<span class="ckc ${ckWin(n,d)?'w':'n'}${n==ckAct?' on':''}" data-n="${n}"><span class="nm">${ckDig(n,d)}</span><button data-x="${n}" aria-label="ลบ ${n}">×</button></span>`).join('')+ckSum(d):'<div class="sub">ยังไม่มีใบที่ซื้อ กรอกเลข 6 หลักแล้วกด + หรือ Enter เพื่อเก็บ</div>'}
-function ckAdd(){const n=ckNum();if(n.length<(n3?3:6))return;if(n3){if(!n3L.includes(n))n3L.push(n)}else{if(!ckL.includes(n))ckL.push(n);ckPg2=Math.floor((ckL.length-1)/5)}ckAct=n;hAdd(all[+$('ckd').value].date,n);[...document.querySelectorAll('#ckb .dg')].forEach(x=>x.value='');document.querySelector('#ckb .dg').focus();ckPrize()}
+function ckAdd(){const n=ckNum();if(n.length<(n3?3:6))return;hAdd(all[+$('ckd').value].date,n);syncL();ckPg2=n3?0:Math.floor((ckL.length-1)/5);ckAct=n;[...document.querySelectorAll('#ckb .dg')].forEach(x=>x.value='');document.querySelector('#ckb .dg').focus();ckPrize()}
 $('ckbp').onclick=()=>{ckPg2--;ckTabs()};$('ckbn').onclick=()=>{ckPg2++;ckTabs()};
 $('ckpp').onclick=()=>{ckPg--;ckPrize(ckPg)};$('ckpn').onclick=()=>{ckPg++;ckPrize(ckPg)};
-$('ckadd').onclick=ckAdd;$('ckpr').oninput=()=>{try{localStorage.setItem('ckpr',$('ckpr').value)}catch(e){}ckTabs()};try{$('ckpr').value=localStorage.getItem('ckpr')||''}catch(e){}
+$('ckadd').onclick=ckAdd;$('ckpr').oninput=()=>{const e=curE();if(e){e.p=$('ckpr').value!==''?Math.max(0,+$('ckpr').value):S.price*e.t.length;hSave();hRender()}ckTabs()};
 $('ckb').addEventListener('keydown',e=>{if(e.key=='Enter')ckAdd()});
 $('ckt').onclick=e=>{const x=e.target.closest('[data-x]'),c=e.target.closest('[data-n]');
-  if(x){if(n3)n3L=n3L.filter(v=>v!=x.dataset.x);else ckL=ckL.filter(v=>v!=x.dataset.x);if(ckAct==x.dataset.x)ckAct='';ckPrize();return}
+  if(x){hDel(all[+$('ckd').value].date,x.dataset.x);syncL();if(ckAct==x.dataset.x)ckAct='';ckPrize();return}
   if(c){ckAct=c.dataset.n;[...document.querySelectorAll('#ckb .dg')].forEach(v=>v.value='');ckPrize()}};
 function ckPrize(pg){if(n3)return n3Prize();const t=ckNum(),n=t.length==6?t:ckAct,d=all[+$('ckd').value],o=$('ckr');if(typeof pg!='number'){const k=n+'|'+$('ckd').value;if(k!=ckKey){ckKey=k;ckPg=0}}
   if(t.length==6)ckAct='';ckTabs();
@@ -457,7 +459,7 @@ function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1
 $('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
 $('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
 $('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
-function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('ssh').value=S.close;$('ssn').textContent=ckL.length+' ใบ'+(n3L.length?' + N3 '+n3L.length+' ใบ':'')}
+function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
 $('sth').onchange=()=>setTheme($('sth').value);
 $('snm').oninput=()=>{S.name=$('snm').value.trim().slice(0,30);sSave()};
 $('snp').oninput=()=>{S.n3p=Math.max(0,+$('snp').value||0);sSave();ckTabs();hRender()};
@@ -467,25 +469,27 @@ $('ssh').oninput=()=>{const d=$('ssh').value.replace(/\D/g,'').slice(0,4);$('ssh
 $('ssh').onchange=()=>{const m=$('ssh').value.match(/^(\d{1,2}):?(\d{2})$/); // 930 = 9:30
   if(m&&+m[1]<24&&+m[2]<60){S.close=m[1].padStart(2,'0')+':'+m[2];sSave();reco()}
   $('ssh').value=S.close};
-$('sclr').onclick=()=>{if(!ckL.length&&!n3L.length||!confirm('ล้างใบที่ซื้อทั้งหมด '+ckL.length+' ใบ'+(n3L.length?' และ N3 '+n3L.length+' ใบ':'')+'?'))return;ckL=[];n3L=[];n3Save();ckAct='';$('ckpr').value='';try{localStorage.removeItem('ckpr')}catch(e){}ckPrize();sUi()};
+$('sclr').onclick=()=>{if(!HL.length||!confirm('ล้างใบที่ซื้อและประวัติทั้งหมด '+HL.length+' งวด? กู้คืนไม่ได้'))return;HL=[];hSave();ckAct='';syncL();ckPrize();hRender();sUi()};
 $('srst').onclick=()=>{S={price:80,n3p:20,close:'14:00',shift:{},name:S.name};sSave();setTheme('dark');sUi();ckTabs();reco()};
 // สำรอง/นำเข้า: ไฟล์ JSON {v,tickets,paid,settings,theme}
-$('sexp').onclick=()=>{const d={v:1,name:S.name||'',tickets:ckL,n3:n3L,history:HL,paid:$('ckpr').value,settings:S,theme:document.documentElement.dataset.theme},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='lottery-backup-'+(S.name?S.name.replace(/[\\/:*?"<>|]/g,'')+'-':'')+iso(new Date())+'.json';a.click();URL.revokeObjectURL(a.href);$('sbk').textContent='ส่งออกแล้ว · '+ckL.length+' ใบ'};
+$('sexp').onclick=()=>{const d={v:1,name:S.name||'',tickets:[],n3:[],history:HL,paid:'',settings:S,theme:document.documentElement.dataset.theme},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='lottery-backup-'+(S.name?S.name.replace(/[\\/:*?"<>|]/g,'')+'-':'')+iso(new Date())+'.json';a.click();URL.revokeObjectURL(a.href);$('sbk').textContent='ส่งออกแล้ว · '+HL.length+' งวด'};
 $('simp').onclick=()=>$('sfile').click();
 $('sfile').onchange=async()=>{const f=$('sfile').files[0];$('sfile').value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||d.v!==1||!Array.isArray(d.tickets))throw 0;
     const t=[...new Set(d.tickets.filter(v=>/^\d{6}$/.test(v)))],s=d.settings||{},sh={};
     for(const[k,v]of Object.entries(s.shift||{}))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(v))sh[k]=v;
     const hv=hClean(d.history);if(!confirm('นำเข้า'+(typeof d.name=='string'&&d.name?' ของ “'+d.name.slice(0,30)+'”':'')+' '+t.length+' ใบ ประวัติ '+hv.length+' งวด และการตั้งค่า? ข้อมูลปัจจุบันจะถูกแทนที่'))return;
-    n3L=Array.isArray(d.n3)?[...new Set(d.n3.filter(v=>/^\d{3}$/.test(v)))]:[];n3Save(); // ไฟล์สำรองเก่าไม่มี n3
-    ckL=t;ckAct='';ckSave();HL=hv;hSave();
-    $('ckpr').value=/^\d{0,7}$/.test(d.paid||'')?(d.paid||''):'';try{localStorage.setItem('ckpr',$('ckpr').value)}catch(e){}
+    const n3o=Array.isArray(d.n3)?[...new Set(d.n3.filter(v=>/^\d{3}$/.test(v)))]:[]; // ไฟล์สำรองเก่าไม่มี n3
+    ckAct='';HL=hv;hSave();legacyMove(t,n3o,String(d.paid||''));syncL();
     S={price:+s.price>=0?+s.price:80,n3p:+s.n3p>=0&&s.n3p!==undefined?+s.n3p:20,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh,name:typeof d.name=='string'?d.name.slice(0,30):''};sSave();
     setTheme(d.theme);sUi();stRender();setNd();reco();ckPrize();hRender();$('sbk').textContent='นำเข้าแล้ว · '+t.length+' ใบ'}
   catch(e){alert('ไฟล์ไม่ถูกต้อง ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้')}};
 // ประวัติการซื้อ: {k:วันที่งวด, t:[เลข], p:ยอดจ่าย, a:วันที่บันทึก}
 const hClean=a=>(Array.isArray(a)?a:[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.k)&&Array.isArray(e.t)&&+e.p>=0).map(e=>({k:e.k,t:e.t.filter(v=>/^\d{6}$/.test(v)),n:(Array.isArray(e.n)?e.n:[]).filter(v=>/^\d{3}$/.test(v)),p:+e.p,a:String(e.a||'')}));
 // กด + ที่ช่องตรวจ = ลงประวัติของงวดที่เลือกทันที (6 หลักคิดราคา S.price ต่อใบ · N3 เก็บใน e.n ไม่คิดเงิน)
+function hDel(k,n){const i=HL.findIndex(x=>x.k==k),e=HL[i];if(!e)return;if(n.length==3)e.n=e.n.filter(v=>v!=n);else if(e.t.includes(n)){e.t=e.t.filter(v=>v!=n);e.p=Math.max(0,e.p-S.price)}if(!e.t.length&&!e.n.length)HL.splice(i,1);hSave();hRender()}
+// ใบเก่าจากไฟล์สำรอง/ที่เก็บแบบเดิม ไม่รู้งวด → ใส่ในงวดล่าสุด
+function legacyMove(t,n,paid){if(!all.length||!(t.length||n.length))return;const k=all[0].date;t.forEach(x=>hAdd(k,x));n.forEach(x=>hAdd(k,x));const e=HL.find(x=>x.k==k);if(e&&t.length&&paid!==''&&/^\d{1,7}$/.test(paid)){e.p=+paid;hSave()}}
 function hAdd(k,n){let e=HL.find(x=>x.k==k);if(!e)HL.unshift(e={k,t:[],n:[],p:0,a:iso(new Date())});
   if(n.length==3){if(!e.n.includes(n))e.n.push(n)}else if(!e.t.includes(n)){e.t.push(n);e.p+=S.price}hSave();hRender()}
 let HL=[],hPg=0;try{HL=hClean(JSON.parse(localStorage.getItem('hist')||'[]'))}catch(e){}
@@ -502,7 +506,7 @@ $('cmpf').onchange=async()=>{const fs=[...$('cmpf').files];$('cmpf').value='';le
   for(const f of fs){try{const d=JSON.parse(await f.text());if(!d||d.v!==1||!Array.isArray(d.tickets))throw 0;
     CMP.push({name:(typeof d.name=='string'&&d.name.trim()?d.name.trim():f.name.replace(/\.json$/i,'')).slice(0,30),hl:hClean(d.history)})}catch(e){bad++}}
   if(bad)alert('อ่านไม่ได้ '+bad+' ไฟล์ ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้');cmpRender()};
-function hRender(){cmpRender();const by={};all.forEach(d=>by[d.date]=d);
+function hRender(){cmpRender();sUi();const by={};all.forEach(d=>by[d.date]=d);
   const rows=HL.map((e,i)=>{const d=by[e.k];return{e,i,d,win:d?e.t.reduce((s,n)=>s+ckPay(n,d),0):0}}),st=rows.filter(x=>x.d),
     paid=st.reduce((s,x)=>s+x.e.p,0),won=st.reduce((s,x)=>s+x.win,0),net=won-paid,wt=st.reduce((s,x)=>s+x.e.t.filter(n=>ckWin(n,x.d)).length,0),nt=st.reduce((s,x)=>s+x.e.t.length,0);
   $('hsum').innerHTML=HL.length?`<div class="cks"><div><small>จ่ายรวม (${st.length} งวดที่ออกแล้ว)</small><b>${fm(paid)} บาท</b></div><div><small>ถูกรางวัลรวม</small><b class="${won?'g':''}">${fm(won)} บาท</b></div><div><small>${net>=0?'กำไร':'ขาดทุน'}รวม</small><b class="${net>=0?'g':'r'}">${net>0?'+':''}${fm(net)} บาท</b></div></div><div class="cks"><div style="grid-column:1/-1"><small>ใบที่ถูกรางวัล</small><b>${wt} จาก ${nt} ใบ${HL.length>st.length?' · รอผล '+(HL.length-st.length)+' งวด':''}</b></div></div>`:'';
@@ -567,7 +571,9 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
   all.forEach(d=>d.lu=lunar(d.date));
   $('n').onchange=render;$('ln').innerHTML='<option value="">ทุกค่ำ</option>'+[...Array(15)].map((_,i)=>`<option value="${i+1}">${i+1} ค่ำ</option>`).join('');
   $('ckd').innerHTML=all.map((d,i)=>`<option value="${i}">${i?'':'งวดล่าสุด · '}${thLong(d.date)}</option>`).join('');
-  $('ckd').onchange=()=>ckPrize();ckTabs();ckPrize();
+  $('ckd').onchange=()=>{ckAct='';syncL();ckPrize()};
+  if(ckL.length||n3L.length){legacyMove(ckL,n3L,localStorage.getItem('ckpr')||'');try{['ck','n3','ckpr'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
+  syncL();ckTabs();ckPrize();
   $('yr').innerHTML+=[...new Set(all.map(d=>d.date.slice(0,4)))].map(y=>`<option value="${y}">พ.ศ. ${+y+543}</option>`).join('');
   $('yr').onchange=$('df').onchange=$('dt').onchange=$('ls').onchange=$('ln').onchange=render;
   // เลือกงวด = ตั้งตัวกรองตามวันที่ วัน ข้างขึ้น/แรม ค่ำ ของงวดนั้นอัตโนมัติ
