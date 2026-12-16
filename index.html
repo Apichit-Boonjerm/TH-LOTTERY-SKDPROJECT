@@ -189,6 +189,7 @@ select{width:100%;min-height:46px;font-size:16px}
   <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div id="rout"></div></div>
   <div class="card" id="aic"><h2>AI เลือกจากสถิติย้อนหลัง</h2><div class="sub">คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม <span id="aiw"></span></div><div id="aio"></div></div>
   <div class="card" id="rndc"><h2>สุ่มเลข</h2><div id="rndo"></div></div>
+  <div class="card" id="astc"><h2>ดวงดาว &amp; เลขศาสตร์</h2><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><label class="sub">วันเกิด (ค.ศ.) <input type="date" id="bd"></label><div id="asto"></div></div>
   <div class="card" id="chk"><h2>ตรวจรางวัล</h2><div class="sub" id="cksub">ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ</div><div class="tablist ckm"><button data-m="6" class="on">สลาก 6 หลัก</button><button data-m="3">N3 · 3 หลัก</button></div><div class="ckrow"><div id="ckb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><button id="ckadd" aria-label="เพิ่มเลขนี้เป็นแท็บ" title="เก็บเลขนี้ (Enter)">+</button></div><div class="ck"><select id="ckd" aria-label="งวด"></select></div></div>
   <div class="card" id="ckbuy"><div class="ckhd"><h2>รายการที่ซื้อ</h2><div class="pager" id="ckbg" hidden><span id="ckbi"></span><button id="ckbp" aria-label="หน้าก่อนหน้า">◀</button><button id="ckbn" aria-label="หน้าถัดไป">▶</button></div><label class="ckpv">ยอดรวมที่จ่าย <input id="ckpr" type="number" inputmode="numeric" min="0" placeholder="80" aria-label="ยอดรวมที่จ่าย"> บาท <small>เว้นว่าง = คิดใบละ 80 บาท · ใส่ยอดรวมจริงถ้าซื้อแพงกว่า ระบบหารเฉลี่ยราคาต่อใบให้</small></label></div><div id="ckt"></div><div class="ckar" id="ckarw" hidden><label>งวดของใบเหล่านี้ <input type="date" id="ckad"></label><button id="ckarc" class="sbtn">บันทึกเข้าประวัติ</button><small>เว้นวันที่ว่าง = งวดที่เลือกตรวจด้านบน · ใส่วันที่ถ้าซื้อไว้ล่วงหน้าก่อนผลออก</small></div></div>
   <div class="card" id="ckres"><div class="ckhd"><h2>รางวัลที่ออก</h2><div class="pager" id="ckpg" hidden><span id="ckpi"></span><button id="ckpp" aria-label="หน้าก่อนหน้า">◀</button><button id="ckpn" aria-label="หน้าถัดไป">▶</button></div></div><div id="ckr" aria-live="polite"></div></div>
@@ -497,6 +498,16 @@ function hAdd(k,n){let e=HL.find(x=>x.k==k);if(!e)HL.unshift(e={k,t:[],n:[],p:0,
   if(n.length==3){if(!e.n.includes(n))e.n.push(n)}else if(!e.t.includes(n)){e.t.push(n);e.p+=S.price}hSave();hRender()}
 let HL=[],hPg=0;try{HL=hClean(JSON.parse(localStorage.getItem('hist')||'[]'))}catch(e){}
 const hSave=()=>{try{localStorage.setItem('hist',JSON.stringify(HL))}catch(e){}};
+// ศาสตร์ดวงดาว/เลขศาสตร์ (เพื่อความบันเทิง): ราศี + วันเกิด + เลขชีวิต จากวันเกิด → เลขประจำงวดที่ไม่ซ้ำกันในแต่ละงวด · วันเกิดเก็บในเครื่องเท่านั้น ไม่อยู่ในไฟล์สำรอง
+let BD='';try{BD=localStorage.getItem('bd')||''}catch(e){}
+const ZOD=[[1,20,'กุมภ์'],[2,19,'มีน'],[3,21,'เมษ'],[4,20,'พฤษภ'],[5,21,'เมถุน'],[6,21,'กรกฎ'],[7,23,'สิงห์'],[8,23,'กันย์'],[9,23,'ตุลย์'],[10,23,'พิจิก'],[11,22,'ธนู'],[12,22,'มังกร']];
+function astRender(){const o=$('asto');$('bd').value=BD;if(!/^\d{4}-\d{2}-\d{2}$/.test(BD)||!nd)return o.innerHTML='<div class="sub">ใส่วันเกิดเพื่อดูราศี เลขชีวิต และเลขประจำงวด</div>';
+  const [y,m,d]=BD.split('-').map(Number);let z='มังกร';ZOD.forEach(([zm,zd,n])=>{if(m>zm||m==zm&&d>=zd)z=n});
+  let lp=[...BD.replace(/\D/g,'')].reduce((a,c)=>a+ +c,0);while(lp>9)lp=[...String(lp)].reduce((a,c)=>a+ +c,0);
+  let h=2166136261;for(const c of BD+nd.date)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  const dg=[];for(let i=0;i<6;i++){h=(Math.imul(h,1664525)+1013904223)>>>0;dg.push((h>>>16)%10)}dg[5]=lp;const n=dg.join('');
+  o.innerHTML=`<div class="sub">ราศี${z} · เกิดวัน${DAYS[new Date(BD+'T00:00').getDay()][1]} · เลขชีวิต ${lp}</div><div class="pk">${n}</div><div class="sub">เลขประจำงวด ${th(nd.date)} ของคุณ (ผสมวันเกิดกับวันที่งวด ใช้เลขชีวิตเป็นหลักท้าย)</div><div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`}
+$('bd').onchange=()=>{BD=$('bd').value;try{localStorage.setItem('bd',BD)}catch(e){}astRender()};
 // การ์ดเลขแนะนำ: ① จากสถิติย้อนหลัง (หลักละตัวที่ออกบ่อยสุดของรางวัลที่ 1) ② สุ่ม · เก็บลงประวัติของงวดที่กำลังจะออก
 const rnd10=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return[...a].map(x=>x%10).join('')};
 let aiR=rnd10();
@@ -507,8 +518,8 @@ function aiRender(){if(!all.length||!nd)return;
   const box=(id,n,extra)=>$(id).innerHTML=`<div class="pk">${n}</div>${extra}<div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`;
   box('aio',n6,`<div class="sub">หลักละตัวที่ออกบ่อยสุดจาก ${all.length} งวด (${pc}) · เลขท้าย 2 ตัวที่ออกบ่อยสุด ${t2} (${v2} ครั้ง)</div>`);
   box('rndo',aiR,'<div class="sub">สุ่มใหม่ทุกครั้งที่กด ไม่เกี่ยวกับสถิติ</div><div class="rbt2"><button class="sbtn" id="rndb">สุ่มใหม่</button></div>');
-  $('aiw').textContent='งวดที่เก็บลง: '+th(nd.date)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#aic,#rndc')){hAdd(nd.date,b.dataset.add);b.textContent='เก็บแล้ว ✓';return}
+  $('aiw').textContent='งวดที่เก็บลง: '+th(nd.date);astRender()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#aic,#rndc,#astc')){hAdd(nd.date,b.dataset.add);b.textContent='เก็บแล้ว ✓';return}
   if(e.target.id=='rndb'){aiR=rnd10();aiRender()}});
 // เทียบกับไฟล์ของคนอื่น: อ่านอย่างเดียว เก็บในหน่วยความจำ ไม่แตะ HL/ckL/localStorage
 let CMP=[];const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
