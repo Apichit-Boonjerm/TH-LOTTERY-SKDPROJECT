@@ -219,6 +219,7 @@ select{width:100%;min-height:46px;font-size:16px}
   <div id="t4" hidden>
   <div class="card" id="set"><h2>ตั้งค่า</h2>
     <div class="srow"><div><b>โหมดสี</b><small>เลือกชุดสีของทั้งเว็บ รวมแถบแท็บ</small></div><select id="sth"><optgroup label="มืด"><option value="dark">มืด (ค่าเริ่มต้น)</option><option value="gold">ดำ-ทอง</option><option value="mono">ดำ-ขาว</option></optgroup><optgroup label="สว่าง"><option value="light">สว่าง (ค่าเริ่มต้น)</option><option value="l-orange">สว่าง · ส้ม</option><option value="l-mono">สว่าง · ขาว-ดำ</option></optgroup></select></div>
+    <div class="srow"><div><b>ชื่อโปรไฟล์</b><small>ใส่ชื่อของคุณ จะติดไปกับไฟล์สำรอง เวลาแชร์ให้คนอื่นนำเข้าจะรู้ว่าเป็นของใคร</small></div><span><input id="snm" type="text" maxlength="30" placeholder="ชื่อ" style="width:9rem"></span></div>
     <div class="srow"><div><b>ราคาต่อใบ (เริ่มต้น)</b><small>ใช้คำนวณยอดจ่ายในรายการที่ซื้อ เมื่อไม่ได้ใส่ยอดรวมเอง</small></div><span><input id="ssp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>เวลาปิดรับซื้อ</b><small>ในวันออกรางวัล หลังเวลานี้ปุ่มจะเป็น "หมดเวลาซื้อ"</small></div><span><input id="ssh" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาปิดรับซื้อ 24 ชั่วโมง"> น.</span></div>
     <div class="srow"><div><b>ใบที่ซื้อที่เก็บไว้</b><small id="ssn"></small></div><button id="sclr" class="sbtn">ล้างทั้งหมด</button></div>
@@ -451,8 +452,9 @@ function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1
 $('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
 $('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
 $('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
-function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('ssh').value=S.close;$('ssn').textContent=ckL.length+' ใบ'+(n3L.length?' + N3 '+n3L.length+' ใบ':'')}
+function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snm').value=S.name||'';$('ssh').value=S.close;$('ssn').textContent=ckL.length+' ใบ'+(n3L.length?' + N3 '+n3L.length+' ใบ':'')}
 $('sth').onchange=()=>setTheme($('sth').value);
+$('snm').oninput=()=>{S.name=$('snm').value.trim().slice(0,30);sSave()};
 $('ssp').oninput=()=>{S.price=Math.max(0,+$('ssp').value||0);sSave();ckTabs()};
 // พิมพ์เวลา 24 ชม. ช่องเดียว (เช่น 1430 หรือ 14:30) ใส่ : ให้เอง ถ้าไม่ถูกต้องคืนค่าเดิม
 $('ssh').oninput=()=>{const d=$('ssh').value.replace(/\D/g,'').slice(0,4);$('ssh').value=d.length==4?d.slice(0,2)+':'+d.slice(2):d};
@@ -462,17 +464,17 @@ $('ssh').onchange=()=>{const m=$('ssh').value.match(/^(\d{1,2}):?(\d{2})$/); // 
 $('sclr').onclick=()=>{if(!ckL.length&&!n3L.length||!confirm('ล้างใบที่ซื้อทั้งหมด '+ckL.length+' ใบ'+(n3L.length?' และ N3 '+n3L.length+' ใบ':'')+'?'))return;ckL=[];n3L=[];n3Save();ckAct='';$('ckpr').value='';try{localStorage.removeItem('ckpr')}catch(e){}ckPrize();sUi()};
 $('srst').onclick=()=>{S={price:80,close:'14:00',shift:{}};sSave();setTheme('dark');sUi();ckTabs();reco()};
 // สำรอง/นำเข้า: ไฟล์ JSON {v,tickets,paid,settings,theme}
-$('sexp').onclick=()=>{const d={v:1,tickets:ckL,n3:n3L,history:HL,paid:$('ckpr').value,settings:S,theme:document.documentElement.dataset.theme},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='lottery-backup-'+iso(new Date())+'.json';a.click();URL.revokeObjectURL(a.href);$('sbk').textContent='ส่งออกแล้ว · '+ckL.length+' ใบ'};
+$('sexp').onclick=()=>{const d={v:1,name:S.name||'',tickets:ckL,n3:n3L,history:HL,paid:$('ckpr').value,settings:S,theme:document.documentElement.dataset.theme},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='lottery-backup-'+(S.name?S.name.replace(/[\\/:*?"<>|]/g,'')+'-':'')+iso(new Date())+'.json';a.click();URL.revokeObjectURL(a.href);$('sbk').textContent='ส่งออกแล้ว · '+ckL.length+' ใบ'};
 $('simp').onclick=()=>$('sfile').click();
 $('sfile').onchange=async()=>{const f=$('sfile').files[0];$('sfile').value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||d.v!==1||!Array.isArray(d.tickets))throw 0;
     const t=[...new Set(d.tickets.filter(v=>/^\d{6}$/.test(v)))],s=d.settings||{},sh={};
     for(const[k,v]of Object.entries(s.shift||{}))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(v))sh[k]=v;
-    const hv=hClean(d.history);if(!confirm('นำเข้า '+t.length+' ใบ ประวัติ '+hv.length+' งวด และการตั้งค่า? ข้อมูลปัจจุบันจะถูกแทนที่'))return;
+    const hv=hClean(d.history);if(!confirm('นำเข้า'+(typeof d.name=='string'&&d.name?' ของ “'+d.name.slice(0,30)+'”':'')+' '+t.length+' ใบ ประวัติ '+hv.length+' งวด และการตั้งค่า? ข้อมูลปัจจุบันจะถูกแทนที่'))return;
     n3L=Array.isArray(d.n3)?[...new Set(d.n3.filter(v=>/^\d{3}$/.test(v)))]:[];n3Save(); // ไฟล์สำรองเก่าไม่มี n3
     ckL=t;ckAct='';ckSave();HL=hv;hSave();
     $('ckpr').value=/^\d{0,7}$/.test(d.paid||'')?(d.paid||''):'';try{localStorage.setItem('ckpr',$('ckpr').value)}catch(e){}
-    S={price:+s.price>=0?+s.price:80,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh};sSave();
+    S={price:+s.price>=0?+s.price:80,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh,name:typeof d.name=='string'?d.name.slice(0,30):''};sSave();
     setTheme(d.theme);sUi();stRender();setNd();reco();ckPrize();hRender();$('sbk').textContent='นำเข้าแล้ว · '+t.length+' ใบ'}
   catch(e){alert('ไฟล์ไม่ถูกต้อง ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้')}};
 // ประวัติการซื้อ: {k:วันที่งวด, t:[เลข], p:ยอดจ่าย, a:วันที่บันทึก}
