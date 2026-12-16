@@ -405,7 +405,7 @@ function mkDg(sel,cb,lim=()=>6){const dg=[...document.querySelectorAll(sel+' .dg
   const fill=(i,s)=>{for(const c of s){if(i>=lim())break;dg[i++].value=c}dg[Math.min(i,lim()-1)].focus();cb()};
   dg.forEach((x,i)=>{x.placeholder=' ';
     x.oninput=()=>{const s=x.value.replace(/\D/g,'');x.value='';if(s)fill(i,s);else cb()};
-    x.onkeydown=e=>{if(e.key=='Backspace'&&!x.value&&i>0){dg[i-1].value='';dg[i-1].focus();cb();e.preventDefault()}
+    x.onkeydown=e=>{if(e.key=='Backspace'&&i>0){(x.value?x:dg[i-1]).value='';dg[i-1].focus();cb();e.preventDefault()} // ลบแล้วย้อนไปช่องก่อนหน้าทุกครั้ง
       else if(e.key=='ArrowLeft'&&i>0)dg[i-1].focus();else if(e.key=='ArrowRight'&&i<lim()-1)dg[i+1].focus()};
     x.onfocus=()=>x.select();
     x.onpaste=e=>{e.preventDefault();const s=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,lim());if(s){dg.forEach(d=>d.value='');fill(0,s)}}});
