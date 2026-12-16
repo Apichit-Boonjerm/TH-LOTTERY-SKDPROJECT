@@ -187,7 +187,7 @@ select{width:100%;min-height:46px;font-size:16px}
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
   <div id="t0">
   <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div class="rsec" id="aic"><h3>AI เลือกจากสถิติย้อนหลัง</h3><div class="sub">คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม</div><div id="rout"></div></div>
-  <div class="rsec" id="rndc"><h3>AI สุ่มเลข</h3><div class="sub">สุ่มจริงในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย</div><div id="rndo"></div></div>
+  <div class="rsec" id="rndc"><h3 style="display:flex;justify-content:space-between;align-items:center">AI สุ่มเลข <button class="sbtn" id="rndb">สุ่มใหม่</button></h3><div class="sub">สุ่มจริงในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย</div><div id="rndo"></div></div>
   <div class="rsec" id="xa1"><h3>AI ภายนอก · วิเคราะห์สถิติย้อนหลัง</h3><div class="sub">ส่งสถิติผลรางวัลไปให้ Claude (Anthropic) ผ่านคีย์ของคุณ มีค่าใช้จ่ายตามการใช้งาน · ไม่ใช่การทำนาย</div><div id="xa1o"><button class="sbtn" data-ai="stat" data-o="xa1o">ถาม AI</button></div></div>
   <div class="rsec" id="xa2"><h3>AI ภายนอก · สุ่มเลข</h3><div class="sub">ส่งสถิติผลรางวัลไปให้ Claude (Anthropic) ผ่านคีย์ของคุณ มีค่าใช้จ่ายตามการใช้งาน · ไม่ใช่การทำนาย</div><div id="xa2o"><button class="sbtn" data-ai="rand" data-o="xa2o">ถาม AI</button></div></div>
   </div>
@@ -537,7 +537,7 @@ async function aiClick(b){const o=$(b.dataset.o);b.disabled=true;b.textContent='
 const rnd10=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return[...a].map(x=>x%10).join('')};
 const rs=(n,k)=>{const q=new Set();while(q.size<k)q.add(rnd10().slice(0,n));return[...q]},rndSet=()=>({d2:rs(2,3),d3:rs(3,3),n6:rnd10(),why:''});let aiR=rndSet();
 function aiRender(){if(!all.length||!nd)return;
-  $('rndo').innerHTML=pickHtml(aiR)+'<div class="rbt2"><button class="sbtn" id="rndb">สุ่มใหม่</button></div>';
+  $('rndo').innerHTML=pickHtml(aiR);
   astRender()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc,#xa1,#xa2')){hAdd(nd.date,b.dataset.add);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓';return}
   const q=e.target.closest('[data-ai]');if(q&&!q.disabled)return aiClick(q);
