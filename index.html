@@ -172,7 +172,7 @@ footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
 /* แท็บสถิติ: โทรศัพท์/จอแคบเรียงเป็นคอลัมน์เดียว (เว็บจอกว้างใช้เลย์เอาต์เดิม) ความถี่ → วันที่ออก → คู่/คี่ → วันที่สลากออก → ความถี่เลขท้าย · กดหัวข้อเพื่อหุบ/ขยาย */
 @media(max-width:900px){#t1 .layout{display:flex;flex-direction:column;gap:1rem}#t1 .sidecol,#t1 .lcol{display:flex;flex-direction:column;gap:1rem;width:100%}#t1 .layout>.card,#t1 .layout .side{margin:0}}
 #t1 .side h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t1 .side h2::after{content:'▾';color:var(--mute)}
-#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}#mons button{width:auto;min-width:2.5rem;padding:0 .8rem;border-radius:999px}:is([data-theme=light],[data-theme^=l-]) #mons button.on{color:#fff}#t1 .sidecol>#mon{grid-column:1/-1}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
+#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}#t4>.card>h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t4>.card>h2::after{content:'▾';color:var(--mute)}#t4>.card.cl>h2::after{content:'▸'}#t4>.card.cl>:not(h2){display:none}#mons button{width:auto;min-width:2.5rem;padding:0 .8rem;border-radius:999px}:is([data-theme=light],[data-theme^=l-]) #mons button.on{color:#fff}#t1 .sidecol>#mon{grid-column:1/-1}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
 /* ผลการออกรางวัลบนมือถือ: วันที่ซ้าย เลขรางวัลที่ 1 ขวา ป้ายเลขรองเต็มบรรทัดล่าง */
 @media(max-width:600px){.rr{grid-template-columns:1fr;gap:.4rem;padding:1rem 0;text-align:center}.rd{font-size:.85rem}.r1{font-size:2rem;letter-spacing:.15rem;white-space:nowrap}.rc{justify-content:center;gap:.3rem}.rc span{font-size:.72rem;padding:.15rem .5rem;white-space:nowrap}}
 @media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px 12px 0 0}
@@ -605,6 +605,11 @@ document.querySelectorAll('#t1 .side h2').forEach(h=>{h.tabIndex=0;h.setAttribut
 const t1Tog=h=>h.closest('.card').classList.toggle('cl');
 $('t1').addEventListener('click',e=>{const h=e.target.closest('.side h2');if(h)t1Tog(h)});
 $('t1').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.side h2');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();t1Tog(h)}});
+// หน้าตั้งค่า: กดหัวข้อการ์ดเพื่อหุบ/ขยาย เริ่มต้นหุบทุกการ์ดยกเว้นบัญชี
+document.querySelectorAll('#t4>.card').forEach(c=>{const h=c.querySelector('h2');h.tabIndex=0;h.setAttribute('role','button');if(c.id!='acc')c.classList.add('cl')});
+const t4Tog=h=>h.closest('.card').classList.toggle('cl');
+$('t4').addEventListener('click',e=>{const h=e.target.closest('#t4>.card>h2');if(h)t4Tog(h)});
+$('t4').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('#t4>.card>h2');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();t4Tog(h)}});
 // เมนูซ้ายของหน้าคำนวณ: สร้างจากหัวข้อ h2 ของการ์ดในหน้า กดแล้วเลื่อนไปหัวข้อนั้น
 function cnavBuild(){$('cnav').innerHTML=[...document.querySelectorAll('#cmain>.card:not([hidden])')].map(c=>`<button data-go="${c.id}">${c.querySelector('h2').innerHTML.replace(/<span.*<\/span>/,'')}</button>`).join('')}
 function featApply(){$('astc').hidden=!S.astro;cnavBuild();
