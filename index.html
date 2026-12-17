@@ -138,10 +138,12 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 #rep{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:1rem}#rep[hidden]{display:none}#repc{max-width:34rem;width:100%;max-height:88vh;overflow:auto;margin:0}.rps{border-top:1px solid var(--line);padding:.8rem 0;display:flex;flex-direction:column;gap:.4rem}.rps:first-of-type{border-top:0}.rpw{display:flex;flex-wrap:wrap;gap:.4rem}
 .qb{font-size:.7rem;font-weight:700;color:var(--gold);margin:0 .2rem}
 .ckocr{margin-top:.8rem;text-align:center}.ckocr .sub{margin:.5rem 0 0}
-.toptabs+.card,#sum[hidden]~#filter[hidden]~#t2>.card:first-child,#sum[hidden]~#filter[hidden]~#t3>.card:first-child{border-top-left-radius:0}
+.toptabs+.card,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child{border-top-left-radius:0}
 #sum:not([hidden]),#sum[hidden]~#t0>.card:first-child,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child,#sum[hidden]~#t4>.card:first-child,#sum[hidden]~#t5>.card:first-child,#t1 .layout>:first-child>.card:first-child{border-top:0;border-top-left-radius:0}
 #sum .kpi{margin-top:0}
-#filter{padding:.9rem 1rem;margin:0 0 1rem;border-top-left-radius:0}#filter h3{margin:0 0 .5rem;font-size:.8rem;font-weight:600;color:var(--mute)}.fgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem 1.5rem;margin-top:.9rem}.fg .fl{flex-direction:column;align-items:stretch}.fg .fl label{flex:none;min-width:0}.fact{margin-top:1rem;display:flex;justify-content:flex-end}
+#filter{position:fixed;top:0;right:0;bottom:0;width:min(22rem,100vw);margin:0;padding:.4rem 1.1rem 1.5rem;overflow:auto;z-index:60;border-radius:16px 0 0 16px;transform:translateX(105%);transition:transform .22s;box-shadow:-8px 0 30px var(--sh)}#filter.open{transform:none}#filter[hidden]{display:none}
+#fbk{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5)}#fbk[hidden]{display:none}
+#ffab{position:fixed;right:1rem;bottom:1rem;z-index:50;width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:var(--on);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px var(--sh)}#ffab[hidden]{display:none}#ffab svg{width:1.5rem;height:1.5rem}#ffab em{position:absolute;top:-.25rem;right:-.25rem;min-width:1.2rem;height:1.2rem;padding:0 .25rem;border-radius:999px;background:#d33;color:#fff;font:700 .7rem/1.2rem Prompt,sans-serif;text-align:center;font-style:normal}#ffab em:empty{display:none}#filter h3{margin:0 0 .5rem;font-size:.8rem;font-weight:600;color:var(--mute)}.fgs{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:.9rem}.fg .fl{flex-direction:column;align-items:stretch}.fg .fl label{flex:none;min-width:0}.fact{margin-top:1rem;display:flex;justify-content:flex-end}
 #ftog{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--navy);font:700 1rem Prompt,sans-serif;cursor:pointer;padding:0}
 #fcnt:not(:empty){background:var(--bdbg);color:var(--bdtx);border-radius:999px;padding:.1rem .5rem;font-size:.7rem;margin-left:.3rem}
 #filter.col #fbody{display:none}#filter.col #ftog span:last-child{transform:rotate(-90deg)}
@@ -229,7 +231,8 @@ footer{padding-bottom:8rem}
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
-  <aside id="filter" class="card" aria-label="ตัวกรอง"><button id="ftog" type="button" aria-expanded="false"><span>ตัวกรอง <span id="fcnt"></span></span><span>▾</span></button>
+  <div id="fbk" hidden></div><button id="ffab" type="button" aria-label="เปิดตัวกรอง" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/></svg><em id="fcnt2"></em></button>
+  <aside id="filter" class="card" aria-label="ตัวกรอง"><button id="ftog" type="button" aria-label="ปิดตัวกรอง"><span>ตัวกรอง <span id="fcnt"></span></span><span>✕</span></button>
   <div id="fbody"><div class="fgs">
     <div class="fg"><h3>งวด / ช่วงข้อมูล</h3><div class="fl"><label>เลือกงวด <select id="dq"><option value="">— ไม่เลือก —</option></select><div id="dqn" aria-live="polite"></div></label><label>ปี (ย้อนหลัง) <select id="yr"><option value="">ทุกปี</option></select></label><label>ช่วงข้อมูล <select id="n"><option value="0">ทั้งหมด</option><option value="100">100 งวดล่าสุด</option><option value="50">50 งวดล่าสุด</option><option value="24">24 งวดล่าสุด</option></select></label></div></div>
     <div class="fg"><h3>ช่วงวันที่</h3><div class="fl"><label>ตั้งแต่วันที่ <input type="date" id="df"></label><label>ถึงวันที่ <input type="date" id="dt"></label></div></div>
@@ -522,13 +525,15 @@ document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button'
   if(b.id=='burger'){const o=!e.currentTarget.classList.contains('open');e.currentTarget.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
   e.currentTarget.classList.remove('open');$('burger').setAttribute('aria-expanded','false');$('burgerl').textContent=b.textContent;
   document.querySelectorAll('.toptabs button[data-tt]').forEach(x=>x.classList.toggle('on',x==b));
-  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0';document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
+  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0';$('ffab').hidden=$('filter').hidden;fOpen(false);document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
 // ช่องกรองเริ่มที่ระดับเดียวกับการ์ดความถี่ (หรือการ์ดแรกของแท็บ) แล้วตรึงที่ 16px เมื่อเลื่อนลง (ไม่สูงกว่าแท็บ)
 function placeFilter(){}
 addEventListener('scroll',()=>{document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
-$('filter').hidden=true; // ตัวกรองมีผลเฉพาะ รางวัล/สถิติ/การวิเคราะห์ · หน้าแรกไม่ใช้
-$('ftog').onclick=()=>{const c=$('filter').classList.toggle('col');$('ftog').setAttribute('aria-expanded',!c)};
-$('filter').classList.add('col');
+$('filter').hidden=true;$('ffab').hidden=true; // ตัวกรองมีผลเฉพาะ รางวัล/สถิติ/การวิเคราะห์ · หน้าแรกไม่ใช้
+const fOpen=o=>{$('filter').classList.toggle('open',o);$('fbk').hidden=!o;$('ffab').setAttribute('aria-expanded',o);if(o)$('ftog').focus()};
+$('ffab').onclick=()=>fOpen(true);$('ftog').onclick=$('fbk').onclick=()=>{fOpen(false);$('ffab').focus()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('filter').classList.contains('open'))fOpen(false)});
+
 $('dom').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;domSel.has(k)?domSel.delete(k):domSel.add(k);render()};
 const PR=[['รางวัลที่ 1',1e-6,(n,d)=>d.first==n],['ข้างเคียงรางวัลที่ 1',2e-6,(n,d)=>d.adjacent.includes(n)],['รางวัลที่ 2',5e-6,(n,d)=>d.second.includes(n)],['รางวัลที่ 3',1e-5,(n,d)=>d.third.includes(n)],['รางวัลที่ 4',5e-5,(n,d)=>d.fourth.includes(n)],['รางวัลที่ 5',1e-4,(n,d)=>d.fifth.includes(n)],['เลขหน้า 3 ตัว',2e-3,(n,d)=>d.front3.includes(n.slice(0,3))],['เลขท้าย 3 ตัว',2e-3,(n,d)=>d.back3.includes(n.slice(3))],['เลขท้าย 2 ตัว',1e-2,(n,d)=>d.last2==n.slice(4)]];
 const pct=p=>(p*100>=0.1?(p*100).toFixed(2):(p*100).toPrecision(2))+'%',one=p=>'1 ใน '+Math.round(1/p).toLocaleString('th-TH');
@@ -795,7 +800,7 @@ function render(){
   let f=$('df').value,t=$('dt').value;if(f&&t&&f>t)[f,t]=[t,f];
   const ls=$('ls').value,ln=$('ln').value,base=all.filter(d=>(!f||d.date>=f)&&(!t||d.date<=t)&&(!ls||d.lu.s==ls)&&(!ln||d.lu.n==+ln)&&(!$('yr').value||d.date.slice(0,4)==$('yr').value)),base2=base.filter(d=>(!domSel.size||domSel.has(+d.date.slice(8)))&&(!monSel.size||monSel.has(+d.date.slice(5,7)))),n=+$('n').value,R=n?base2.slice(0,n):base2;
   domCnt={};base.forEach(d=>{const k=+d.date.slice(8);domCnt[k]=(domCnt[k]||0)+1});drawDom();monCnt={};base.forEach(d=>{const k=+d.date.slice(5,7);monCnt[k]=(monCnt[k]||0)+1});drawMon();
-  const af=[n,f,t,ls,ln,$('yr').value].filter(Boolean).length+(domSel.size?1:0)+(monSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=af||'';
+  const af=[n,f,t,ls,ln,$('yr').value].filter(Boolean).length+(domSel.size?1:0)+(monSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=$('fcnt2').textContent=af||'';
   dayCount=Array(7).fill(0);R.forEach(d=>dayCount[new Date(d.date+'T00:00').getDay()]++);
   const D=pick<0?R:R.filter(d=>new Date(d.date+'T00:00').getDay()==pick);
   $('range').textContent=(D.length?`${D.length} งวด · ${th(D[D.length-1].date)} – ${th(D[0].date)}`:'ไม่มีงวดในช่วงที่เลือก')+(pick<0?'':` · เฉพาะวัน${DAYS[pick][1]}`)+(domSel.size?` · วันที่ ${[...domSel].sort((a,b)=>a-b).join(', ')}`:'')+(monSel.size?` · เดือน ${[...monSel].sort((a,b)=>a-b).map(m=>MON[m-1]).join(' ')}`:'')+(ls||ln?` · ${ls?'ข้าง'+ls:''}${ln?(ls?' ':'')+ln+' ค่ำ':''}`:'');
