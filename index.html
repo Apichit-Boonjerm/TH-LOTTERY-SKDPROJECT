@@ -282,7 +282,7 @@ footer{padding-bottom:8rem}
   <div class="card" id="cmp"><h2>เทียบกับคนอื่น</h2><div class="sub">เลือกไฟล์สำรอง (.json) ของเพื่อนมาเทียบกับประวัติของเรา ดูอย่างเดียว ไม่ทับข้อมูลเรา และไม่เก็บไว้ ปิดหน้าเว็บแล้วหาย · นับเฉพาะงวดที่ออกผลแล้ว ใบ 6 หลักคิดเงิน N3 นับเฉพาะถูก/ไม่ถูก</div><div style="display:flex;gap:.5rem;margin:.6rem 0"><button id="cmpb" class="sbtn">เลือกไฟล์</button><button id="cmpc" class="sbtn" hidden>ล้างที่เทียบ</button><input id="cmpf" type="file" accept=".json,application/json" multiple hidden></div><div id="cmpo" style="overflow-x:auto"></div></div></div>
   <div id="t3" hidden><div class="cwrap"><nav id="cnav" class="card" aria-label="หัวข้อ"></nav><div id="cmain">
   <div class="card" id="astc"><h2 id="asth" role="button" tabindex="0" aria-expanded="true" style="cursor:pointer;display:flex;justify-content:space-between">ดวงดาว &amp; เลขศาสตร์ <span id="astx">▾</span></h2><div id="astb"><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><div class="sub">วันเกิด วว ดด ปปปป (พ.ศ. หรือ ค.ศ. ก็ได้ วางเลข 8 ตัวได้เลย)</div><div id="bdb" class="dgs"></div><div id="asto"></div></div></div>
-  <div class="card" id="sumc" hidden><h2>ผลรวมเลข</h2><div class="sub">บวกเลขทีละหลัก แล้วดูสถิติผลรวมจากงวดตามตัวกรองปัจจุบัน · เพื่อความบันเทิง ไม่ใช่การทำนาย</div><label>ใส่เลข (1–6 หลัก)<input id="sumin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="เช่น 123456" style="max-width:12rem"></label><div id="sumres" aria-live="polite"></div><div class="rcol" id="sumst"></div></div>
+  <div class="card" id="sumc" hidden><h2>ผลรวมเลข</h2><div class="sub">บวกเลขทีละหลัก แล้วดูสถิติผลรวมจากงวดตามตัวกรองปัจจุบัน · เพื่อความบันเทิง ไม่ใช่การทำนาย</div><div class="sub">ใส่เลข 1–6 หลัก (พิมพ์แล้วเลื่อนช่องเอง ลบเพื่อย้อนกลับ วางทั้งชุดได้)</div><div id="sumb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div id="sumres" aria-live="polite"></div><div class="rcol" id="sumst"></div></div>
   <div class="card" id="cprob"><h2>ใส่เลข เพื่อประเมินโอกาสออก</h2><div class="sub">คำนวณโอกาสตามโครงสร้างรางวัลต่อ 1 งวด และย้อนทดสอบกับงวดในอดีตตามตัวกรองปัจจุบัน</div>
     <div id="cn" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div id="cout"></div></div>
   </div></div></div>
@@ -621,14 +621,14 @@ let LASTD=[];const dsum=t=>[...t].reduce((a,c)=>a+ +c,0);
 const sumHist=l=>{const h=Array(10).fill(0);l.forEach(v=>h[dsum(v)%10]++);return h};
 function sumChain(t){const p=[...t].join(' + '),a=dsum(t);let o=p+' = <b>'+a+'</b>',x=a;while(x>9){const y=dsum(String(x));o+=' → '+String(x).split('').join(' + ')+' = <b>'+y+'</b>';x=y}return[o,a,x]}
 function sumRender(){if(!$('sumc')||$('sumc').hidden)return;
-  const D=LASTD||[],l2=D.map(d=>d.last2).filter(x=>/^\d{2}$/.test(x)),f6=D.map(d=>d.first).filter(x=>/^\d{6}$/.test(x)),h2=sumHist(l2),h1=sumHist(f6),v=$('sumin').value.replace(/\D/g,'');
+  const D=LASTD||[],l2=D.map(d=>d.last2).filter(x=>/^\d{2}$/.test(x)),f6=D.map(d=>d.first).filter(x=>/^\d{6}$/.test(x)),h2=sumHist(l2),h1=sumHist(f6),v=sumNum();
   let r='';if(v){const c=sumChain(v);r+=`<div class="sub" style="margin-top:.8rem">ผลรวมทุกหลัก</div><div class="rn">${c[0]}</div>`;
     if(v.length>=2){const t=v.slice(-2),a=dsum(t),u=a%10,n=h2[u];r+=`<div class="sub">2 ตัวท้าย ${t}: ${[...t].join(' + ')} = <b>${a}</b> · หลักหน่วย <b>${u}</b> · เลขท้าย 2 ตัวที่ผลรวมลงท้าย ${u} เคยออก <b>${n}</b> จาก ${l2.length} งวด (${l2.length?(n/l2.length*100).toFixed(1):0}%)</div>`}
     if(v.length==6){const a=dsum(v),u=a%10,n=h1[u];r+=`<div class="sub">รางวัลที่ 1 ที่ผลรวมลงท้าย ${u} เคยออก <b>${n}</b> จาก ${f6.length} งวด (${f6.length?(n/f6.length*100).toFixed(1):0}%)</div>`}}
   $('sumres').innerHTML=r;
   const bx=(h,n)=>bars(h.map((x,i)=>[i,x,n]),(x,n)=>x+' ครั้ง'+(n?' · '+(x/n*100).toFixed(1)+'%':''));
   $('sumst').innerHTML=`<div><div class="rg">เลขท้าย 2 ตัว · หลักหน่วยของผลรวม (${l2.length} งวด)</div>${bx(h2,l2.length)}</div><div><div class="rg">รางวัลที่ 1 · หลักหน่วยของผลรวม 6 หลัก (${f6.length} งวด)</div>${bx(h1,f6.length)}</div><div class="sub" style="grid-column:1/-1">ถ้าสุ่มจริงแต่ละค่าควรใกล้ 10% (ผลรวม 2 หลักไม่เท่ากันพอดี แต่ใกล้เคียง) ผลแต่ละงวดไม่เกี่ยวข้องกัน</div>`}
-$('sumin').oninput=()=>{const x=$('sumin');x.value=x.value.replace(/\D/g,'');sumRender()};
+const sumNum=mkDg('#sumb',()=>sumRender(),()=>6);
 function featApply(){$('astc').hidden=!S.astro;$('sumc').hidden=!S.sum;cnavBuild();if(S.sum)sumRender();
   const p=$('pat').closest('.side'),w=$('days').closest('.side');p.hidden=!S.pat;w.hidden=!S.wk;$('t1').querySelector('.lcol').hidden=!S.pat&&!S.wk;$('t1').querySelector('.layout').classList.toggle('nolcol',!S.pat&&!S.wk);
   let ch=0;if(!S.pat&&patSel){patSel=null;ch=1}if(!S.wk&&pick>=0){pick=-1;ch=1}if(ch&&typeof render=='function'&&all.length)render()} // ศาสตร์เสริม: ปิดเป็นค่าเริ่มต้น
@@ -665,8 +665,8 @@ $('ckarc').onclick=()=>{if(!ckL.length)return;const v=$('ckad').value,k=/^\d{4}-
   if(!confirm('บันทึก '+ckL.length+' ใบ เป็นประวัติของงวด '+thLong(k)+'? ใบที่ซื้อตอนนี้จะถูกเคลียร์'))return;
   HL.unshift({k,t:[...ckL],p:ckCost(),a:iso(new Date())});hSave();hPg=0;ckL=[];ckAct='';$('ckpr').value='';$('ckad').value='';try{localStorage.removeItem('ckpr')}catch(e){}ckPrize();hRender()};
 sUi();
-const bars=(rows,fmt)=>{const m=Math.max(...rows.map(r=>r[1]),1);
-  return rows.map(([k,v,x])=>`<div class="bar"><b>${k}</b><i style="width:${v/m*55+3}%"></i><em>${fmt(v,x)}</em></div>`).join('')};
+function bars(rows,fmt){const m=Math.max(...rows.map(r=>r[1]),1);
+  return rows.map(([k,v,x])=>`<div class="bar"><b>${k}</b><i style="width:${v/m*55+3}%"></i><em>${fmt(v,x)}</em></div>`).join('')}
 // รายการแบบแบ่งหน้า 5 ต่อหน้า ลูกศรมุมขวาบนของการ์ด
 const PGS={},PGR={};
 function pbars(id,rows,fmt){PGR[id]=[rows,fmt];PGS[id]=Math.min(PGS[id]||0,Math.max(0,Math.ceil(rows.length/5)-1));pshow(id)}
