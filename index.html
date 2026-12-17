@@ -284,6 +284,7 @@ footer{padding-bottom:8rem}
   <div id="t3" hidden><div class="cwrap"><nav id="cnav" class="card" aria-label="หัวข้อ"></nav><div id="cmain">
   <div class="card" id="astc"><h2 id="asth" role="button" tabindex="0" aria-expanded="true" style="cursor:pointer;display:flex;justify-content:space-between">ดวงดาว &amp; เลขศาสตร์ <span id="astx">▾</span></h2><div id="astb"><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><div class="sub">วันเกิด วว ดด ปปปป (พ.ศ. หรือ ค.ศ. ก็ได้ วางเลข 8 ตัวได้เลย)</div><div id="bdb" class="dgs"></div><div id="asto"></div></div></div>
   <div class="card" id="sumc" hidden><h2>ผลรวมเลข</h2><div class="sub">บวกเลขทีละหลัก แล้วดูสถิติผลรวมจากงวดตามตัวกรองปัจจุบัน · เพื่อความบันเทิง ไม่ใช่การทำนาย</div><div class="sub">ใส่เลข 1–6 หลัก (พิมพ์แล้วเลื่อนช่องเอง ลบเพื่อย้อนกลับ วางทั้งชุดได้)</div><div id="sumb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div id="sumres" aria-live="polite"></div><div class="rcol" id="sumst"></div></div>
+  <div class="card" id="vsum"><h2>สรุปค่าเฉลี่ย สูง-ต่ำ ของเลขที่ออก</h2><div class="sub" id="vsub"></div><div id="vout"></div></div>
   <div class="card" id="cprob"><h2>ใส่เลข เพื่อประเมินโอกาสออก</h2><div class="sub">คำนวณโอกาสตามโครงสร้างรางวัลต่อ 1 งวด และย้อนทดสอบกับงวดในอดีตตามตัวกรองปัจจุบัน</div>
     <div id="cn" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div id="cout"></div></div>
   </div></div></div>
@@ -617,6 +618,13 @@ function cnavBuild(){$('cnav').innerHTML=[...document.querySelectorAll('#cmain>.
 let LASTD=[];const dsum=t=>[...t].reduce((a,c)=>a+ +c,0);
 const sumHist=l=>{const h=Array(10).fill(0);l.forEach(v=>h[dsum(v)%10]++);return h};
 function sumChain(t){const p=[...t].join(' + '),a=dsum(t);let o=p+' = <b>'+a+'</b>',x=a;while(x>9){const y=dsum(String(x));o+=' → '+String(x).split('').join(' + ')+' = <b>'+y+'</b>';x=y}return[o,a,x]}
+// สรุปค่าเฉลี่ย/สูง/ต่ำ ของตัวเลขรางวัล ตามงวดที่กรองอยู่
+function vsumRender(){const D=LASTD||[],pd=D.filter(d=>/^\d{6}$/.test(d.first));
+  const G=[['รางวัลที่ 1 (6 หลัก)',pd.map(d=>d.first),6],['เลขหน้า 3 ตัว',pd.flatMap(d=>d.front3||[]),3],['เลขท้าย 3 ตัว',pd.flatMap(d=>d.back3||[]),3],['เลขท้าย 2 ตัว',pd.map(d=>d.last2).filter(x=>/^\d{2}$/.test(x)),2]];
+  $('vsub').textContent=pd.length?'จาก '+pd.length+' งวด ตามตัวกรองปัจจุบัน · ค่าเฉลี่ยของเลขที่สุ่มจริงควรอยู่กลางช่วง (เช่น 2 ตัว ≈ 49.5) · ไม่ใช่การทำนาย':'ไม่มีงวดในช่วงที่เลือก';
+  const f=(v,w)=>String(Math.round(v)).padStart(w,'0');
+  $('vout').innerHTML=pd.length?`<table class="ct"><tr><th style="text-align:left">รางวัล</th><th>เฉลี่ย</th><th>กลาง (มัธยฐาน)</th><th>ต่ำสุด</th><th>สูงสุด</th></tr>${G.map(([t,a,w])=>{if(!a.length)return'';const v=a.map(Number).sort((x,y)=>x-y),m=v.length>>1,med=v.length%2?v[m]:(v[m-1]+v[m])/2,avg=v.reduce((x,y)=>x+y,0)/v.length,mx=Math.pow(10,w)-1;
+    return`<tr><td style="text-align:left">${t}<small>${v.length} ค่า · ช่วง 0–${mx}</small></td><td>${f(avg,w)}<small>${(avg/mx*100).toFixed(0)}% ของช่วง</small></td><td>${f(med,w)}</td><td>${f(v[0],w)}</td><td>${f(v[v.length-1],w)}</td></tr>`}).join('')}</table>`:''}
 function sumRender(){if(!$('sumc')||$('sumc').hidden)return;
   const D=LASTD||[],l2=D.map(d=>d.last2).filter(x=>/^\d{2}$/.test(x)),f6=D.map(d=>d.first).filter(x=>/^\d{6}$/.test(x)),h2=sumHist(l2),h1=sumHist(f6),v=sumNum();
   let r='';if(v){const c=sumChain(v);r+=`<div class="sub" style="margin-top:.8rem">ผลรวมทุกหลัก</div><div class="rn">${c[0]}</div>`;
@@ -683,7 +691,7 @@ function render(){
   domCnt={};base.forEach(d=>{const k=+d.date.slice(8);domCnt[k]=(domCnt[k]||0)+1});drawDom();
   const af=[n,f,t,ls,ln,$('yr').value].filter(Boolean).length+(domSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=af||'';
   dayCount=Array(7).fill(0);R.forEach(d=>dayCount[new Date(d.date+'T00:00').getDay()]++);
-  const D=pick<0?R:R.filter(d=>new Date(d.date+'T00:00').getDay()==pick);LASTD=D;if(typeof sumRender=='function')sumRender();
+  const D=pick<0?R:R.filter(d=>new Date(d.date+'T00:00').getDay()==pick);LASTD=D;if(typeof sumRender=='function')sumRender();if(typeof vsumRender=='function')vsumRender();
   $('range').textContent=(D.length?`${D.length} งวด · ${th(D[D.length-1].date)} – ${th(D[0].date)}`:'ไม่มีงวดในช่วงที่เลือก')+(pick<0?'':` · เฉพาะวัน${DAYS[pick][1]}`)+(domSel.size?` · วันที่ ${[...domSel].sort((a,b)=>a-b).join(', ')}`:'')+(ls||ln?` · ${ls?'ข้าง'+ls:''}${ln?(ls?' ':'')+ln+' ค่ำ':''}`:'');
   const c2=new Map(),seen=new Map(),f3=new Map(),b3=new Map();
   for(let i=0;i<100;i++)c2.set(String(i).padStart(2,'0'),0);
