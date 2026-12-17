@@ -619,12 +619,12 @@ function sumBlock(n){if(!S.sum)return'';
   const st=l=>{const v=l.map(dsum);return v.length?{n:v.length,avg:v.reduce((a,b)=>a+b,0)/v.length,min:Math.min(...v),max:Math.max(...v)}:null};
   const done=all.filter(d=>/^\d{6}$/.test(d.first)),
     g2=st(done.map(d=>d.last2).filter(x=>/^\d{2}$/.test(x))),g3=st(done.flatMap(d=>[...(d.front3||[]),...(d.back3||[])]).filter(x=>/^\d{3}$/.test(x)));
-  const cmp=(v,g)=>!g?'':v>g.avg+.5?'สูงกว่าค่าเฉลี่ย':v<g.avg-.5?'ต่ำกว่าค่าเฉลี่ย':'ใกล้ค่าเฉลี่ย';
+  const cmp=(v,g)=>!g?'':v>=g.max?'เท่าหรือสูงกว่าสูงสุด':v<=g.min?'เท่าหรือต่ำกว่าต่ำสุด':'อยู่ในช่วงที่เคยออก';
   const t=dsum(n),e2=n.length>=2?n.slice(-2):'',e3=n.length>=3?n.slice(-3):'';
-  const row=(lb,g,mx,mine)=>g?`<tr><td style="text-align:left">${lb}<small>${g.n} ค่า · ช่วง 0–${mx}</small></td><td>${g.avg.toFixed(1)}</td><td>${g.min}</td><td>${g.max}</td><td class="h">${mine===''?'-':mine}</td></tr>`:'';
+  const row=(lb,g,mx,mine)=>g?`<tr><td style="text-align:left">${lb}<small>${g.n} ค่า · ช่วง 0–${mx}</small></td><td>${g.min}</td><td>${g.max}</td><td class="h">${mine===''?'-':mine}</td></tr>`:'';
   return `<div class="cbig" style="margin-top:1rem">ผลรวมทุกตัวของเลข ${n}<b>${[...n].join(' + ')} = ${t}</b></div>
   <div class="hh">ผลรวมของรางวัลที่ออกมาแล้ว (ข้อมูลทั้งหมด ${done.length} งวด ไม่ขึ้นกับตัวกรอง)</div>
-  <table class="ct"><tr><th style="text-align:left">รางวัล</th><th>เฉลี่ย</th><th>ต่ำสุด</th><th>สูงสุด</th><th>เลขของคุณ</th></tr>${row('เลขท้าย 2 ตัว',g2,18,e2?dsum(e2)+' ('+cmp(dsum(e2),g2)+')':'')}${row('เลข 3 ตัว (หน้า+ท้าย)',g3,27,e3?dsum(e3)+' ('+cmp(dsum(e3),g3)+')':'')}</table>
+  <table class="ct"><tr><th style="text-align:left">รางวัล</th><th>ต่ำสุด</th><th>สูงสุด</th><th>เลขของคุณ</th></tr>${row('เลขท้าย 2 ตัว',g2,18,e2?dsum(e2)+' ('+cmp(dsum(e2),g2)+')':'')}${row('เลข 3 ตัว (หน้า+ท้าย)',g3,27,e3?dsum(e3)+' ('+cmp(dsum(e3),g3)+')':'')}</table>
   <div class="sub">เลขของคุณเทียบจาก ${e2?'2 ตัวท้าย '+e2:''}${e2&&e3?' และ ':''}${e3?'3 ตัวท้าย '+e3:''} · เพื่อความบันเทิง ไม่ใช่การทำนาย</div>`}
 function featApply(){$('astc').hidden=!S.astro;cnavBuild();if(typeof calc=='function'&&typeof shown!='undefined')calc();
   const p=$('pat').closest('.side'),w=$('days').closest('.side');p.hidden=!S.pat;w.hidden=!S.wk;$('t1').querySelector('.lcol').hidden=!S.pat&&!S.wk;$('t1').querySelector('.layout').classList.toggle('nolcol',!S.pat&&!S.wk);
