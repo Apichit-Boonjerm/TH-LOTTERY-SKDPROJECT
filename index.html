@@ -131,6 +131,7 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 @media(max-width:600px){.toptabs{flex-wrap:wrap;gap:.25rem;background:var(--hbg);padding:.4rem .5rem;border-radius:14px}#burger{display:flex;align-items:center;gap:.5rem;flex:1 1 100%;justify-content:flex-start;padding:.6rem .9rem;min-height:44px;border-radius:12px;border:1px solid #ffffff30;background:#0006;color:#ffffffd0;font:600 1rem Prompt,sans-serif;cursor:pointer}#burger span{font-size:1.4rem;line-height:1}#burger b{font-weight:600}.toptabs button[data-tt]{display:none;flex:1 1 100%;font-size:1rem;padding:.7rem .9rem;min-height:44px;text-align:left;border-radius:12px;border-bottom:1px solid #ffffff30}.toptabs.open button[data-tt]{display:block}.toptabs button.on{margin-bottom:0}}
 .swl{display:flex;flex-direction:column;gap:.6rem;min-width:min(100%,17rem)}.sw{display:flex!important;flex-direction:row!important;font-size:1rem!important;text-align:left;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;min-height:36px}.sw input{position:absolute;opacity:0;width:0;height:0}.sw i{flex:none;position:relative;width:2.8rem;height:1.6rem;border-radius:1rem;background:var(--line);border:1px solid var(--mute);transition:.2s}.sw i::after{content:"";position:absolute;top:2px;left:2px;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--mute);transition:.2s}.sw input:checked+i{background:var(--gold);border-color:var(--gold)}.sw input:checked+i::after{left:calc(100% - 1.2rem - 2px);background:var(--on)}.sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
 .cpl{margin-top:.8rem}.cpl table{width:100%;border-collapse:collapse;font-size:.9rem}.cpl th{font-weight:500;color:var(--mute);font-size:.72rem;text-align:right;padding:.3rem .4rem;border-bottom:1px solid var(--line)}.cpl th:first-child,.cpl td:first-child{text-align:left}.cpl td{text-align:right;padding:.5rem .4rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.cpl tr[data-n]{cursor:pointer}.cpl tr[data-n]:hover td{background:rgba(var(--gr),.08)}.cpl td b{letter-spacing:.08em;font-size:1rem}.cpl td.h{color:var(--gold);font-weight:700}
+.sumd{margin-top:1rem;border-top:1px solid var(--line);padding-top:.6rem}.sumd>summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}.sumd>summary::after{content:"▸";color:var(--mute)}.sumd[open]>summary::after{content:"▾"}.sumd>summary::-webkit-details-marker{display:none}
 .qb{font-size:.7rem;font-weight:700;color:var(--gold);margin:0 .2rem}
 .ckocr{margin-top:.8rem;text-align:center}.ckocr .sub{margin:.5rem 0 0}
 .toptabs+.card,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child{border-top-left-radius:0}
@@ -224,7 +225,7 @@ footer{padding-bottom:8rem}
 @media(hover:none){select:active{transform:scale(.96)}}
 @media(max-width:600px){#cnav{display:none!important}#cmain{padding-bottom:5rem}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.5.1.202612171458</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.5.2.202612171507</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t2">สรุปการออก</button><button role="tab" data-tt="t3">การคำนวณ</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -691,11 +692,19 @@ function sumBlock(n){if(!S.sum)return'';
   const cmp=(v,g)=>!g?'':v>=g.max?'เท่าหรือสูงกว่าสูงสุด':v<=g.min?'เท่าหรือต่ำกว่าต่ำสุด':'อยู่ในช่วงที่เคยออก';
   const t=dsum(n),e2=n.length>=2?n.slice(-2):'',e3=n.length>=3?n.slice(-3):'';
   const row=(lb,g,mx,mine)=>g?`<tr><td style="text-align:left">${lb}<small>${g.n} ค่า · ช่วง 0–${mx}</small></td><td>${g.min}</td><td>${g.max}</td><td class="h">${mine===''?'-':mine}</td></tr>`:'';
-  return `<div class="cbig" style="margin-top:1rem">ผลรวมทุกตัวของเลข ${n}<b>${[...n].join(' + ')} = ${t}</b></div>
+  return `<details class="sumd"${SUMOPEN?' open':''}><summary>ผลรวมเลข (สูตรเสริม)</summary><div class="cbig" style="margin-top:1rem">ผลรวมทุกตัวของเลข ${n}<b>${[...n].join(' + ')} = ${t}</b></div>
   <div class="hh">ผลรวมของรางวัลที่ออกมาแล้ว (ข้อมูลทั้งหมด ${done.length} งวด ไม่ขึ้นกับตัวกรอง)</div>
   <table class="ct"><tr><th style="text-align:left">รางวัล</th><th>ต่ำสุด</th><th>สูงสุด</th><th>เลขของคุณ</th></tr>${row('เลขท้าย 2 ตัว',g2,18,e2?dsum(e2)+' ('+cmp(dsum(e2),g2)+')':'')}${row('เลข 3 ตัว (หน้า+ท้าย)',g3,27,e3?dsum(e3)+' ('+cmp(dsum(e3),g3)+')':'')}</table>
-  <div class="sub">เลขของคุณเทียบจาก ${e2?'2 ตัวท้าย '+e2:''}${e2&&e3?' และ ':''}${e3?'3 ตัวท้าย '+e3:''} · เพื่อความบันเทิง ไม่ใช่การทำนาย</div>`}
-function featApply(){$('astc').hidden=!S.astro;cnavBuild();if(typeof calc=='function'&&typeof shown!='undefined')calc();
+  <div class="sub">เลขของคุณเทียบจาก ${e2?'2 ตัวท้าย '+e2:''}${e2&&e3?' และ ':''}${e3?'3 ตัวท้าย '+e3:''} · เพื่อความบันเทิง ไม่ใช่การทำนาย</div></details>`}
+let SUMOPEN=false;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('sumd'))SUMOPEN=e.target.open},true);
+const FP={};
+function featApply(){$('astc').hidden=!S.astro;
+  // ฟังก์ชันเสริม: ติ๊กเปิดครั้งแรก (หรือโหลดหน้า) ให้การ์ดหุบไว้ก่อน · ไม่ติ๊ก = ซ่อน
+  if(S.astro&&!FP.astro){$('astb').hidden=true;$('astx').textContent='▸';$('asth').setAttribute('aria-expanded','false')}
+  if(S.pat&&!FP.pat)$('pat').closest('.side').classList.add('cl');
+  if(S.wk&&!FP.wk)$('days').closest('.side').classList.add('cl');
+  if(S.sum&&!FP.sum)SUMOPEN=false;
+  FP.astro=!!S.astro;FP.pat=!!S.pat;FP.wk=!!S.wk;FP.sum=!!S.sum;cnavBuild();if(typeof calc=='function'&&typeof shown!='undefined')calc();
   const p=$('pat').closest('.side'),w=$('days').closest('.side');p.hidden=!S.pat;w.hidden=!S.wk;$('t1').querySelector('.lcol').hidden=!S.pat&&!S.wk;$('t1').querySelector('.layout').classList.toggle('nolcol',!S.pat&&!S.wk);
   let ch=0;if(!S.pat&&patSel){patSel=null;ch=1}if(!S.wk&&pick>=0){pick=-1;ch=1}if(ch&&typeof render=='function'&&all.length)render()} // ศาสตร์เสริม: ปิดเป็นค่าเริ่มต้น
 const sxTog=()=>{const o=$('sxb').hidden;$('sxb').hidden=!o;$('sxh').setAttribute('aria-expanded',o);$('sxx').textContent=o?'▾':'▸'};$('sxh').onclick=sxTog;$('sxh').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sxTog()}};
