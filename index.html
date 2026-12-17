@@ -171,7 +171,7 @@ footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
 /* แท็บสถิติ: โทรศัพท์/จอแคบเรียงเป็นคอลัมน์เดียว (เว็บจอกว้างใช้เลย์เอาต์เดิม) ความถี่ → วันที่ออก → คู่/คี่ → วันที่สลากออก → ความถี่เลขท้าย · กดหัวข้อเพื่อหุบ/ขยาย */
 @media(max-width:900px){#t1 .layout{display:flex;flex-direction:column;gap:1rem}#t1 .sidecol,#t1 .lcol{display:flex;flex-direction:column;gap:1rem;width:100%}#t1 .layout>.card,#t1 .layout .side{margin:0}}
 #t1 .side h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t1 .side h2::after{content:'▾';color:var(--mute)}
-#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}
+#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
 /* ผลการออกรางวัลบนมือถือ: วันที่ซ้าย เลขรางวัลที่ 1 ขวา ป้ายเลขรองเต็มบรรทัดล่าง */
 @media(max-width:600px){.rr{grid-template-columns:1fr;gap:.4rem;padding:1rem 0;text-align:center}.rd{font-size:.85rem}.r1{font-size:2rem;letter-spacing:.15rem;white-space:nowrap}.rc{justify-content:center;gap:.3rem}.rc span{font-size:.72rem;padding:.15rem .5rem;white-space:nowrap}}
 @media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px 12px 0 0}
@@ -253,6 +253,7 @@ footer{padding-bottom:8rem}
     <div class="srow"><div><b>ราคา N3 ต่อใบ</b><small>ใช้แสดงยอดรวมของใบ N3 (ไม่รวมในยอดจ่ายของสลาก 6 หลัก)</small></div><span><input id="snp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>คีย์ AI (Anthropic)</b><small>ใช้กับการ์ด "AI ภายนอก" ใส่คีย์ของคุณเอง เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง · อย่าใช้บนเครื่องที่คนอื่นใช้ร่วม และควรตั้งวงเงินที่ฝั่งผู้ให้บริการ</small></div><span><input id="sak" type="password" autocomplete="off" placeholder="sk-ant-…" style="width:11rem"></span></div>
     <div class="srow"><div><b>ศาสตร์เสริม</b><small>ปิดไว้ตอนเริ่มต้น ติ๊กเพื่อเปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย</small></div><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="sast"> ดวงดาว &amp; เลขศาสตร์ <small>(แท็บการคำนวณ)</small></label></div>
+    <div class="srow"><div><b>ฟีเจอร์สถิติเสริม</b><small>ปิดไว้ตอนเริ่มต้น ติ๊กเพื่อเปิด การ์ดจะโผล่ในแท็บสถิติ</small></div><span style="display:flex;flex-direction:column;gap:.3rem"><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="spat"> คู่ / คี่</label><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="swk"> วันที่สลากออก</label></span></div>
     <div class="srow"><div><b>เวลาปิดรับซื้อ</b><small>ในวันออกรางวัล หลังเวลานี้ปุ่มจะเป็น "หมดเวลาซื้อ"</small></div><span><input id="ssh" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาปิดรับซื้อ 24 ชั่วโมง"> น.</span></div>
     <div class="srow"><div><b>คืนค่าเริ่มต้น</b><small>ราคา 80 บาท · N3 20 บาท · ปิดรับซื้อ 14:00 · โหมดดำ-ทอง (ไม่ลบใบที่ซื้อ)</small></div><button id="srst" class="sbtn">คืนค่า</button></div>
   </div>
@@ -488,7 +489,7 @@ function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1
 $('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
 $('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
 $('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
-function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;featApply();$('sak').value=AK;$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
+function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('sak').value=AK;$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
 $('sth').onchange=()=>setTheme($('sth').value);
 $('sak').onchange=()=>{AK=$('sak').value.trim();try{localStorage.setItem('aik',AK)}catch(e){}};
 $('snm').oninput=()=>{S.name=$('snm').value.trim().slice(0,30);sSave()};
@@ -511,7 +512,7 @@ $('sfile').onchange=async()=>{const f=$('sfile').files[0];$('sfile').value='';if
     const hv=hClean(d.history);if(!confirm('นำเข้า'+(typeof d.name=='string'&&d.name?' ของ “'+d.name.slice(0,30)+'”':'')+' '+t.length+' ใบ ประวัติ '+hv.length+' งวด และการตั้งค่า? ข้อมูลปัจจุบันจะถูกแทนที่'))return;
     const n3o=Array.isArray(d.n3)?[...new Set(d.n3.filter(v=>/^\d{3}$/.test(v)))]:[]; // ไฟล์สำรองเก่าไม่มี n3
     ckAct='';HL=hv;hSave();legacyMove(t,n3o,String(d.paid||''));syncL();
-    S={price:+s.price>=0?+s.price:80,n3p:+s.n3p>=0&&s.n3p!==undefined?+s.n3p:20,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh,astro:s.astro===true,name:typeof d.name=='string'?d.name.slice(0,30):''};sSave();
+    S={price:+s.price>=0?+s.price:80,n3p:+s.n3p>=0&&s.n3p!==undefined?+s.n3p:20,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh,astro:s.astro===true,pat:s.pat===true,wk:s.wk===true,name:typeof d.name=='string'?d.name.slice(0,30):''};sSave();
     setTheme(d.theme);sUi();stRender();setNd();reco();ckPrize();hRender();$('sbk').textContent='นำเข้าแล้ว · '+t.length+' ใบ'}
   catch(e){alert('ไฟล์ไม่ถูกต้อง ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้')}};
 // ประวัติการซื้อ: {k:วันที่งวด, t:[เลข], p:ยอดจ่าย, a:วันที่บันทึก}
@@ -573,7 +574,7 @@ function aiRender(){if(!all.length||!nd)return;
   astRender()}
 // แนะนำการใช้งานครั้งแรก: แสดงเมื่อยังไม่มี localStorage 'intro' · เปิดดูซ้ำได้ที่ ตั้งค่า > บัญชี
 const INTRO=[['ยินดีต้อนรับ 👋',['เว็บสถิติสลากกินแบ่งรัฐบาล','📊 ดูสถิติย้อนหลัง','🎯 ตรวจรางวัล (สลาก 6 หลัก และ N3)','🧾 เก็บใบที่ซื้อ ดูกำไร/ขาดทุน','🔒 ข้อมูลของคุณเก็บในเครื่องนี้เท่านั้น']],
- ['เมนูหลัก',['<b>หน้าแรก</b> · ตรวจรางวัล และเลขแนะนำ','<b>สถิติ</b> · ความถี่ของเลข','<b>สรุปการออก</b> · ผลที่ออกย้อนหลัง','<b>การคำนวณ</b> · ประเมินโอกาสออก','<b>ประวัติ</b> · ใบที่ซื้อแยกตามงวด','<b>ตั้งค่า</b> · บัญชี และระบบ']],
+ ['เมนูหลัก',['<b>หน้าแรก</b> · ตรวจรางวัล และเลขแนะนำ','<b>สถิติ</b> · ความถี่ของเลข','<b>สรุปการออก</b> · ผลที่ออกย้อนหลัง','<b>การคำนวณ</b> · ประเมินโอกาสออก','<b>ประวัติ</b> · ใบที่ซื้อแยกตามงวด','<b>ตั้งค่า</b> · บัญชี และระบบ','📈 <b>คู่ / คี่</b> และ <b>วันที่สลากออก</b> (แท็บสถิติ) ปิดไว้ก่อน · ไปติ๊กเปิดที่ <b>ตั้งค่า &gt; ตั้งค่าระบบ &gt; ฟีเจอร์สถิติเสริม</b>']],
  ['ตรวจรางวัล',['พิมพ์เลข 6 หลัก หรือกดสลับเป็น <b>N3</b> (3 หลัก)','เลือกงวดที่ต้องการ แล้วดูผลได้ทันที','กด <b>+</b> เพื่อเก็บใบลงประวัติของงวดนั้น','ตัวเลขสีเขียว = ตรงกับรางวัล · สีแดง = ไม่ตรง']],
  ['เลขแนะนำ',['ที่การ์ด "งวดนี้ซื้อหรือยัง?" กด <b>ยังไม่ได้ซื้อ</b> จะเห็น','🔥 เลขที่ออกบ่อยจากสถิติ','🎲 เลขสุ่ม','🤖 AI ภายนอก (ต้องใส่คีย์ในตั้งค่า)','🔮 <b>ดวงดาว &amp; เลขศาสตร์</b> ปิดไว้ก่อน · ไปติ๊กเปิดที่ <b>ตั้งค่า &gt; ตั้งค่าระบบ &gt; ศาสตร์เสริม</b> แล้วจะอยู่ที่แท็บการคำนวณ','<b>ทั้งหมดเพื่อความบันเทิง ไม่ใช่การทำนาย</b> ผลแต่ละงวดเป็นการสุ่ม']],
  ['บัญชีและแชร์',['ตั้งชื่อโปรไฟล์ และสำรอง/นำเข้าไฟล์ได้ที่ตั้งค่า','แท็บประวัติมี <b>เทียบกับคนอื่น</b> · เลือกไฟล์ของเพื่อนมาเทียบกัน ไม่ทับข้อมูลเรา','ซื้อเท่าที่เสียได้นะ 🍀']]];
@@ -593,8 +594,11 @@ $('t1').addEventListener('click',e=>{const h=e.target.closest('.side h2');if(h)t
 $('t1').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.side h2');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();t1Tog(h)}});
 // เมนูซ้ายของหน้าคำนวณ: สร้างจากหัวข้อ h2 ของการ์ดในหน้า กดแล้วเลื่อนไปหัวข้อนั้น
 function cnavBuild(){$('cnav').innerHTML=[...document.querySelectorAll('#cmain>.card:not([hidden])')].map(c=>`<button data-go="${c.id}">${c.querySelector('h2').innerHTML.replace(/<span.*<\/span>/,'')}</button>`).join('')}
-function featApply(){$('astc').hidden=!S.astro;cnavBuild()} // ศาสตร์เสริม: ปิดเป็นค่าเริ่มต้น
+function featApply(){$('astc').hidden=!S.astro;cnavBuild();
+  const p=$('pat').closest('.side'),w=$('days').closest('.side');p.hidden=!S.pat;w.hidden=!S.wk;$('t1').querySelector('.lcol').hidden=!S.pat&&!S.wk;$('t1').querySelector('.layout').classList.toggle('nolcol',!S.pat&&!S.wk);
+  let ch=0;if(!S.pat&&patSel){patSel=null;ch=1}if(!S.wk&&pick>=0){pick=-1;ch=1}if(ch&&typeof render=='function'&&all.length)render()} // ศาสตร์เสริม: ปิดเป็นค่าเริ่มต้น
 $('sast').onchange=()=>{S.astro=$('sast').checked;sSave();featApply()};
+$('spat').onchange=$('swk').onchange=()=>{S.pat=$('spat').checked;S.wk=$('swk').checked;sSave();featApply()};
 $('cnav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;$(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#cnav button').forEach(x=>x.classList.toggle('on',x==b))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc,#xa1,#xa2')){hAdd(nd.date,b.dataset.add);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓';return}
   const q=e.target.closest('[data-ai]');if(q&&!q.disabled)return aiClick(q);
@@ -686,7 +690,7 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
   aiRender();
   $('dq').innerHTML+=`<option value="${nd.date}">งวดที่กำลังจะออก · ${th(nd.date)}</option>`+all.map((d,i)=>`<option value="${d.date}">${i?'':'งวดก่อนหน้า · '}${th(d.date)}</option>`).join('');
   $('dq').onchange=()=>{const d=$('dq').value==nd.date?nd:all.find(x=>x.date==$('dq').value);if(!d)return;
-    domSel=new Set([+d.date.slice(8)]);pick=new Date(d.date+'T00:00').getDay();patSel=null;
+    domSel=new Set([+d.date.slice(8)]);pick=S.wk?new Date(d.date+'T00:00').getDay():-1;patSel=null;
     $('yr').value='';$('ls').value=d.lu.s;$('ln').value=d.lu.n;$('n').value='0';$('df').value=$('dt').value='';render();chk(d)};
   // ตรวจความคลาดเคลื่อนของงวดที่เลือก: วันเลื่อน / ค่ำใกล้รอยต่อ / ข้อมูลรางวัลไม่ครบหรือไม่ตรงกัน
   const chk=d=>{const w=[],dd=+d.date.slice(8);
