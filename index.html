@@ -107,7 +107,7 @@ select{font:inherit;border-radius:10px;border:1px solid var(--line);background:v
 .dwk{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;text-align:center}
 .dc i{position:relative;font-style:normal;width:2.4rem;height:2.4rem;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#111;font-weight:700;font-size:.8rem}
 .dc small{display:block;margin-top:.3rem;font-size:.65rem;color:var(--mute)}.dc.z i{background:var(--line);color:var(--mute)}.dc.z{opacity:.7}
-.dk{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;margin:.3rem 0;font-size:.8rem}.dk .dp{margin-bottom:.3rem}.dk .dd{font-size:.82rem}.dk .dm{margin-top:.35rem}.dk .dm span{font-size:.68rem;padding:.05rem .45rem}.dk .df{margin-top:.15rem;font-size:.7rem}.dk .dp span{font-size:.85rem;padding:.1rem .6rem}
+.dk{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;margin:.3rem 0;font-size:.8rem}.dk .dp{margin-bottom:.3rem}.dpn{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.7rem}.dpn button{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);font-size:1rem;cursor:pointer}.dpn button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}.dpn button:disabled{opacity:.35;cursor:default}.dpn span{font-weight:600;font-variant-numeric:tabular-nums}.dpn small{color:var(--mute);font-weight:400}.dk .dd{font-size:.82rem}.dk .dm{margin-top:.35rem}.dk .dm span{font-size:.68rem;padding:.05rem .45rem}.dk .df{margin-top:.15rem;font-size:.7rem}.dk .dp span{font-size:.85rem;padding:.1rem .6rem}
 .dp{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
 .dp span{background:var(--gold);color:var(--on);font-weight:700;font-size:1.3rem;padding:.35rem 1.1rem;border-radius:999px}
 .dm{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}.dm span{background:var(--line);border-radius:8px;padding:.2rem .7rem;font-size:.85rem;font-weight:500}
@@ -576,14 +576,15 @@ const hitsOf=(k,ty,d)=>{if(ty=='2')return d.last2==k?['ท้าย 2 ตัว'
   if((m=='all'||m=='front3')&&d.front3.includes(k))o.push('หน้า 3 ตัว');
   if((m=='all'||m=='back3')&&d.back3.includes(k))o.push('ท้าย 3 ตัว');
   if(m=='first'&&d.first.slice(3)==k)o.push('3 ตัวท้ายรางวัลที่ 1');return o};
+let dpg=0;const DPS=3;
 function drawDrawer(){
   if(!dsel)return;const wd=Array(7).fill(0),L=[];
   shown.forEach(d=>{const m=hitsOf(dsel.k,dsel.ty,d);if(m.length){wd[new Date(d.date+'T00:00').getDay()]+=m.length;L.push([d,m])}});
-  const tot=wd.reduce((a,b)=>a+b,0),mx=Math.max(...wd,1);
+  const tot=wd.reduce((a,b)=>a+b,0),mx=Math.max(...wd,1);dpg=Math.max(0,Math.min(dpg,Math.ceil(L.length/DPS)-1));
   $('dbody').innerHTML=`<div class="sub" style="margin:0">เลข${dsel.ty=='2'?'ท้าย 2 ตัว':' 3 ตัว'}</div><div class="dn">${dsel.k}</div><div class="dp" style="margin:.5rem 0 0"><span>${eo(dsel.k)}</span></div>
   <div style="margin-top:.4rem;font-weight:700">ออก ${tot} ครั้ง <span style="color:var(--mute);font-weight:400;font-size:.8rem">จาก ${shown.length} งวด${pick<0?'':' (เฉพาะวัน'+DAYS[pick][1]+')'}</span></div>
   <div class="dh">ออกตรงวันไหน</div><div class="dwk">${ORDER.map(i=>`<div class="dc${wd[i]?'':' z'}" style="--c:${WC[i]}" title="วัน${DAYS[i][1]}: ${wd[i]} ครั้ง"><i>${DAYS[i][0]}${wd[i]?`<em class="bd">${wd[i]}</em>`:''}</i></div>`).join('')}</div>
-  <div class="dh">ออกวันไหนไปบ้าง</div>${L.length?L.map(([d,m])=>`<div class="dk"><div class="dp">${m.map(x=>`<span>${x}</span>`).join('')}</div><div class="dd">${thLong(d.date)}</div><div class="dm"><span>${luTxt(d)}</span><span>วันที่${+d.date.slice(8)%2?'คี่':'คู่'}</span></div><div class="df">รางวัลที่ 1 <b>${d.first}</b></div></div>`).join(''):'<div class="sub">ยังไม่เคยออกในช่วงนี้</div>'}`}
+  <div class="dh">ออกวันไหนไปบ้าง</div>${L.length?L.slice(dpg*DPS,dpg*DPS+DPS).map(([d,m])=>`<div class="dk"><div class="dp">${m.map(x=>`<span>${x}</span>`).join('')}</div><div class="dd">${thLong(d.date)}</div><div class="dm"><span>${luTxt(d)}</span><span>วันที่${+d.date.slice(8)%2?'คี่':'คู่'}</span></div><div class="df">รางวัลที่ 1 <b>${d.first}</b></div></div>`).join('')+(L.length>DPS?`<div class="dpn"><button type="button" data-dp="-1" aria-label="ก่อนหน้า"${dpg<=0?' disabled':''}>◀</button><span>${dpg+1} / ${Math.ceil(L.length/DPS)} <small>(${L.length} งวด)</small></span><button type="button" data-dp="1" aria-label="ถัดไป"${(dpg+1)*DPS>=L.length?' disabled':''}>▶</button></div>`:''):'<div class="sub">ยังไม่เคยออกในช่วงนี้</div>'}`}
 // ช่องที่เลือกในตารางขึ้นป้ายแจ้งเตือนของตัวเอง แม้ยังไม่ได้ใช้ตัวกรอง
 function syncSel(){document.querySelectorAll('.heat div[data-k]').forEach(c=>{const s=c.classList.contains('sel'),b=c.querySelector('.bd'),v=+c.dataset.v;
   if(s&&!b&&v&&!c.classList.contains('dim'))c.insertAdjacentHTML('beforeend',`<em class="bd">${v}</em>`);else if(!s&&b&&!act)b.remove()})}
@@ -591,8 +592,8 @@ function closeDrawer(){dsel=null;$('drawer').classList.remove('open');$('drawer'
 const pickCell=e=>{const c=e.target.closest('[data-k]');if(!c)return;
   if(dsel&&dsel.k==c.dataset.k&&dsel.ty==c.dataset.ty)return closeDrawer();
   document.querySelectorAll('.heat .sel,#h3 .sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');syncSel();
-  dsel={k:c.dataset.k,ty:c.dataset.ty};drawDrawer();$('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false')};
-$('heat').onclick=pickCell;$('h3').onclick=pickCell;$('dclose').onclick=closeDrawer;
+  dsel={k:c.dataset.k,ty:c.dataset.ty};dpg=0;drawDrawer();$('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false')};
+$('heat').onclick=pickCell;$('h3').onclick=pickCell;$('dclose').onclick=closeDrawer;$('dbody').onclick=e=>{const b=e.target.closest('[data-dp]');if(!b||b.disabled)return;dpg+=+b.dataset.dp;drawDrawer()};
 document.addEventListener('keydown',e=>e.key=='Escape'&&closeDrawer());
 const WC=["#ef4444","#facc15","#f472b6","#22c55e","#fb923c","#38bdf8","#a78bfa"]; // อา จ อ พ พฤ ศ ส ตามสีประจำวัน
 function days(){$('days').innerHTML=ORDER.map(i=>`<button class="${pick==i?'on':''}" data-d="${i}" style="--c:${WC[i]}" aria-label="วัน${DAYS[i][1]}"><i>${DAYS[i][0]}${pick==i?`<em class="bd">${dayCount[i]}</em>`:''}</i><span>${DAYS[i][1]}</span></button>`).join('');
