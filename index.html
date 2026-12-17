@@ -101,10 +101,10 @@ select{font:inherit;border-radius:10px;border:1px solid var(--line);background:v
 input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--navy);padding:.5rem .8rem;width:100%;min-height:2.6rem}
 #dclr{font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--navy);padding:.5rem 1rem;min-height:2.6rem;cursor:pointer}
 #dclr:hover{border-color:var(--gold);color:var(--gold)}
-#dom,#par{display:flex;flex-wrap:wrap;gap:.6rem .5rem}
-#dom button,#par button{position:relative;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);font:700 .85rem Prompt,sans-serif;cursor:pointer}
-#dom button:hover,#par button:hover{border-color:var(--gold)}
-#dom button.on,#par button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
+#dom,#par,#mons{display:flex;flex-wrap:wrap;gap:.6rem .5rem}
+#dom button,#par button,#mons button{position:relative;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);font:700 .85rem Prompt,sans-serif;cursor:pointer}
+#dom button:hover,#par button:hover,#mons button:hover{border-color:var(--gold)}
+#dom button.on,#par button.on,#mons button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
 :is([data-theme=light],[data-theme^=l-]) #dom button.on,:is([data-theme=light],[data-theme^=l-]) #par button.on{color:#fff}
 .toptabs{display:flex;gap:.3rem;margin:0;padding:0;position:sticky;top:0;z-index:9}.toptabs.stuck{background:var(--hbg);box-shadow:0 1px 0 var(--line)}
 .toptabs button{flex:0 1 9.5rem;min-width:0;white-space:nowrap;padding:.75rem .3rem;border-radius:16px 16px 0 0;border:1px solid #ffffff30;border-bottom:0;background:#0006;color:#ffffffd0;font:600 1rem Prompt,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
@@ -171,7 +171,7 @@ footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
 /* แท็บสถิติ: โทรศัพท์/จอแคบเรียงเป็นคอลัมน์เดียว (เว็บจอกว้างใช้เลย์เอาต์เดิม) ความถี่ → วันที่ออก → คู่/คี่ → วันที่สลากออก → ความถี่เลขท้าย · กดหัวข้อเพื่อหุบ/ขยาย */
 @media(max-width:900px){#t1 .layout{display:flex;flex-direction:column;gap:1rem}#t1 .sidecol,#t1 .lcol{display:flex;flex-direction:column;gap:1rem;width:100%}#t1 .layout>.card,#t1 .layout .side{margin:0}}
 #t1 .side h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t1 .side h2::after{content:'▾';color:var(--mute)}
-#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
+#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}#mons button{width:auto;min-width:2.5rem;padding:0 .8rem;border-radius:999px}:is([data-theme=light],[data-theme^=l-]) #mons button.on{color:#fff}#t1 .sidecol>#mon{grid-column:1/-1}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
 /* ผลการออกรางวัลบนมือถือ: วันที่ซ้าย เลขรางวัลที่ 1 ขวา ป้ายเลขรองเต็มบรรทัดล่าง */
 @media(max-width:600px){.rr{grid-template-columns:1fr;gap:.4rem;padding:1rem 0;text-align:center}.rd{font-size:.85rem}.r1{font-size:2rem;letter-spacing:.15rem;white-space:nowrap}.rc{justify-content:center;gap:.3rem}.rc span{font-size:.72rem;padding:.15rem .5rem;white-space:nowrap}}
 @media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px 12px 0 0}
@@ -216,6 +216,7 @@ footer{padding-bottom:8rem}
   <div id="t1" hidden><div class="layout">
   <div class="sidecol"><aside class="card side"><h2>ความถี่</h2><div class="tablist" id="tabrail" role="tablist"><button role="tab" data-t="p2" class="on">2<small>ตัว</small></button><button role="tab" data-t="p3">3<small>ตัว</small></button></div></aside>
   <aside class="card side"><h2>วันที่ออก</h2><div class="sub">วันที่ของเดือน เลือกได้หลายวัน</div><div id="dom"></div></aside>
+  <aside class="card side" id="mon"><h2>เดือน</h2><div class="sub">เดือนที่ออก เลือกได้หลายเดือน</div><div id="mons"></div></aside>
     </div>
   <div class="lcol">
   <aside class="card side"><h2>คู่ / คี่</h2><div class="sub">กดรูปแบบเพื่อเน้นในตาราง</div><div id="pat"></div></aside>
@@ -353,6 +354,7 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
   // เงื่อนไขเรียงตามความสำคัญ ถ้าเลขไม่ครบ 3 ตัดจากท้ายสุดทีละข้อ
   const C=[],ls=$('ls').value,ln=$('ln').value,df=$('df').value,dt=$('dt').value,nn=+$('n').value;
   if(act){
+    if(monSel.size)C.push(['เดือน '+[...monSel].sort((a,b)=>a-b).map(m=>MON[m-1]).join('/'),L=>L.filter(x=>monSel.has(+x.date.slice(5,7)))]);
     if(domSel.size)C.push(['วันที่ '+[...domSel].join('/'),L=>L.filter(x=>domSel.has(+x.date.slice(8)))]);
     if(pick>=0)C.push(['วัน'+DAYS[pick][1],L=>L.filter(x=>new Date(x.date+'T00:00').getDay()==pick)]);
     if(ls)C.push(['ข้าง'+ls,L=>L.filter(x=>x.lu.s==ls)]);
@@ -371,7 +373,7 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
 setInterval(reco,30000);
 document.querySelector('.rbt').onclick=e=>{const b=e.target.closest('button');if(!b)return;buy=buy==b.dataset.b?null:b.dataset.b;reco()};
 const th=d=>new Date(d+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
-let act=false,patSel=null,patCnt={},domSel=new Set(),domCnt={},dsel=null,shown=[],rpage=0,page=0,mx3=1,cnt3=[],all=[],dayCount=Array(7).fill(0),pick=-1;
+let act=false,patSel=null,patCnt={},domSel=new Set(),domCnt={},monSel=new Set(),monCnt={},dsel=null,shown=[],rpage=0,page=0,mx3=1,cnt3=[],all=[],dayCount=Array(7).fill(0),pick=-1;
 const DAYS=[['อา','อาทิตย์'],['จ','จันทร์'],['อ','อังคาร'],['พ','พุธ'],['พฤ','พฤหัสบดี'],['ศ','ศุกร์'],['ส','เสาร์']],ORDER=[1,2,3,4,5,6,0];
 function draw3(){
   $('pt').innerHTML=`<button class="ar" data-p="-1" aria-label="หน้าก่อนหน้า" ${page<=0?'disabled':''}>◀</button>`+[...Array(10).keys()].map(p=>`<button role="tab" data-p="${p}" class="${p==page?'on':''}">${p+1}</button>`).join('')+`<button class="ar" data-p="+1" aria-label="หน้าถัดไป" ${page>=9?'disabled':''}>▶</button>`;
@@ -390,6 +392,9 @@ function drawPat(){const b=p=>`<button data-p="${p}" class="${patSel==p?'on':''}
 $('pat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;patSel=patSel==p?null:p;
   if(patSel){const t=document.querySelector(`.tablist [data-t="${patSel.length/3==3?'p3':'p2'}"]`);if(t&&!t.classList.contains('on'))t.click()}
   render()};
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function drawMon(){$('mons').innerHTML=MON.map((m,i)=>`<button data-m="${i+1}" class="${monSel.has(i+1)?'on':''}" aria-label="เดือน${m}">${m}${monSel.has(i+1)&&monCnt[i+1]?`<em class="bd">${monCnt[i+1]}</em>`:''}</button>`).join('')}
+$('mons').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.m;monSel.has(k)?monSel.delete(k):monSel.add(k);render()};
 const allDom=()=>[...new Set(all.map(d=>+d.date.slice(8)))].sort((a,b)=>a-b);
 function drawDom(){$('dom').innerHTML=allDom().map(k=>`<button data-k="${k}" class="${domSel.has(k)?'on':''}" aria-label="วันที่ ${k}">${k}${domSel.has(k)&&domCnt[k]?`<em class="bd">${domCnt[k]}</em>`:''}</button>`).join('')}
 document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -645,12 +650,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!
 const topN=(map,n)=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,n);
 function render(){
   let f=$('df').value,t=$('dt').value;if(f&&t&&f>t)[f,t]=[t,f];
-  const ls=$('ls').value,ln=$('ln').value,base=all.filter(d=>(!f||d.date>=f)&&(!t||d.date<=t)&&(!ls||d.lu.s==ls)&&(!ln||d.lu.n==+ln)&&(!$('yr').value||d.date.slice(0,4)==$('yr').value)),base2=base.filter(d=>(!domSel.size||domSel.has(+d.date.slice(8)))),n=+$('n').value,R=n?base2.slice(0,n):base2;
-  domCnt={};base.forEach(d=>{const k=+d.date.slice(8);domCnt[k]=(domCnt[k]||0)+1});drawDom();
-  const af=[n,f,t,ls,ln,$('yr').value].filter(Boolean).length+(domSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=af||'';
+  const ls=$('ls').value,ln=$('ln').value,base=all.filter(d=>(!f||d.date>=f)&&(!t||d.date<=t)&&(!ls||d.lu.s==ls)&&(!ln||d.lu.n==+ln)&&(!$('yr').value||d.date.slice(0,4)==$('yr').value)),base2=base.filter(d=>(!domSel.size||domSel.has(+d.date.slice(8)))&&(!monSel.size||monSel.has(+d.date.slice(5,7)))),n=+$('n').value,R=n?base2.slice(0,n):base2;
+  domCnt={};base.forEach(d=>{const k=+d.date.slice(8);domCnt[k]=(domCnt[k]||0)+1});drawDom();monCnt={};base.forEach(d=>{const k=+d.date.slice(5,7);monCnt[k]=(monCnt[k]||0)+1});drawMon();
+  const af=[n,f,t,ls,ln,$('yr').value].filter(Boolean).length+(domSel.size?1:0)+(monSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=af||'';
   dayCount=Array(7).fill(0);R.forEach(d=>dayCount[new Date(d.date+'T00:00').getDay()]++);
   const D=pick<0?R:R.filter(d=>new Date(d.date+'T00:00').getDay()==pick);
-  $('range').textContent=(D.length?`${D.length} งวด · ${th(D[D.length-1].date)} – ${th(D[0].date)}`:'ไม่มีงวดในช่วงที่เลือก')+(pick<0?'':` · เฉพาะวัน${DAYS[pick][1]}`)+(domSel.size?` · วันที่ ${[...domSel].sort((a,b)=>a-b).join(', ')}`:'')+(ls||ln?` · ${ls?'ข้าง'+ls:''}${ln?(ls?' ':'')+ln+' ค่ำ':''}`:'');
+  $('range').textContent=(D.length?`${D.length} งวด · ${th(D[D.length-1].date)} – ${th(D[0].date)}`:'ไม่มีงวดในช่วงที่เลือก')+(pick<0?'':` · เฉพาะวัน${DAYS[pick][1]}`)+(domSel.size?` · วันที่ ${[...domSel].sort((a,b)=>a-b).join(', ')}`:'')+(monSel.size?` · เดือน ${[...monSel].sort((a,b)=>a-b).map(m=>MON[m-1]).join(' ')}`:'')+(ls||ln?` · ${ls?'ข้าง'+ls:''}${ln?(ls?' ':'')+ln+' ค่ำ':''}`:'');
   const c2=new Map(),seen=new Map(),f3=new Map(),b3=new Map();
   for(let i=0;i<100;i++)c2.set(String(i).padStart(2,'0'),0);
   D.forEach((d,i)=>{
@@ -700,7 +705,7 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
     if(L.length)w.push('ข้อมูลรางวัลไม่ครบ: '+L.join(', '));
     if(!d.pending&&!/^\d{6}$/.test(d.first))w.push('เลขรางวัลที่ 1 ผิดรูปแบบ');if(!d.pending&&!/^\d{2}$/.test(d.last2))w.push('เลขท้าย 2 ตัวผิดรูปแบบ');
     $('dqn').innerHTML=(d.pending?'<div class="dqo">ประเมินการออก · ใช้วันที่ วัน และค่ำของงวดนี้กรองสถิติในอดีต</div>':'')+(w.length?w.map(x=>'<div class="dqw">⚠ '+x+'</div>').join(''):d.pending?'':'<div class="dqo">✓ ไม่พบความคลาดเคลื่อน</div>')};
-  $('dclr').onclick=()=>{$('yr').value='';$('dq').value='';$('dqn').innerHTML='';domSel.clear();patSel=null;pick=-1;$('n').value='0';$('df').value=$('dt').value=$('ls').value=$('ln').value='';render()};
+  $('dclr').onclick=()=>{$('yr').value='';$('dq').value='';$('dqn').innerHTML='';domSel.clear();monSel.clear();patSel=null;pick=-1;$('n').value='0';$('df').value=$('dt').value=$('ls').value=$('ln').value='';render()};
   $('df').min=$('dt').min=all[all.length-1].date;$('df').max=$('dt').max=all[0].date;render();
 }).catch(e=>$('range').textContent='โหลดข้อมูลไม่สำเร็จ: '+e);
 </script>
