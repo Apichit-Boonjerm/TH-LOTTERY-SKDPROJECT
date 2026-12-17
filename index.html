@@ -182,6 +182,15 @@ select{width:100%;min-height:46px;font-size:16px}
 .pos{grid-template-columns:repeat(3,1fr);gap:.8rem .5rem}.col{height:80px}.lbl{font-size:.65rem}
 .note{font-size:.85rem}
 }
+@media(max-width:600px){
+input:not(.dg),select{font-size:16px}#ckpr{min-height:40px}
+.srow{flex-wrap:wrap}.srow input,.srow select,.stb input{min-height:40px}.sbtn{min-height:42px}
+.ptabs button,.ckm button{min-height:40px}
+.pager.pgb button{width:1.8rem;height:1.8rem;font-size:.7rem}.pager.pgb button[data-d]{font-size:.55rem}
+#filter.col{width:auto;height:auto;padding:.2rem .8rem}#filter.col #ftog{gap:.6rem;min-height:40px}
+#cnav{bottom:4rem;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:calc(100vw - 1.2rem);padding:.4rem}#cnav button{flex:none;white-space:nowrap}#cmain{padding-bottom:8rem}
+footer{padding-bottom:8rem}
+}
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
 <header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><p id="range" hidden>กำลังโหลด…</p></header>
