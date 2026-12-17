@@ -168,6 +168,10 @@ header{border-bottom:1px solid var(--line)}
 .stb{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.82rem}.stb th{text-align:left;color:var(--mute);font-weight:500;padding:.3rem .4rem}.stb td{padding:.45rem .4rem;border-top:1px solid var(--line)}.stb tr.past{opacity:.55}.stb input{padding:.3rem .4rem;border-radius:8px;border:1px solid var(--line);background:var(--inp);color:var(--navy);font:500 .8rem Prompt,sans-serif}.stb .mv{color:#f5a524}
 .pw{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:.2rem 0 .4rem}.pw b{color:var(--gold);font-weight:600}
 footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
+/* แท็บสถิติ: เรียงเป็นคอลัมน์เดียว ความถี่ → วันที่ออก → คู่/คี่ → วันที่สลากออก → ความถี่เลขท้าย · กดหัวข้อเพื่อหุบ/ขยาย */
+#t1 .layout{display:flex;flex-direction:column;gap:1rem}#t1 .sidecol,#t1 .lcol{display:flex;flex-direction:column;gap:1rem;width:100%}#t1 .layout>.card,#t1 .layout .side{margin:0}
+#t1 .side h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t1 .side h2::after{content:'▾';color:var(--mute)}
+#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}
 /* ผลการออกรางวัลบนมือถือ: วันที่ซ้าย เลขรางวัลที่ 1 ขวา ป้ายเลขรองเต็มบรรทัดล่าง */
 @media(max-width:600px){.rr{grid-template-columns:1fr;gap:.4rem;padding:1rem 0;text-align:center}.rd{font-size:.85rem}.r1{font-size:2rem;letter-spacing:.15rem;white-space:nowrap}.rc{justify-content:center;gap:.3rem}.rc span{font-size:.72rem;padding:.15rem .5rem;white-space:nowrap}}
 @media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px 12px 0 0}
@@ -582,6 +586,11 @@ $('intro').onclick=e=>{const b=e.target.closest('[data-i]'),k=b&&b.dataset.i;if(
 document.addEventListener('keydown',e=>{if(!$('intro').hidden&&e.key=='Escape')introHide()});
 $('sintro').onclick=()=>introShow(0);
 try{if(!localStorage.getItem('intro'))introShow(0)}catch(e){introShow(0)}
+// แท็บสถิติ: กดหัวข้อการ์ดเพื่อหุบ/ขยาย (ยกเว้นตารางความถี่)
+document.querySelectorAll('#t1 .side h2').forEach(h=>{h.tabIndex=0;h.setAttribute('role','button')});
+const t1Tog=h=>h.closest('.card').classList.toggle('cl');
+$('t1').addEventListener('click',e=>{const h=e.target.closest('.side h2');if(h)t1Tog(h)});
+$('t1').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.side h2');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();t1Tog(h)}});
 // เมนูซ้ายของหน้าคำนวณ: สร้างจากหัวข้อ h2 ของการ์ดในหน้า กดแล้วเลื่อนไปหัวข้อนั้น
 function cnavBuild(){$('cnav').innerHTML=[...document.querySelectorAll('#cmain>.card:not([hidden])')].map(c=>`<button data-go="${c.id}">${c.querySelector('h2').innerHTML.replace(/<span.*<\/span>/,'')}</button>`).join('')}
 function featApply(){$('astc').hidden=!S.astro;cnavBuild()} // ศาสตร์เสริม: ปิดเป็นค่าเริ่มต้น
