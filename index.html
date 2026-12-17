@@ -411,7 +411,7 @@ document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button'
 // ช่องกรองเริ่มที่ระดับเดียวกับการ์ดความถี่ (หรือการ์ดแรกของแท็บ) แล้วตรึงที่ 16px เมื่อเลื่อนลง (ไม่สูงกว่าแท็บ)
 function placeFilter(){const f=$('filter');
   if(innerWidth<900){f.style.top=f.style.maxHeight='';return}
-  const el=document.querySelector('#t1:not([hidden]) .layout,#t0:not([hidden])>.card,#t2:not([hidden])>.card,#t3:not([hidden])>.card')||document.querySelector('.toptabs'),t=Math.max(el.getBoundingClientRect().top,16);
+  const el=document.querySelector('#t1:not([hidden]) .layout,#t0:not([hidden])>.card,#t2:not([hidden])>.card,#t3:not([hidden]) #cprob')||document.querySelector('.toptabs'),t=Math.max(el.getBoundingClientRect().top,16);
   f.style.top=t+'px';f.style.maxHeight='calc(100vh - '+(t+16)+'px)'}
 addEventListener('scroll',()=>{placeFilter();document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
 $('ftog').onclick=()=>{const c=$('filter').classList.toggle('col');$('ftog').setAttribute('aria-expanded',!c)};
