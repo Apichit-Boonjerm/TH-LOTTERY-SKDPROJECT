@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="dark">
+<html lang="th" data-theme="gold">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>สถิติสลากกินแบ่งรัฐบาล</title>
@@ -242,13 +242,13 @@ footer{padding-bottom:8rem}
     <div class="srow"><div><b>สำรองข้อมูล</b><small id="sbk">บันทึกใบที่ซื้อ ยอดจ่าย และการตั้งค่าเป็นไฟล์ .json เอาไปนำเข้าในเครื่องอื่นได้</small></div><span style="display:flex;gap:.5rem"><button id="sexp" class="sbtn">ส่งออก</button><button id="simp" class="sbtn">นำเข้า</button><input id="sfile" type="file" accept=".json,application/json" hidden></span></div>
   </div>
   <div class="card" id="set"><h2>ตั้งค่าระบบ</h2>
-    <div class="srow"><div><b>โหมดสี</b><small>เลือกชุดสีของทั้งเว็บ รวมแถบแท็บ</small></div><select id="sth"><optgroup label="มืด"><option value="dark">มืด (ค่าเริ่มต้น)</option><option value="gold">ดำ-ทอง</option><option value="mono">ดำ-ขาว</option></optgroup><optgroup label="สว่าง"><option value="light">สว่าง (ค่าเริ่มต้น)</option><option value="l-orange">สว่าง · ส้ม</option><option value="l-mono">สว่าง · ขาว-ดำ</option></optgroup></select></div>
+    <div class="srow"><div><b>โหมดสี</b><small>เลือกชุดสีของทั้งเว็บ รวมแถบแท็บ</small></div><select id="sth"><optgroup label="มืด"><option value="dark">มืด</option><option value="gold">ดำ-ทอง (ค่าเริ่มต้น)</option><option value="mono">ดำ-ขาว</option></optgroup><optgroup label="สว่าง"><option value="light">สว่าง (ค่าเริ่มต้น)</option><option value="l-orange">สว่าง · ส้ม</option><option value="l-mono">สว่าง · ขาว-ดำ</option></optgroup></select></div>
     <div class="srow"><div><b>ราคาสลาก 6 หลักต่อใบ (เริ่มต้น)</b><small>ใช้คำนวณยอดจ่ายในรายการที่ซื้อ เมื่อไม่ได้ใส่ยอดรวมเอง</small></div><span><input id="ssp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>ราคา N3 ต่อใบ</b><small>ใช้แสดงยอดรวมของใบ N3 (ไม่รวมในยอดจ่ายของสลาก 6 หลัก)</small></div><span><input id="snp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>คีย์ AI (Anthropic)</b><small>ใช้กับการ์ด "AI ภายนอก" ใส่คีย์ของคุณเอง เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง · อย่าใช้บนเครื่องที่คนอื่นใช้ร่วม และควรตั้งวงเงินที่ฝั่งผู้ให้บริการ</small></div><span><input id="sak" type="password" autocomplete="off" placeholder="sk-ant-…" style="width:11rem"></span></div>
     <div class="srow"><div><b>ศาสตร์เสริม</b><small>ปิดไว้ตอนเริ่มต้น ติ๊กเพื่อเปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย</small></div><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="sast"> ดวงดาว &amp; เลขศาสตร์ <small>(แท็บการคำนวณ)</small></label></div>
     <div class="srow"><div><b>เวลาปิดรับซื้อ</b><small>ในวันออกรางวัล หลังเวลานี้ปุ่มจะเป็น "หมดเวลาซื้อ"</small></div><span><input id="ssh" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาปิดรับซื้อ 24 ชั่วโมง"> น.</span></div>
-    <div class="srow"><div><b>คืนค่าเริ่มต้น</b><small>ราคา 80 บาท · N3 20 บาท · ปิดรับซื้อ 14:00 · โหมดมืด (ไม่ลบใบที่ซื้อ)</small></div><button id="srst" class="sbtn">คืนค่า</button></div>
+    <div class="srow"><div><b>คืนค่าเริ่มต้น</b><small>ราคา 80 บาท · N3 20 บาท · ปิดรับซื้อ 14:00 · โหมดดำ-ทอง (ไม่ลบใบที่ซื้อ)</small></div><button id="srst" class="sbtn">คืนค่า</button></div>
   </div>
   <div class="card" id="schd"><h2>ตารางงวด</h2><div class="sub">งวดปกติออกวันที่ 1 และ 16 ถ้างวดไหนเลื่อน (เช่น ควรออก 16 แต่ไปออก 17) ให้แก้ "วันออกจริง" ระบบใช้วันนี้กับการ์ด "งวดนี้ซื้อหรือยัง?" และเวลาปิดรับซื้อ</div><table class="stb" id="stb"></table><div class="pager pgb" id="stpg" hidden></div></div>
   </div>
@@ -471,9 +471,9 @@ document.querySelector('.tablist').onclick=e=>{const b=e.target.closest('button'
 $('m3').onchange=()=>render();
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=pick==+b.dataset.d?-1:+b.dataset.d;render()};
 const THS=[...document.querySelectorAll('#sth option')].map(o=>o.value);
-const setTheme=t=>{if(!THS.includes(t))t='dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}};
+const setTheme=t=>{if(!THS.includes(t))t='gold';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}};
 let saved;try{saved=localStorage.getItem('theme')}catch{}
-setTheme(saved||'dark');
+setTheme(saved||'gold');
 let stPg=null;
 function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1;if(stPg===null)stPg=Math.max(0,Math.min(mx,Math.floor(Math.max(0,L.findIndex(x=>x.a>=T))/5)));stPg=Math.min(stPg,mx);$('stpg').hidden=mx<1;$('stpg').innerHTML=pgHtml(stPg,mx+1,'data-st="1"');
   dd=(a,b)=>Math.round((new Date(a+'T00:00')-new Date(b+'T00:00'))/864e5);
@@ -494,7 +494,7 @@ $('ssh').onchange=()=>{const m=$('ssh').value.match(/^(\d{1,2}):?(\d{2})$/); // 
   if(m&&+m[1]<24&&+m[2]<60){S.close=m[1].padStart(2,'0')+':'+m[2];sSave();reco()}
   $('ssh').value=S.close};
 $('sclr').onclick=()=>{if(!HL.length||!confirm('ล้างใบที่ซื้อและประวัติทั้งหมด '+HL.length+' งวด? กู้คืนไม่ได้'))return;HL=[];hSave();ckAct='';syncL();ckPrize();hRender();sUi()};
-$('srst').onclick=()=>{S={price:80,n3p:20,close:'14:00',shift:{},name:S.name};sSave();setTheme('dark');sUi();ckTabs();reco()};
+$('srst').onclick=()=>{S={price:80,n3p:20,close:'14:00',shift:{},name:S.name};sSave();setTheme('gold');sUi();ckTabs();reco()};
 // สำรอง/นำเข้า: ไฟล์ JSON {v,tickets,paid,settings,theme}
 $('sexp').onclick=()=>{const d={v:1,name:S.name||'',tickets:[],n3:[],history:HL,paid:'',settings:S,theme:document.documentElement.dataset.theme},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='lottery-backup-'+(S.name?S.name.replace(/[\\/:*?"<>|]/g,'')+'-':'')+iso(new Date())+'.json';a.click();URL.revokeObjectURL(a.href);$('sbk').textContent='ส่งออกแล้ว · '+HL.length+' งวด'};
 $('simp').onclick=()=>$('sfile').click();
