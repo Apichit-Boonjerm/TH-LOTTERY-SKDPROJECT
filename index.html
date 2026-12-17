@@ -138,19 +138,15 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 #rep{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:1rem}#rep[hidden]{display:none}#repc{max-width:34rem;width:100%;max-height:88vh;overflow:auto;margin:0}.rps{border-top:1px solid var(--line);padding:.8rem 0;display:flex;flex-direction:column;gap:.4rem}.rps:first-of-type{border-top:0}.rpw{display:flex;flex-wrap:wrap;gap:.4rem}
 .qb{font-size:.7rem;font-weight:700;color:var(--gold);margin:0 .2rem}
 .ckocr{margin-top:.8rem;text-align:center}.ckocr .sub{margin:.5rem 0 0}
-.toptabs+.card,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child{border-top-left-radius:0}
+.toptabs+.card,#sum[hidden]~#filter[hidden]~#t2>.card:first-child,#sum[hidden]~#filter[hidden]~#t3>.card:first-child{border-top-left-radius:0}
 #sum:not([hidden]),#sum[hidden]~#t0>.card:first-child,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child,#sum[hidden]~#t4>.card:first-child,#sum[hidden]~#t5>.card:first-child,#t1 .layout>:first-child>.card:first-child{border-top:0;border-top-left-radius:0}
 #sum .kpi{margin-top:0}
-#filter{position:fixed;right:1rem;top:6rem;width:15.5rem;max-height:calc(100vh - 7rem);overflow:auto;z-index:10;padding:.9rem;margin:0;box-shadow:0 8px 30px var(--sh)}
+#filter{padding:.9rem 1rem;margin:0 0 1rem;border-top-left-radius:0}#filter h3{margin:0 0 .5rem;font-size:.8rem;font-weight:600;color:var(--mute)}.fgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem 1.5rem;margin-top:.9rem}.fg .fl{flex-direction:column;align-items:stretch}.fg .fl label{flex:none;min-width:0}.fact{margin-top:1rem;display:flex;justify-content:flex-end}
 #ftog{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--navy);font:700 1rem Prompt,sans-serif;cursor:pointer;padding:0}
 #fcnt:not(:empty){background:var(--bdbg);color:var(--bdtx);border-radius:999px;padding:.1rem .5rem;font-size:.7rem;margin-left:.3rem}
-#filter{transition:transform .2s}#filter.away{transform:translateY(160%)}#filter.col #fbody{display:none}#filter.col #ftog span:last-child{transform:rotate(-90deg)}
-#filter .fl{flex-direction:column;align-items:stretch;margin-top:.8rem}#filter .fl label{flex:none;min-width:0}
+#filter.col #fbody{display:none}#filter.col #ftog span:last-child{transform:rotate(-90deg)}
 @media(min-width:901px){:root{--T:min(1140px,calc(100vw - 2rem))}
-main{margin:-3rem 0 2rem calc((100vw - var(--T))/2);width:calc(var(--T) - 17rem);max-width:none}
-#filter{right:auto;left:calc((100vw - var(--T))/2 + var(--T) - 15.5rem)}body.wide main{width:calc(var(--T) + 1rem)}}
-@media(max-width:900px){#filter{top:auto;bottom:1rem;right:.6rem;width:min(18rem,calc(100% - 1.2rem));max-height:70vh}}
-@media(max-width:900px){#filter:not(.col){inset:0;width:auto;max-height:none;height:100dvh;border-radius:0;border:0;z-index:50;padding:0 1rem 1.5rem}#filter:not(.col) #ftog{position:sticky;top:0;z-index:1;background:var(--card);padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.1rem}#filter:not(.col) #ftog>span:last-child{font-size:0}#filter:not(.col) #ftog>span:last-child::after{content:'✕';font-size:1.3rem;display:inline-block;padding:.4rem .6rem;border:1px solid var(--line);border-radius:50%;line-height:1}}
+main{margin:-3rem 0 2rem calc((100vw - var(--T))/2);width:var(--T);max-width:none}}
 .dgs{display:flex;justify-content:center;gap:.5rem;margin:.8rem 0 .2rem}
 #t3>.card>h2,#t3>.card>.sub,#t3 .cbig{text-align:center}
 .dg{width:3.4rem;height:4.2rem;font:700 2rem Prompt,sans-serif;text-align:center;border-radius:12px;border:2px solid var(--line);background:var(--inp);color:var(--navy);padding:0;caret-color:var(--gold)}
@@ -224,7 +220,7 @@ input:not(.dg),select{font-size:16px}#ckpr{min-height:40px}
 .srow{flex-wrap:wrap}.srow input,.srow select,.stb input{min-height:40px}.sbtn{min-height:42px}
 .ptabs button,.ckm button{min-height:40px}
 .pager.pgb button{width:1.8rem;height:1.8rem;font-size:.7rem}.pager.pgb button[data-d]{font-size:.55rem}
-#filter.col{width:auto;height:auto;padding:.2rem .8rem}#filter.col #ftog{gap:.6rem;min-height:40px}
+#filter.col{padding:.2rem 1rem}#filter.col #ftog{gap:.6rem;min-height:44px}#filter #ftog{min-height:44px}
 footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
@@ -233,6 +229,12 @@ footer{padding-bottom:8rem}
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
+  <aside id="filter" class="card" aria-label="ตัวกรอง"><button id="ftog" type="button" aria-expanded="false"><span>ตัวกรอง <span id="fcnt"></span></span><span>▾</span></button>
+  <div id="fbody"><div class="fgs">
+    <div class="fg"><h3>งวด / ช่วงข้อมูล</h3><div class="fl"><label>เลือกงวด <select id="dq"><option value="">— ไม่เลือก —</option></select><div id="dqn" aria-live="polite"></div></label><label>ปี (ย้อนหลัง) <select id="yr"><option value="">ทุกปี</option></select></label><label>ช่วงข้อมูล <select id="n"><option value="0">ทั้งหมด</option><option value="100">100 งวดล่าสุด</option><option value="50">50 งวดล่าสุด</option><option value="24">24 งวดล่าสุด</option></select></label></div></div>
+    <div class="fg"><h3>ช่วงวันที่</h3><div class="fl"><label>ตั้งแต่วันที่ <input type="date" id="df"></label><label>ถึงวันที่ <input type="date" id="dt"></label></div></div>
+    <div class="fg"><h3>ข้างขึ้น / แรม</h3><div class="fl"><label>ข้างขึ้น / แรม <select id="ls"><option value="">ทั้งหมด</option><option value="ขึ้น">ข้างขึ้น</option><option value="แรม">ข้างแรม</option></select></label><label>ค่ำ <select id="ln"></select></label></div></div>
+  </div><div class="fact"><button id="dclr" type="button">ล้างตัวกรอง</button></div></div></aside>
   <div id="t0">
   <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div class="rsec" id="aic"><h3>AI เลือกจากสถิติย้อนหลัง</h3><div class="sub">คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม</div><div id="rout"></div></div>
   <div class="rsec" id="rndc"><h3 style="display:flex;justify-content:space-between;align-items:center">AI สุ่มเลข <button class="sbtn" id="rndb">สุ่มใหม่</button></h3><div class="sub">สุ่มจริงในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย</div><div id="rndo"></div></div>
@@ -308,12 +310,6 @@ footer{padding-bottom:8rem}
 </main>
 <div id="live" hidden role="dialog" aria-modal="true" aria-label="สแกนสด"><div class="lvtop"><b>🎥 สแกนสด · เจอแล้ว <span id="lvc">0</span> ใบ</b><button id="lvx" type="button" aria-label="ปิด">✕</button></div><video id="lvv" playsinline muted></video><div class="lvbot"><div id="lvs" class="sub" aria-live="polite"></div><div id="lvl" class="lvl"></div><button id="lvdone" type="button" class="sbtn on">เสร็จ</button></div></div>
 <div id="intro" hidden role="dialog" aria-modal="true" aria-label="แนะนำการใช้งาน"><div class="card" id="introc"></div></div>
-<aside id="filter" class="card" aria-label="ตัวกรอง"><button id="ftog" type="button" aria-expanded="true"><span>ตัวกรอง <span id="fcnt"></span></span><span>▾</span></button>
-  <div id="fbody"><div class="fl"><label>เลือกงวด <select id="dq"><option value="">— ไม่เลือก —</option></select><div id="dqn" aria-live="polite"></div></label><label>ปี (ย้อนหลัง) <select id="yr"><option value="">ทุกปี</option></select></label><label>ช่วงข้อมูล <select id="n"><option value="0">ทั้งหมด</option><option value="100">100 งวดล่าสุด</option><option value="50">50 งวดล่าสุด</option><option value="24">24 งวดล่าสุด</option></select></label>
-    <label>ตั้งแต่วันที่ <input type="date" id="df"></label><label>ถึงวันที่ <input type="date" id="dt"></label>
-    <label>ข้างขึ้น / แรม <select id="ls"><option value="">ทั้งหมด</option><option value="ขึ้น">ข้างขึ้น</option><option value="แรม">ข้างแรม</option></select></label>
-    <label>ค่ำ <select id="ln"></select></label>
-    <button id="dclr" type="button">ล้างตัวกรอง</button></div></div></div></aside>
 <footer><div>© 2026 Skydark Project · สงวนลิขสิทธิ์ ห้ามคัดลอกหรือนำไปเผยแพร่ซ้ำโดยไม่ได้รับอนุญาต</div>ข้อมูลจาก <a href="https://github.com/commission888/lotto-thai-feed">lotto-thai-feed</a> (คัดลอกจาก GLO) ตั้งแต่ 16 ธ.ค. 2559 — ไม่ใช่ข้อมูลทางการ · ข้างขึ้น/แรมคำนวณจากตำแหน่งดวงจันทร์ ณ 06:00 น. อาจต่างจากปฏิทินจันทรคติไทย ±1 วัน</footer>
 <aside id="drawer" aria-hidden="true" aria-label="รายละเอียดเลข"><button id="dclose" aria-label="ปิด">✕</button><div id="dbody"></div></aside>
 <script>
@@ -528,15 +524,11 @@ document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button'
   document.querySelectorAll('.toptabs button[data-tt]').forEach(x=>x.classList.toggle('on',x==b));
   ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0';document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
 // ช่องกรองเริ่มที่ระดับเดียวกับการ์ดความถี่ (หรือการ์ดแรกของแท็บ) แล้วตรึงที่ 16px เมื่อเลื่อนลง (ไม่สูงกว่าแท็บ)
-function placeFilter(){const f=$('filter');
-  if(innerWidth<900){f.style.top=f.style.maxHeight='';return}
-  const el=document.querySelector('#t1:not([hidden]) .layout,#t0:not([hidden])>.card,#t2:not([hidden])>.card,#t3:not([hidden]) #cprob')||document.querySelector('.toptabs'),t=Math.max(el.getBoundingClientRect().top,16);
-  f.style.top=t+'px';f.style.maxHeight='calc(100vh - '+(t+16)+'px)'}
-addEventListener('scroll',()=>{placeFilter();document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
+function placeFilter(){}
+addEventListener('scroll',()=>{document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
 $('filter').hidden=true; // ตัวกรองมีผลเฉพาะ รางวัล/สถิติ/การวิเคราะห์ · หน้าแรกไม่ใช้
-let fly=0;addEventListener('scroll',()=>{const y=scrollY;if(innerWidth<900)$('filter').classList.toggle('away',y>fly&&y>200&&$('filter').classList.contains('col'));fly=y},{passive:true});
 $('ftog').onclick=()=>{const c=$('filter').classList.toggle('col');$('ftog').setAttribute('aria-expanded',!c)};
-if(innerWidth<900)$('filter').classList.add('col');
+$('filter').classList.add('col');
 $('dom').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;domSel.has(k)?domSel.delete(k):domSel.add(k);render()};
 const PR=[['รางวัลที่ 1',1e-6,(n,d)=>d.first==n],['ข้างเคียงรางวัลที่ 1',2e-6,(n,d)=>d.adjacent.includes(n)],['รางวัลที่ 2',5e-6,(n,d)=>d.second.includes(n)],['รางวัลที่ 3',1e-5,(n,d)=>d.third.includes(n)],['รางวัลที่ 4',5e-5,(n,d)=>d.fourth.includes(n)],['รางวัลที่ 5',1e-4,(n,d)=>d.fifth.includes(n)],['เลขหน้า 3 ตัว',2e-3,(n,d)=>d.front3.includes(n.slice(0,3))],['เลขท้าย 3 ตัว',2e-3,(n,d)=>d.back3.includes(n.slice(3))],['เลขท้าย 2 ตัว',1e-2,(n,d)=>d.last2==n.slice(4)]];
 const pct=p=>(p*100>=0.1?(p*100).toFixed(2):(p*100).toPrecision(2))+'%',one=p=>'1 ใน '+Math.round(1/p).toLocaleString('th-TH');
