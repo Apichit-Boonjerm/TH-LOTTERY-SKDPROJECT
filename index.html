@@ -233,7 +233,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612180200</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612180201</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -802,7 +802,7 @@ $('cmpf').onchange=async()=>{const fs=[...$('cmpf').files];$('cmpf').value='';le
     CMP.push({name:(typeof d.name=='string'&&d.name.trim()?d.name.trim():f.name.replace(/\.json$/i,'')).slice(0,30),hl:hClean(d.history)})}catch(e){bad++}}
   if(bad)alert('อ่านไม่ได้ '+bad+' ไฟล์ ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้');cmpRender()};
 const sg=v=>(v>0?'+':'')+fm(v),rw=(l,v,c)=>'<div class="rcr"><span>'+l+'</span><b class="'+(c||'')+'">'+v+'</b></div>',hOp=new Set();
-let hSm=false;
+let hSm=true;
 const n3Win=(e,d)=>d?e.n.reduce((a,n)=>{const r=n3Res(n,d);return a+(r.s||r.t||r.two?nqOf(e,n):0)},0):0;
 function hRender(){cmpRender();sUi();const by={};all.forEach(d=>by[d.date]=d);
   const rows=HL.map((e,i)=>({e,i,d:by[e.k],win:by[e.k]?e.t.reduce((s,n)=>s+ckPay(n,by[e.k]),0):0})),st=rows.filter(x=>x.d),
