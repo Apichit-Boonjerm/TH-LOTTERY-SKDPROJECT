@@ -117,7 +117,7 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 #filter{position:fixed;right:1rem;top:6rem;width:15.5rem;max-height:calc(100vh - 7rem);overflow:auto;z-index:10;padding:.9rem;margin:0;box-shadow:0 8px 30px var(--sh)}
 #ftog{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--navy);font:700 1rem Prompt,sans-serif;cursor:pointer;padding:0}
 #fcnt:not(:empty){background:var(--bdbg);color:var(--bdtx);border-radius:999px;padding:.1rem .5rem;font-size:.7rem;margin-left:.3rem}
-#filter.col #fbody{display:none}#filter.col #ftog span:last-child{transform:rotate(-90deg)}
+#filter{transition:transform .2s}#filter.away{transform:translateY(160%)}#filter.col #fbody{display:none}#filter.col #ftog span:last-child{transform:rotate(-90deg)}
 #filter .fl{flex-direction:column;align-items:stretch;margin-top:.8rem}#filter .fl label{flex:none;min-width:0}
 @media(min-width:901px){:root{--T:min(1140px,calc(100vw - 2rem))}
 main{margin:-3rem 0 2rem calc((100vw - var(--T))/2);width:calc(var(--T) - 17rem);max-width:none}
@@ -407,13 +407,15 @@ const allDom=()=>[...new Set(all.map(d=>+d.date.slice(8)))].sort((a,b)=>a-b);
 function drawDom(){$('dom').innerHTML=allDom().map(k=>`<button data-k="${k}" class="${domSel.has(k)?'on':''}" aria-label="วันที่ ${k}">${k}${domSel.has(k)&&domCnt[k]?`<em class="bd">${domCnt[k]}</em>`:''}</button>`).join('')}
 document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('.toptabs button').forEach(x=>x.classList.toggle('on',x==b));
-  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd;document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
+  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0';document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
 // ช่องกรองเริ่มที่ระดับเดียวกับการ์ดความถี่ (หรือการ์ดแรกของแท็บ) แล้วตรึงที่ 16px เมื่อเลื่อนลง (ไม่สูงกว่าแท็บ)
 function placeFilter(){const f=$('filter');
   if(innerWidth<900){f.style.top=f.style.maxHeight='';return}
   const el=document.querySelector('#t1:not([hidden]) .layout,#t0:not([hidden])>.card,#t2:not([hidden])>.card,#t3:not([hidden]) #cprob')||document.querySelector('.toptabs'),t=Math.max(el.getBoundingClientRect().top,16);
   f.style.top=t+'px';f.style.maxHeight='calc(100vh - '+(t+16)+'px)'}
 addEventListener('scroll',()=>{placeFilter();document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
+$('filter').hidden=true; // ตัวกรองมีผลเฉพาะ รางวัล/สถิติ/การวิเคราะห์ · หน้าแรกไม่ใช้
+let fly=0;addEventListener('scroll',()=>{const y=scrollY;if(innerWidth<900)$('filter').classList.toggle('away',y>fly&&y>200&&$('filter').classList.contains('col'));fly=y},{passive:true});
 $('ftog').onclick=()=>{const c=$('filter').classList.toggle('col');$('ftog').setAttribute('aria-expanded',!c)};
 if(innerWidth<900)$('filter').classList.add('col');
 $('dom').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;domSel.has(k)?domSel.delete(k):domSel.add(k);render()};
