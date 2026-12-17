@@ -228,7 +228,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612180147</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612180148</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -309,7 +309,7 @@ footer{padding-bottom:8rem}
     <div class="srow"><div><b>ตรวจสอบอัปเดต</b><small id="ures" aria-live="polite"></small></div><span style="display:flex;gap:.5rem;flex-wrap:wrap"><button id="uchk" class="sbtn" type="button">ตรวจสอบ</button><button id="urel" class="sbtn" type="button" hidden>โหลดหน้าใหม่</button></span></div>
     <div class="dh">มีอะไรใหม่</div><div id="uchl"></div></div>
   </div>
-  <div id="t5" hidden><div class="card" id="hist"><h2>ประวัติการซื้อ</h2><div class="sub">เก็บใบที่ซื้อแยกตามงวด พร้อมผลถูกรางวัลและกำไร/ขาดทุน</div><div id="hkd" class="hkd" role="tablist"><button data-hk="t">สลาก 6 หลัก</button><button data-hk="n">N3</button></div><div id="hsum"></div><div id="hlist"></div><div class="pager pgb" id="hpg" hidden></div></div>
+  <div id="t5" hidden><div class="card" id="hist"><h2>ประวัติการซื้อ</h2><div class="sub">เก็บใบที่ซื้อแยกตามงวด พร้อมผลถูกรางวัลและกำไร/ขาดทุน</div><div id="hmd" class="hkd" role="tablist"><button data-hm="b">ซื้อ</button><button data-hm="i">สนใจ</button></div><div id="hint" class="sub" hidden style="margin:1rem 0">ส่วน "สนใจ" (เลขที่ยังไม่ได้ซื้อแต่อยากติดตาม) กำลังจะมาในเวอร์ชันถัดไป</div><div id="hbuy"><div id="hkd" class="hkd" role="tablist"><button data-hk="t">สลาก 6 หลัก</button><button data-hk="n">N3</button></div><div id="hsum"></div><div id="hlist"></div><div class="pager pgb" id="hpg" hidden></div></div></div>
   <div class="card" id="cmp"><h2>เทียบกับคนอื่น</h2><div class="sub">เลือกไฟล์สำรอง (.json) ของเพื่อนมาเทียบกับประวัติของเรา ดูอย่างเดียว ไม่ทับข้อมูลเรา และไม่เก็บไว้ ปิดหน้าเว็บแล้วหาย · นับเฉพาะงวดที่ออกผลแล้ว ใบ 6 หลักคิดเงิน N3 นับเฉพาะถูก/ไม่ถูก</div><div style="display:flex;gap:.5rem;margin:.6rem 0"><button id="cmpb" class="sbtn">เลือกไฟล์</button><button id="cmpc" class="sbtn" hidden>ล้างที่เทียบ</button><input id="cmpf" type="file" accept=".json,application/json" multiple hidden></div><div id="cmpo" style="overflow-x:auto"></div></div></div>
   <div id="t3" hidden><div class="cwrap"><div id="cmain">
   <div class="card" id="cprob"><h2>ใส่เลข เพื่อประเมินโอกาสออก</h2><div class="sub">คำนวณโอกาสตามโครงสร้างรางวัลต่อ 1 งวด และย้อนทดสอบกับงวดในอดีตตามตัวกรองปัจจุบัน</div>
@@ -796,8 +796,9 @@ $('cmpf').onchange=async()=>{const fs=[...$('cmpf').files];$('cmpf').value='';le
   for(const f of fs){try{const d=JSON.parse(await f.text());if(!d||d.v!==1||!Array.isArray(d.tickets))throw 0;
     CMP.push({name:(typeof d.name=='string'&&d.name.trim()?d.name.trim():f.name.replace(/\.json$/i,'')).slice(0,30),hl:hClean(d.history)})}catch(e){bad++}}
   if(bad)alert('อ่านไม่ได้ '+bad+' ไฟล์ ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้');cmpRender()};
-let hK='t';$('hkd').onclick=e=>{const b=e.target.closest('[data-hk]');if(b){hK=b.dataset.hk;hPg=0;hRender()}};
-function hRender(){cmpRender();sUi();const by={};all.forEach(d=>by[d.date]=d);document.querySelectorAll('#hkd button').forEach(b=>b.classList.toggle('on',b.dataset.hk==hK));
+let hK='t',hM='b';$('hmd').onclick=e=>{const b=e.target.closest('[data-hm]');if(b){hM=b.dataset.hm;hRender()}};
+$('hkd').onclick=e=>{const b=e.target.closest('[data-hk]');if(b){hK=b.dataset.hk;hPg=0;hRender()}};
+function hRender(){cmpRender();sUi();const by={};all.forEach(d=>by[d.date]=d);$('hbuy').hidden=hM!='b';$('hint').hidden=hM=='b';document.querySelectorAll('#hmd button').forEach(b=>b.classList.toggle('on',b.dataset.hm==hM));document.querySelectorAll('#hkd button').forEach(b=>b.classList.toggle('on',b.dataset.hk==hK));
   const rows=HL.map((e,i)=>{const d=by[e.k];return{e,i,d,win:d?e.t.reduce((s,n)=>s+ckPay(n,d),0):0}}).filter(x=>hK=='n'?x.e.n.length:x.e.t.length),st=rows.filter(x=>x.d),
     paid=st.reduce((s,x)=>s+x.e.p,0),won=st.reduce((s,x)=>s+x.win,0),net=won-paid,wt=st.reduce((s,x)=>s+x.e.t.filter(n=>ckWin(n,x.d)).length,0),nt=st.reduce((s,x)=>s+x.e.t.length,0);
   const n3s=st.reduce((a,x)=>{a.q+=nTot(x.e);a.w+=x.e.n.reduce((b,n)=>{const r=n3Res(n,x.d);return b+(r.s||r.t||r.two?nqOf(x.e,n):0)},0);return a},{q:0,w:0});
