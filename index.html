@@ -130,6 +130,7 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 #burger{display:none}
 @media(max-width:600px){.toptabs{flex-wrap:wrap;gap:.25rem;background:var(--hbg);padding:.4rem .5rem;border-radius:14px}#burger{display:flex;align-items:center;gap:.5rem;flex:1 1 100%;justify-content:flex-start;padding:.6rem .9rem;min-height:44px;border-radius:12px;border:1px solid #ffffff30;background:#0006;color:#ffffffd0;font:600 1rem Prompt,sans-serif;cursor:pointer}#burger span{font-size:1.4rem;line-height:1}#burger b{font-weight:600}.toptabs button[data-tt]{display:none;flex:1 1 100%;font-size:1rem;padding:.7rem .9rem;min-height:44px;text-align:left;border-radius:12px;border-bottom:1px solid #ffffff30}.toptabs.open button[data-tt]{display:block}.toptabs button.on{margin-bottom:0}}
 .swl{display:flex;flex-direction:column;gap:.6rem;min-width:min(100%,17rem)}.sw{display:flex!important;flex-direction:row!important;font-size:1rem!important;text-align:left;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;min-height:36px}.sw input{position:absolute;opacity:0;width:0;height:0}.sw i{flex:none;position:relative;width:2.8rem;height:1.6rem;border-radius:1rem;background:var(--line);border:1px solid var(--mute);transition:.2s}.sw i::after{content:"";position:absolute;top:2px;left:2px;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--mute);transition:.2s}.sw input:checked+i{background:var(--gold);border-color:var(--gold)}.sw input:checked+i::after{left:calc(100% - 1.2rem - 2px);background:var(--on)}.sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+.ckocr{margin-top:.8rem;text-align:center}.ckocr .sub{margin:.5rem 0 0}
 .toptabs+.card,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child{border-top-left-radius:0}
 #sum:not([hidden]),#sum[hidden]~#t0>.card:first-child,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child,#sum[hidden]~#t4>.card:first-child,#sum[hidden]~#t5>.card:first-child,#t1 .layout>:first-child>.card:first-child{border-top:0;border-top-left-radius:0}
 #sum .kpi{margin-top:0}
@@ -221,7 +222,7 @@ footer{padding-bottom:8rem}
 @media(hover:none){select:active{transform:scale(.96)}}
 @media(max-width:600px){#cnav{display:none!important}#cmain{padding-bottom:5rem}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.0.0.202612171236</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.1.0.202612171241</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t2">สรุปการออก</button><button role="tab" data-tt="t3">การคำนวณ</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -231,7 +232,7 @@ footer{padding-bottom:8rem}
   <div class="rsec" id="xa1"><h3>AI ภายนอก · วิเคราะห์สถิติย้อนหลัง</h3><div class="sub">ส่งสถิติผลรางวัลไปให้ Claude (Anthropic) ผ่านคีย์ของคุณ มีค่าใช้จ่ายตามการใช้งาน · ไม่ใช่การทำนาย</div><div id="xa1o"><button class="sbtn" data-ai="stat" data-o="xa1o">ถาม AI</button></div></div>
   <div class="rsec" id="xa2"><h3>AI ภายนอก · สุ่มเลข</h3><div class="sub">ส่งสถิติผลรางวัลไปให้ Claude (Anthropic) ผ่านคีย์ของคุณ มีค่าใช้จ่ายตามการใช้งาน · ไม่ใช่การทำนาย</div><div id="xa2o"><button class="sbtn" data-ai="rand" data-o="xa2o">ถาม AI</button></div></div>
   </div>
-  <div class="card" id="chk"><h2>ตรวจรางวัล</h2><div class="sub" id="cksub">ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ</div><div class="tablist ckm"><button data-m="6" class="on">สลาก 6 หลัก</button><button data-m="3">N3 · 3 หลัก</button></div><div class="ckrow"><div id="ckb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><button id="ckadd" aria-label="เพิ่มเลขนี้เป็นแท็บ" title="เก็บเลขนี้ (Enter)">+</button></div><div class="ck"><select id="ckd" aria-label="งวด"></select></div></div>
+  <div class="card" id="chk"><h2>ตรวจรางวัล</h2><div class="sub" id="cksub">ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ</div><div class="tablist ckm"><button data-m="6" class="on">สลาก 6 หลัก</button><button data-m="3">N3 · 3 หลัก</button></div><div class="ckrow"><div id="ckb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><button id="ckadd" aria-label="เพิ่มเลขนี้เป็นแท็บ" title="เก็บเลขนี้ (Enter)">+</button></div><div class="ck"><select id="ckd" aria-label="งวด"></select></div><div id="ckocr" class="ckocr"><button id="ckcam" type="button" class="sbtn">📷 สแกนสลาก (ไม่ต้องกรอกเอง)</button><input id="ckimg" type="file" accept="image/*" multiple hidden><div id="ckocs" class="sub" aria-live="polite"></div></div></div>
   <div class="card" id="ckbuy"><div class="ckhd"><h2>รายการที่ซื้อ</h2><div class="pager" id="ckbg" hidden><span id="ckbi"></span><button id="ckbp" aria-label="หน้าก่อนหน้า">◀</button><button id="ckbn" aria-label="หน้าถัดไป">▶</button></div><label class="ckpv">ยอดรวมที่จ่าย <input id="ckpr" type="number" inputmode="numeric" min="0" placeholder="80" aria-label="ยอดรวมที่จ่าย"> บาท <small>เว้นว่าง = คิดใบละ 80 บาท · ใส่ยอดรวมจริงถ้าซื้อแพงกว่า ระบบหารเฉลี่ยราคาต่อใบให้</small></label></div><div id="ckt"></div><div class="ckar" id="ckarw" hidden><label>งวดของใบเหล่านี้ <input type="date" id="ckad"></label><button id="ckarc" class="sbtn">บันทึกเข้าประวัติ</button><small>เว้นวันที่ว่าง = งวดที่เลือกตรวจด้านบน · ใส่วันที่ถ้าซื้อไว้ล่วงหน้าก่อนผลออก</small></div></div>
   <div class="card" id="ckres"><div class="ckhd"><h2>รางวัลที่ออก</h2><div class="pager" id="ckpg" hidden><span id="ckpi"></span><button id="ckpp" aria-label="หน้าก่อนหน้า">◀</button><button id="ckpn" aria-label="หน้าถัดไป">▶</button></div></div><div id="ckr" aria-live="polite"></div></div>
   </div>
@@ -333,6 +334,35 @@ function ckTabs(){const d=all[+$('ckd').value];
 function ckAdd(){const n=ckNum();if(n.length<(n3?3:6))return;hAdd(all[+$('ckd').value].date,n);syncL();ckPg2=n3?0:Math.floor((ckL.length-1)/5);ckAct=n;[...document.querySelectorAll('#ckb .dg')].forEach(x=>x.value='');document.querySelector('#ckb .dg').focus();ckPrize()}
 $('ckbp').onclick=()=>{ckPg2--;ckTabs()};$('ckbn').onclick=()=>{ckPg2++;ckTabs()};
 $('ckpp').onclick=()=>{ckPg--;ckPrize(ckPg)};$('ckpn').onclick=()=>{ckPg++;ckPrize(ckPg)};
+// สแกนสลากด้วย OCR (Tesseract.js ฝังไว้ใน /ocr ทำงานในเครื่อง รูปไม่ถูกส่งออกไปไหน) · โหลดเมื่อกดใช้ครั้งแรกเท่านั้น
+let ocrW=null;
+const ocrLoad=()=>new Promise((ok,no)=>{if(window.Tesseract)return ok();const x=document.createElement('script');x.src='ocr/tesseract.min.js';x.onload=ok;x.onerror=()=>no(new Error('โหลดตัวอ่านไม่สำเร็จ'));document.head.appendChild(x)});
+async function ocrWorker(){if(ocrW)return ocrW;await ocrLoad();
+  ocrW=await Tesseract.createWorker('eng',1,{workerPath:'ocr/worker.min.js',corePath:'ocr',langPath:'ocr',gzip:true,workerBlobURL:false,logger:m=>{if(m.status=='recognizing text')$('ckocs').textContent='กำลังอ่านรูป… '+Math.round(m.progress*100)+'%'}});
+  await ocrW.setParameters({tessedit_char_whitelist:'0123456789 ',tessedit_pageseg_mode:'11'});return ocrW}
+// ย่อรูปให้ด้านยาวไม่เกิน 1800px แล้วทำขาวดำเพิ่มคอนทราสต์ ช่วยให้ตัวเลขชัดขึ้น
+async function ocrPrep(f,inv){const u=URL.createObjectURL(f),im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('เปิดรูปไม่ได้'));i.src=u});URL.revokeObjectURL(u);
+  const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);
+  const d=g.getImageData(0,0,c.width,c.height),a=d.data;let lo=255,hi=0;const Y=new Uint8Array(a.length/4);
+  for(let i=0,j=0;i<a.length;i+=4,j++){const y=.299*a[i]+.587*a[i+1]+.114*a[i+2];Y[j]=y;if(y<lo)lo=y;if(y>hi)hi=y}
+  const r=Math.max(hi-lo,1);for(let i=0,j=0;i<a.length;i+=4,j++){let v=(Y[j]-lo)/r*255;v=v<110?0:v>150?255:(v-110)/40*255;if(inv)v=255-v;a[i]=a[i+1]=a[i+2]=v}
+  g.putImageData(d,0,0);return c}
+// เลขสลากคือตัวเลขที่ใหญ่ที่สุดในรูป: เอาคำที่เป็นเลข 6 หลักติดกัน (ไม่รวมข้ามคำ กันเลขวันที่/ปีรวมกันมั่ว) แล้วเก็บเฉพาะที่สูงใกล้เคียงตัวที่ใหญ่สุด
+const ocrNums=data=>{const W=(data.words||[]).filter(w=>/^\d+$/.test(w.text)&&w.confidence>30).map(w=>({t:w.text,h:w.bbox.y1-w.bbox.y0})),mh=Math.max(1,...W.map(w=>w.h));
+  const o=[];const add=x=>{if(!o.includes(x))o.push(x)};
+  W.filter(w=>w.t.length==6&&w.h>=mh*.6).forEach(w=>add(w.t));
+  if(!o.length)(data.text||'').split('\n').forEach(l=>{(l.match(/\d[\d ]{4,}\d/g)||[]).forEach(x=>{const d=x.replace(/ /g,'');if(d.length==6)add(d)})});
+  return o};
+async function ocrScan(files){const st=$('ckocs'),b=$('ckcam');b.disabled=true;
+  try{st.textContent='กำลังเตรียมตัวอ่าน… (ครั้งแรกโหลดประมาณ 6 MB)';const w=await ocrWorker(),found=[];
+    for(const f of files){for(const inv of [false,true]){const c=await ocrPrep(f,inv),{data}=await w.recognize(c);const n=ocrNums(data);n.forEach(x=>{if(!found.includes(x))found.push(x)});if(n.length)break}}
+    if(!found.length){st.innerHTML='<span style="color:var(--red)">อ่านเลข 6 หลักไม่เจอ</span> ลองถ่ายใหม่ให้เห็นเลขชัด ตรง ไม่เอียง และมีแสงพอ หรือพิมพ์เอง';return}
+    const d=all[+$('ckd').value].date,e=HL.find(x=>x.k==d),had=found.filter(x=>e&&e.t.includes(x)),nw=found.filter(x=>!had.includes(x));
+    nw.forEach(x=>hAdd(d,x));syncL();ckAct=found[found.length-1];ckPg2=Math.floor(Math.max(ckL.length-1,0)/5);ckPrize();
+    st.innerHTML='อ่านได้ <b>'+found.length+'</b> ใบ: '+found.join(', ')+(had.length?' (มีอยู่แล้ว '+had.length+')':'')+' · เพิ่มในรายการที่ซื้อแล้ว <b>ตรวจเลขให้ตรงกับสลาก</b> ถ้าผิดกด × ลบแล้วพิมพ์เอง'}
+  catch(err){st.innerHTML='<span style="color:var(--red)">สแกนไม่สำเร็จ: '+esc(err.message||err)+'</span>'}finally{b.disabled=false}}
+$('ckcam').onclick=()=>$('ckimg').click();
+$('ckimg').onchange=()=>{const fs=[...$('ckimg').files];$('ckimg').value='';if(fs.length&&all.length)ocrScan(fs)};
 $('ckadd').onclick=ckAdd;$('ckpr').oninput=()=>{const e=curE();if(e){e.p=$('ckpr').value!==''?Math.max(0,+$('ckpr').value):S.price*e.t.length;hSave();hRender()}ckTabs()};
 $('ckb').addEventListener('keydown',e=>{if(e.key=='Enter')ckAdd()});
 $('ckt').onclick=e=>{const x=e.target.closest('[data-x]'),c=e.target.closest('[data-n]');
@@ -453,7 +483,7 @@ const num=mkDg('#cn',calc),ckNum=mkDg('#ckb',()=>ckPrize(),()=>n3?3:6);
 document.querySelectorAll('.ckm button').forEach(b=>b.onclick=()=>{n3=b.dataset.m=='3';ckAct='';document.querySelectorAll('.ckm button').forEach(x=>x.classList.toggle('on',x==b));
   document.querySelectorAll('#ckb .dg').forEach((x,i)=>{x.value='';x.style.display=n3&&i>2?'none':''});
   $('cksub').textContent=n3?'ใส่เลข 3 หลักของสลาก N3 เลือกงวดที่ต้องการตรวจ':'ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ';
-  $('ckbuy').querySelector('h2').textContent=n3?'รายการ N3 ที่ซื้อ':'รายการที่ซื้อ';$('ckbuy').querySelector('.ckpv').style.display=n3?'none':'';ckPrize()});
+  $('ckbuy').querySelector('h2').textContent=n3?'รายการ N3 ที่ซื้อ':'รายการที่ซื้อ';$('ckbuy').querySelector('.ckpv').style.display=n3?'none':'';$('ckocr').style.display=n3?'none':'';ckPrize()});
 const eo=s=>[...s].map(c=>c%2?'คี่':'คู่').join('');
 const luTxt=d=>d.lu.s+' '+d.lu.n+' ค่ำ';
 const thLong=d=>new Date(d+'T00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
