@@ -202,7 +202,7 @@ footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
 #t1 .side h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t1 .side h2::after{content:'▾';color:var(--mute)}
 #t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}#t4>.card:not(#sxc)>h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t4>.card:not(#sxc)>h2::after{content:'▾';color:var(--mute)}#t4>.card.cl>h2::after{content:'▸'}#t4>.card.cl>:not(h2){display:none}#mons button{width:auto;min-width:2.5rem;padding:0 .8rem;border-radius:999px}:is([data-theme=light],[data-theme^=l-]) #mons button.on{color:#fff}#t1 .sidecol>#mon{grid-column:1/-1}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
 /* ผลการออกรางวัลบนมือถือ: วันที่ซ้าย เลขรางวัลที่ 1 ขวา ป้ายเลขรองเต็มบรรทัดล่าง */
-@media(max-width:600px){.rr{grid-template-columns:1fr;gap:.4rem;padding:1rem 0;text-align:center}.rd{font-size:.85rem}.r1{font-size:2rem;letter-spacing:.15rem;white-space:nowrap}.rc{justify-content:center;gap:.3rem}.rc span{font-size:.72rem;padding:.15rem .5rem;white-space:nowrap}}
+@media(max-width:600px){.rr{grid-template-columns:1fr;gap:.4rem;padding:1rem 0;text-align:center}.rd{font-size:.85rem}.r1{font-size:1.5rem;letter-spacing:.12rem;white-space:nowrap}.rc{justify-content:center;gap:.3rem}.rc span{font-size:.72rem;padding:.15rem .5rem;white-space:nowrap}.rc{align-items:center}.rc span.lt{order:-1;flex:1 1 40%;text-align:center;font-size:.9rem;padding:.4rem .6rem;color:var(--navy)}.rc span.lt b{display:block;margin:0;font-size:1.5rem;line-height:1.2;letter-spacing:.08rem;text-align:center}.rr{padding:.8rem 0}}
 @media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px 12px 0 0}
 .ptabs button{min-width:2.2rem;font-size:.8rem}
 header{padding:1.2rem 3.4rem 3.4rem 1rem}
@@ -570,7 +570,7 @@ function drawRes(){
   const s=shown.slice(rpage*P,rpage*P+P);
   $('rinfo').textContent=shown.length?`งวดที่ ${rpage*P+1}–${rpage*P+s.length} จาก ${shown.length} (ใหม่ → เก่า)`:'ไม่มีงวดในช่วงที่เลือก';
   $('rpg').innerHTML=pgHtml(rpage,max+1,'data-rs="1"');$('rpg').hidden=max<1;
-  $('rlist').innerHTML=s.map(d=>`<div class="rr"><div class="rd">${thLong(d.date)}</div><div class="r1">${d.first}</div><div class="rc"><span>หน้า 3<b>${d.front3.join(' ')}</b></span><span>ท้าย 3<b>${d.back3.join(' ')}</b></span><span>ท้าย 2<b>${d.last2}</b> · ${eo(d.last2)}</span><span>${luTxt(d)}</span></div></div>`).join('')}
+  $('rlist').innerHTML=s.map(d=>`<div class="rr"><div class="rd">${thLong(d.date)}</div><div class="r1">${d.first}</div><div class="rc"><span>หน้า 3<b>${d.front3.join(' ')}</b></span><span class="lt">ท้าย 3<b>${d.back3.join(' ')}</b></span><span class="lt">ท้าย 2<b>${d.last2}</b> · ${eo(d.last2)}</span><span>${luTxt(d)}</span></div></div>`).join('')}
 $('rpg').onclick=e=>{const b=e.target.closest('[data-rs]');if(!b||b.disabled)return;rpage='go' in b.dataset?+b.dataset.go:rpage+ +b.dataset.d;drawRes()};
 const hitsOf=(k,ty,d)=>{if(ty=='2')return d.last2==k?['ท้าย 2 ตัว']:[];const m=$('m3').value,o=[];
   if((m=='all'||m=='front3')&&d.front3.includes(k))o.push('หน้า 3 ตัว');
