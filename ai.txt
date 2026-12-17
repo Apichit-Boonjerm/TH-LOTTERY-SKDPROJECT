@@ -1,0 +1,3 @@
+# Skydark Project: ไม่อนุญาตให้ใช้เนื้อหาเว็บนี้เพื่อเทรนหรือรวบรวมโดย AI
+User-Agent: *
+Disallow: /

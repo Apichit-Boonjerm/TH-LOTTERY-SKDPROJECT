@@ -3,10 +3,20 @@
 <meta charset="utf-8">
 <script>
 // กันก๊อปเบื้องต้น: ทำงานเฉพาะบนโดเมนของเจ้าของ (ไม่ใช่การป้องกันเด็ดขาด)
+// บล็อกบอท AI: บอทที่แจ้ง User-Agent ตรงจะไม่เห็นเนื้อหา (กันได้เฉพาะบอทที่บอกชื่อตัวเอง)
+if(/GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|Google-Extended|CCBot|PerplexityBot|Bytespider|Amazonbot|Applebot-Extended|cohere-ai|Meta-ExternalAgent|FacebookBot|Diffbot|ImagesiftBot|Omgilibot|YouBot|Timpibot|PetalBot/i.test(navigator.userAgent)){document.open();document.write('<!DOCTYPE html><meta charset=utf-8><p>Automated AI access is not permitted. © Skydark Project</p>');document.close();window.stop();throw 0}
 (function(){var h=location.hostname;if(location.protocol=='file:'||h==''||h=='localhost'||h=='127.0.0.1'||h=='apichit-boonjerm.github.io')return;
 document.documentElement.innerHTML='<body style="font-family:sans-serif;padding:2rem"><h1>ไม่อนุญาตให้ใช้งานบนโดเมนนี้</h1><p>© Skydark Project สงวนลิขสิทธิ์ · เว็บต้นฉบับ: <a href="https://apichit-boonjerm.github.io/TH-LOTTERY-SKDPROJECT/">apichit-boonjerm.github.io/TH-LOTTERY-SKDPROJECT</a></p></body>';throw 0})();
 </script>
 
+<meta name="robots" content="noai, noimageai">
+<meta name="GPTBot" content="noindex, nofollow">
+<meta name="ClaudeBot" content="noindex, nofollow">
+<meta name="anthropic-ai" content="noindex, nofollow">
+<meta name="Google-Extended" content="noindex, nofollow">
+<meta name="CCBot" content="noindex, nofollow">
+<meta name="PerplexityBot" content="noindex, nofollow">
+<meta name="Bytespider" content="noindex, nofollow">
 <meta name="copyright" content="© 2026 Skydark Project สงวนลิขสิทธิ์ · All rights reserved">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>สถิติสลากกินแบ่งรัฐบาล</title>
