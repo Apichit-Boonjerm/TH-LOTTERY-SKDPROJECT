@@ -202,7 +202,7 @@ footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
 #t1 .side h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t1 .side h2::after{content:'▾';color:var(--mute)}
 #t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}#t4>.card:not(#sxc)>h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t4>.card:not(#sxc)>h2::after{content:'▾';color:var(--mute)}#t4>.card.cl>h2::after{content:'▸'}#t4>.card.cl>:not(h2){display:none}#mons button{width:auto;min-width:2.5rem;padding:0 .8rem;border-radius:999px}:is([data-theme=light],[data-theme^=l-]) #mons button.on{color:#fff}#t1 .sidecol>#mon{grid-column:1/-1}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
 /* ผลการออกรางวัลบนมือถือ: วันที่ซ้าย เลขรางวัลที่ 1 ขวา ป้ายเลขรองเต็มบรรทัดล่าง */
-@media all{#rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:.8rem;margin-top:.8rem}.rr{grid-template-columns:1fr;gap:.45rem;padding:.9rem .7rem;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.rd{font-size:.85rem}.r1{font-size:1.5rem;letter-spacing:.12rem;white-space:nowrap}.rc{justify-content:center;align-items:center;gap:.35rem;max-width:30rem;margin:0 auto;width:100%}.rc span{font-size:.78rem;padding:.2rem .65rem;white-space:nowrap;color:var(--navy)}.rc b{font-size:.85rem;margin-left:.3rem}}
+@media all{#rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:.8rem;margin-top:.8rem}.rr{grid-template-columns:1fr;gap:.45rem;padding:.9rem .7rem;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.rd{font-size:.85rem}.r1{font-size:1.5rem;letter-spacing:.12rem;white-space:nowrap}.rc{justify-content:center;align-items:center;gap:.25rem;max-width:30rem;margin:0 auto;width:100%}.rc span{font-size:.6rem;padding:.08rem .4rem;white-space:nowrap;color:var(--navy)}.rc b{font-size:.66rem;margin-left:.2rem}}
 @media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px 12px 0 0}
 .ptabs button{min-width:2.2rem;font-size:.8rem}
 header{padding:1.2rem 3.4rem 3.4rem 1rem}
@@ -227,7 +227,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612180137</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612180138</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
