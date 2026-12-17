@@ -224,7 +224,7 @@ footer{padding-bottom:8rem}
 @media(hover:none){select:active{transform:scale(.96)}}
 @media(max-width:600px){#cnav{display:none!important}#cmain{padding-bottom:5rem}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.5.0.202612171458</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.5.1.202612171458</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t2">สรุปการออก</button><button role="tab" data-tt="t3">การคำนวณ</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -311,7 +311,7 @@ const same=(a,b)=>[...a].filter((c,i)=>c==b[i]).length;
 let n3=false,n3L=[];try{n3L=JSON.parse(localStorage.getItem('n3')||'[]').filter(v=>/^\d{3}$/.test(v))}catch(e){} // N3: ใบแยกจากสลาก 6 หลัก ไม่ปนในสรุปเงิน/ประวัติ
 let ckL=[],ckAct='',ckPg=0,ckKey='',ckPg2=0;try{ckL=JSON.parse(localStorage.getItem('ck')||'[]').filter(v=>/^\d{6}$/.test(v))}catch(e){} // จำใบที่ซื้อข้ามการเปิดเว็บ
 const ckSave=()=>{}; // ใบเก็บในประวัติ (HL) ตามงวด · ckL/n3L เป็นแค่มุมมองของงวดที่เลือก
-const ckDraw=()=>$('ckd').value=='n'?nd:all[+$('ckd').value]; // 'n' = งวดที่กำลังจะออก (ยังไม่มีผล เก็บใบไว้ก่อน ตรวจให้เองเมื่อผลออก)
+const ckDrawOf=v=>v=='n'?nd:v=='n2'?nd2:all[+v],ckDraw=()=>ckDrawOf($('ckd').value); // 'n' = งวดที่กำลังจะออก (ยังไม่มีผล เก็บใบไว้ก่อน ตรวจให้เองเมื่อผลออก)
 const curE=()=>{const d=ckDraw();return d&&HL.find(x=>x.k==d.date)};
 function syncL(){const e=curE();ckL=e?[...e.t]:[];n3L=e?[...e.n]:[];ckPg2=0}
 const ckCost=()=>{const e=curE();return e?e.p:0},ckPay=(n,d)=>CK.reduce((s,[,m,f])=>s+(f(n,d)?+m.replace(/,/g,''):0),0),fm=v=>v.toLocaleString('th-TH');
@@ -332,8 +332,8 @@ function n3Prize(){const t=ckNum(),d=ckDraw(),o=$('ckr');if(t.length==3)ckAct=''
     rows=[['สามตรง',cmp(f,n),r.s,'ตรงทั้งเลขและตำแหน่ง'],['สามสลับหลัก (โต๊ด)',[...f].map(c=>`<i class="${r.t?'g':'r'}">${c}</i>`).join(''),r.t,r.s?'ถูกสามตรงแล้วไม่ได้โต๊ด':'เลขชุดเดียวกัน สลับตำแหน่งได้'],['สองตรง',cmp(d.last2,n.slice(1)),r.two,'2 ตัวท้ายของ N3 กับเลขท้าย 2 ตัว · ยังไม่ยืนยันกติกา']],w=rows.filter(x=>x[2]).length;
   o.innerHTML=(w?'<div class="ckw">🎉 ถูก '+w+' รางวัล</div>':`<div class="ckl">N3 ${n} ไม่ถูกรางวัลในงวด ${th(d.date)} · ตัวเลขสีเขียวตรงกับเลขของคุณ สีแดงไม่ตรง</div>`)+rows.map(([a,g,ok,h])=>`<div class="ckp ${ok?'ok':'no'}"><span>${a}<small>${h}</small></span><span class="nm">${g}</span><b>${ok?'ถูก':'ไม่ถูก'}</b></div>`).join('')+'<div class="sub">N3 เช็กถูก/ไม่ถูกเท่านั้น ไม่คิดเงิน (เงินรางวัลขึ้นกับยอดขาย · รางวัลพิเศษสุ่มจากผู้ถูกสามตรง) · อิงสลาก 6 หลักของงวดเดียวกัน ตรวจกับสำนักงานสลากฯ อีกครั้ง</div>'}
 function ckOpts(){const v=$('ckd').value;if(!all.length)return;
-  const pend=nd&&!all.some(d=>d.date==nd.date);
-  $('ckd').innerHTML=(pend?`<option value="n">งวดที่กำลังจะออก · ${thLong(nd.date)} (รอผล · เก็บใบไว้ตรวจให้อัตโนมัติ)</option>`:'')+all.map((d,i)=>`<option value="${i}">${i?'':'งวดล่าสุด · '}${thLong(d.date)}</option>`).join('');
+  const P=[['n',nd,'งวดที่กำลังจะออก'],['n2',nd2,'งวดถัดไป (+1 งวด)']].filter(([,d])=>d&&!all.some(x=>x.date==d.date)&&!(d===nd2&&nd2.date==nd.date));
+  $('ckd').innerHTML=P.map(([v,d,t])=>`<option value="${v}">${t} · ${thLong(d.date)} (รอผล · เก็บใบไว้ตรวจให้อัตโนมัติ)</option>`).join('')+all.map((d,i)=>`<option value="${i}">${i?'':'งวดล่าสุด · '}${thLong(d.date)}</option>`).join('');
   $('ckd').value=[...$('ckd').options].some(o=>o.value==v)?v:'0'}
 function ckTabs(){const d=ckDraw();
   if(n3){n3Save();$('ckarw').hidden=true;$('ckbg').hidden=true;return $('ckt').innerHTML=n3L.length?n3L.map(n=>`<span class="ckc ${!d.pending&&(n3Res(n,d).s||n3Res(n,d).t||n3Res(n,d).two)?'w':'n'}${n==ckAct?' on':''}" data-n="${n}"><span class="nm">${d.pending?n:n3Dig(n,d)}</span>${nqOf(curE(),n)>1?`<small class="qb">×${nqOf(curE(),n)}</small>`:''}<button data-x="${n}" aria-label="ลบ N3 ${n}">×</button></span>`).join('')+`<div class="sub" style="flex-basis:100%">${nTot(curE()||{n:n3L})} ใบ · รวม ${fm(nTot(curE()||{n:n3L})*S.n3p)} บาท (ใบละ ${fm(S.n3p)} · ไม่รวมในสรุปเงินของสลาก 6 หลัก)</div>`:'<div class="sub">ยังไม่มีใบ N3 กรอกเลข 3 หลักแล้วกด + หรือ Enter เพื่อเก็บ</div>'}
@@ -370,13 +370,13 @@ const ocrN3=data=>{const W=(data.words||[]).filter(w=>/^\d+$/.test(w.text)).map(
   h3.filter(w=>w.h>=mh*.7).forEach(w=>{if(!o.includes(w.t))o.push(w.t)});return{n:o,strong:false}};
 // วันที่งวดจากรูป (พ.ศ.): หาคู่ "วัน ปี" ที่ตรงกับงวดในข้อมูล ถ้าตรงงวดเดียวจึงใช้
 const ocrDraw=data=>{for(const l of(data.lines||[])){const t=l.words.map(w=>w.text).filter(x=>/^\d+$/.test(x));
-  for(let i=1;i<t.length;i++){const y=+t[i];if(t[i].length==4&&y>=2500&&y<=2700&&t[i-1].length<=2){const m=all.map((d,ix)=>[d,ix]).concat(nd&&!all.some(d=>d.date==nd.date)?[[nd,'n']]:[]).filter(([d])=>+d.date.slice(0,4)==y-543&&+d.date.slice(8)==+t[i-1]);if(m.length==1)return m[0][1]}}}return -1};
+  for(let i=1;i<t.length;i++){const y=+t[i];if(t[i].length==4&&y>=2500&&y<=2700&&t[i-1].length<=2){const m=all.map((d,ix)=>[d,ix]).concat([[nd,'n'],[nd2,'n2']].filter(([d])=>d&&!all.some(x=>x.date==d.date))).filter(([d])=>+d.date.slice(0,4)==y-543&&+d.date.slice(8)==+t[i-1]);if(m.length==1)return m[0][1]}}}return -1};
 async function ocrScan(files){const st=$('ckocs'),b=$('ckcam'),m3=n3;b.disabled=true;
   try{st.textContent='กำลังเตรียมตัวอ่าน… (ครั้งแรกโหลดประมาณ 6 MB)';const w=await ocrWorker(),found=[],QT={};let dix=-1,weak=false;
     for(const f of files){let got=false;for(const md of (m3?[0,1]:[1,0,2])){const c=await ocrPrep(f,md),{data}=await w.recognize(c);
       const r=m3?ocrN3(data):{n:ocrNums(data),strong:true};if(dix===-1)dix=ocrDraw(data);if(r.n.length){r.n.forEach(x=>{if(!found.includes(x))found.push(x);if(r.q&&r.q[x])QT[x]=Math.max(QT[x]||0,r.q[x])});if(!r.strong)weak=true;got=true;break}}}
     if(!found.length){st.innerHTML='<span style="color:var(--red)">อ่านเลข '+(m3?'3':'6')+' หลักไม่เจอ</span> ลองถ่ายหรือแคปให้เห็นเลขชัด ตรง ไม่เอียง และมีแสงพอ หรือพิมพ์เอง';return}
-    let dn='';if(dix!==-1&&String(dix)!=$('ckd').value){$('ckd').value=dix;$('ckd').dispatchEvent(new Event('change'));dn=' · เลือกงวด '+th((dix=='n'?nd:all[dix]).date)+' ให้ตามรูป'}
+    let dn='';if(dix!==-1&&String(dix)!=$('ckd').value){$('ckd').value=dix;$('ckd').dispatchEvent(new Event('change'));dn=' · เลือกงวด '+th(ckDrawOf(dix).date)+' ให้ตามรูป'}
     const d=ckDraw().date,e=HL.find(x=>x.k==d),old=e?(m3?e.n:e.t):[],had=found.filter(x=>old.includes(x)),nw=found.filter(x=>!had.includes(x));
     nw.forEach(x=>hAdd(d,x,m3?QT[x]:1));syncL();ckAct=found[found.length-1];ckPg2=m3?0:Math.floor(Math.max(ckL.length-1,0)/5);ckPrize();
     st.innerHTML='อ่านได้ <b>'+(m3?found.reduce((a,x)=>a+(QT[x]||1),0):found.length)+'</b> ใบ'+(m3?' ('+found.length+' เลข)':'')+': '+found.map(x=>x+(QT[x]>1?'×'+QT[x]:'')).join(', ')+(had.length?' (มีอยู่แล้ว '+had.length+')':'')+dn+' · เพิ่มในรายการที่ซื้อแล้ว <b>ตรวจเลขให้ตรงกับสลาก</b> ถ้าผิดกด × ลบแล้วพิมพ์เอง'+(weak?' · <b>รอบนี้อ่านจากเลขใหญ่อย่างเดียว ตรวจให้ดี</b>':'')}
@@ -417,12 +417,12 @@ function ckPrize(pg){if(n3)return n3Prize();const t=ckNum(),n=t.length==6?t:ckAc
   o.innerHTML=(w?'<div class="ckw">🎉 ถูก '+w+' รางวัล</div>':`<div class="ckl">เลข ${n} ไม่ถูกรางวัลในงวด ${th(d.date)} · ตัวเลขสีเขียวตรงกับเลขของคุณ สีแดงไม่ตรง</div>`)+rows.slice(ckPg*PG,ckPg*PG+PG).join('')+'<div class="sub">ตรวจกับสำนักงานสลากฯ อีกครั้งก่อนขึ้นเงิน (ข้อมูลจากฟีดไม่เป็นทางการ)</div>'}
 let S={price:80,n3p:20,close:'14:00',shift:{}};try{S={...S,...JSON.parse(localStorage.getItem('set')||'{}')}}catch(e){}
 const sSave=()=>{try{localStorage.setItem('set',JSON.stringify(S))}catch(e){}};
-let nd;function setNd(){nd=nextDraw();nd.lu=lunar(nd.date);nd.pending=1;const o=$('dq').options[1];if(o&&!o.textContent.includes('ก่อนหน้า')){o.value=nd.date;o.textContent='งวดที่กำลังจะออก · '+th(nd.date)}if(all.length){ckOpts();syncL();ckTabs();ckPrize()}}
+let nd,nd2;function setNd(){nd=nextDraw();nd.lu=lunar(nd.date);nd.pending=1;nd2=nextDraw(1);nd2.lu=lunar(nd2.date);nd2.pending=1;const o=$('dq').options[1];if(o&&!o.textContent.includes('ก่อนหน้า')){o.value=nd.date;o.textContent='งวดที่กำลังจะออก · '+th(nd.date)}if(all.length){ckOpts();syncL();ckTabs();ckPrize()}}
 let buy=null;
 const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 // ตารางงวด: วันที่ 1 และ 16 ของเดือน (ย้อน 2 เดือน ถึงล่วงหน้า 3 เดือน) ปรับวันออกจริงได้ในแท็บตั้งค่า (S.shift)
 function sched(){const t=new Date(),L=[];for(let i=-2;i<=3;i++)for(const d of[1,16]){const k=iso(new Date(t.getFullYear(),t.getMonth()+i,d));L.push({k,a:(S.shift||{})[k]||k})}return L.sort((p,q)=>p.a<q.a?-1:p.a>q.a?1:0)}
-function nextDraw(){const T=iso(new Date()),L=sched();return{date:(L.find(x=>x.a>=T)||L[L.length-1]).a}}
+function nextDraw(i=0){const T=iso(new Date()),L=sched(),F=L.filter(x=>x.a>=T);return{date:(F[i]||L[L.length-1]).a}}
 function reco(){reco0();$('aic').hidden=$('rndc').hidden=$('xa1').hidden=$('xa2').hidden=buy!='0'} // การ์ด AI โชว์เฉพาะตอนกด "ยังไม่ได้ซื้อ"
 function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate();
   // งวดล่าสุด (1 หรือ 16 ที่ผ่านมาแล้วหรือเป็นวันนี้) · ถ้าวันนี้เป็นวันออกรางวัลก็ใช้งวดของวันนี้
