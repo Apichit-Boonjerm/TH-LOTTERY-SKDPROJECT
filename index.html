@@ -435,12 +435,8 @@ function calc(){const n=num(),o=$('cout');
   const PRr=n.length==6?PR:n.length==3?[['เลขหน้า 3 ตัว',2e-3,(n,d)=>d.front3.includes(n)],['เลขท้าย 3 ตัว',2e-3,(n,d)=>d.back3.includes(n)]]:n.length==2?[['เลขท้าย 2 ตัว',1e-2,(n,d)=>d.last2==n]]:[];
   if(!PRr.length){o.innerHTML='<div class="sub" style="margin-top:1rem">เลข '+n.length+' หลักไม่มีรางวัลที่ตรงกัน ลองใส่ 2 หลัก (เลขท้าย 2 ตัว) 3 หลัก (หน้า/ท้าย 3 ตัว) หรือ 6 หลัก (ทุกรางวัล)</div>';return}
   const hits=shown.map(d=>[d,PRr.filter(([,,f])=>f(n,d)).map(x=>x[0])]).filter(x=>x[1].length);
-  const N=shown.length,any=1-PRr.reduce((a,[,p])=>a*(1-p),1);let anyHist=0;
-  shown.forEach(d=>{if(PRr.some(([,,f])=>f(n,d)))anyHist++});
+  const N=shown.length,any=1-PRr.reduce((a,[,p])=>a*(1-p),1);
   o.innerHTML=`<div class="cbig">โอกาสถูกอย่างน้อย 1 รางวัล ต่อ 1 งวด (ตามทฤษฎี)<b>≈ ${pct(any)}</b>${one(any)}</div>
-  <table class="ct"><tr><th>รางวัล</th><th>โอกาสต่องวด</th><th>ย้อนหลัง ${N} งวด</th></tr>${PRr.map(([t,p,f])=>{const c=shown.filter(d=>f(n,d)).length;
-    return `<tr class="${c?'hit':''}"><td>${t}</td><td>${pct(p)}<small>${one(p)}</small></td><td class="${c?'h':''}">${c} ครั้ง<small>${N?pct(c/N):'-'} · คาดหวัง ${(p*N).toFixed(2)}</small></td></tr>`}).join('')}
-  <tr><td><b>ถูกอย่างน้อย 1 รางวัล</b></td><td>${pct(any)}<small>${one(any)}</small></td><td class="${anyHist?'h':''}">${anyHist} ครั้ง<small>${N?pct(anyHist/N):'-'} · คาดหวัง ${(any*N).toFixed(2)}</small></td></tr></table>
   <div class="hh">งวดที่เลข ${n} เคยออก (${hits.length} งวด)</div>${hits.length?'<div class="hl">'+hits.map(([d,ps])=>`<div><b>${thLong(d.date)}</b><span>${ps.map(p=>`<i>${p}</i>`).join('')}</span><small>${luTxt(d)} · รางวัลที่ 1 ${d.first}</small></div>`).join('')+'</div>':'<div class="sub">ยังไม่เคยออกในช่วงที่เลือก</div>'}
   <div class="note" style="margin-top:1rem">เลข ${n} มีโอกาสเท่ากับเลขอื่นทุกเลข ผลย้อนหลังแสดงว่าถ้าถือเลขนี้มาตลอด จะเคยถูกกี่ครั้ง ไม่ได้บอกว่างวดหน้าจะออกหรือไม่ ค่าโอกาสคำนวณโดยประมาณ (ไม่รวมกรณีเลขซ้อนกันหลายรางวัล)</div>`}
 // ช่องกรอกเลขทีละหลัก (ใช้ทั้งแท็บคำนวณและตรวจรางวัล): พิมพ์แล้วเลื่อนช่องเอง ลบถอยหลัง ลูกศร และวางทั้งชุด
