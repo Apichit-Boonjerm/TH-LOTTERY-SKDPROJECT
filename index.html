@@ -222,7 +222,7 @@ footer{padding-bottom:8rem}
 @media(hover:none){select:active{transform:scale(.96)}}
 @media(max-width:600px){#cnav{display:none!important}#cmain{padding-bottom:5rem}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.1.0.202612171241</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.2.0.202612171245</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t2">สรุปการออก</button><button role="tab" data-tt="t3">การคำนวณ</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -341,11 +341,12 @@ async function ocrWorker(){if(ocrW)return ocrW;await ocrLoad();
   ocrW=await Tesseract.createWorker('eng',1,{workerPath:'ocr/worker.min.js',corePath:'ocr',langPath:'ocr',gzip:true,workerBlobURL:false,logger:m=>{if(m.status=='recognizing text')$('ckocs').textContent='กำลังอ่านรูป… '+Math.round(m.progress*100)+'%'}});
   await ocrW.setParameters({tessedit_char_whitelist:'0123456789 ',tessedit_pageseg_mode:'11'});return ocrW}
 // ย่อรูปให้ด้านยาวไม่เกิน 1800px แล้วทำขาวดำเพิ่มคอนทราสต์ ช่วยให้ตัวเลขชัดขึ้น
-async function ocrPrep(f,inv){const u=URL.createObjectURL(f),im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('เปิดรูปไม่ได้'));i.src=u});URL.revokeObjectURL(u);
-  const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);
+async function ocrPrep(f,mode){const u=URL.createObjectURL(f),im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('เปิดรูปไม่ได้'));i.src=u});URL.revokeObjectURL(u);
+  const mx=Math.max(im.width,im.height),mn=Math.min(im.width,im.height),k=mx>5000?5000/mx:mn<700?Math.min(2,700/mn):1,c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);
+  if(!mode)return c;
   const d=g.getImageData(0,0,c.width,c.height),a=d.data;let lo=255,hi=0;const Y=new Uint8Array(a.length/4);
   for(let i=0,j=0;i<a.length;i+=4,j++){const y=.299*a[i]+.587*a[i+1]+.114*a[i+2];Y[j]=y;if(y<lo)lo=y;if(y>hi)hi=y}
-  const r=Math.max(hi-lo,1);for(let i=0,j=0;i<a.length;i+=4,j++){let v=(Y[j]-lo)/r*255;v=v<110?0:v>150?255:(v-110)/40*255;if(inv)v=255-v;a[i]=a[i+1]=a[i+2]=v}
+  const r=Math.max(hi-lo,1);for(let i=0,j=0;i<a.length;i+=4,j++){let v=(Y[j]-lo)/r*255;v=v<110?0:v>150?255:(v-110)/40*255;if(mode==2)v=255-v;a[i]=a[i+1]=a[i+2]=v}
   g.putImageData(d,0,0);return c}
 // เลขสลากคือตัวเลขที่ใหญ่ที่สุดในรูป: เอาคำที่เป็นเลข 6 หลักติดกัน (ไม่รวมข้ามคำ กันเลขวันที่/ปีรวมกันมั่ว) แล้วเก็บเฉพาะที่สูงใกล้เคียงตัวที่ใหญ่สุด
 const ocrNums=data=>{const W=(data.words||[]).filter(w=>/^\d+$/.test(w.text)&&w.confidence>30).map(w=>({t:w.text,h:w.bbox.y1-w.bbox.y0})),mh=Math.max(1,...W.map(w=>w.h));
@@ -353,13 +354,24 @@ const ocrNums=data=>{const W=(data.words||[]).filter(w=>/^\d+$/.test(w.text)&&w.
   W.filter(w=>w.t.length==6&&w.h>=mh*.6).forEach(w=>add(w.t));
   if(!o.length)(data.text||'').split('\n').forEach(l=>{(l.match(/\d[\d ]{4,}\d/g)||[]).forEach(x=>{const d=x.replace(/ /g,'');if(d.length==6)add(d)})});
   return o};
-async function ocrScan(files){const st=$('ckocs'),b=$('ckcam');b.disabled=true;
-  try{st.textContent='กำลังเตรียมตัวอ่าน… (ครั้งแรกโหลดประมาณ 6 MB)';const w=await ocrWorker(),found=[];
-    for(const f of files){for(const inv of [false,true]){const c=await ocrPrep(f,inv),{data}=await w.recognize(c);const n=ocrNums(data);n.forEach(x=>{if(!found.includes(x))found.push(x)});if(n.length)break}}
-    if(!found.length){st.innerHTML='<span style="color:var(--red)">อ่านเลข 6 หลักไม่เจอ</span> ลองถ่ายใหม่ให้เห็นเลขชัด ตรง ไม่เอียง และมีแสงพอ หรือพิมพ์เอง';return}
-    const d=all[+$('ckd').value].date,e=HL.find(x=>x.k==d),had=found.filter(x=>e&&e.t.includes(x)),nw=found.filter(x=>!had.includes(x));
-    nw.forEach(x=>hAdd(d,x));syncL();ckAct=found[found.length-1];ckPg2=Math.floor(Math.max(ckL.length-1,0)/5);ckPrize();
-    st.innerHTML='อ่านได้ <b>'+found.length+'</b> ใบ: '+found.join(', ')+(had.length?' (มีอยู่แล้ว '+had.length+')':'')+' · เพิ่มในรายการที่ซื้อแล้ว <b>ตรวจเลขให้ตรงกับสลาก</b> ถ้าผิดกด × ลบแล้วพิมพ์เอง'}
+// N3: จากหน้าจอแอปสลาก "รายการสลากฯ" เลข 3 หลักหัวรายการ + เลขรางวัลพิเศษ 12 หลักที่ขึ้นต้นด้วยเลขเดียวกัน (ใช้ยืนยันกัน)
+const ocrN3=data=>{const W=(data.words||[]).filter(w=>/^\d+$/.test(w.text)).map(w=>({t:w.text,h:w.bbox.y1-w.bbox.y0})),pre=new Set(),o=[];
+  W.filter(w=>w.t.length==12).forEach(w=>pre.add(w.t.slice(0,3)));
+  const h3=W.filter(w=>w.t.length==3),mh=Math.max(1,...h3.map(w=>w.h));
+  if(pre.size){h3.forEach(w=>{if(pre.has(w.t))pre.add(w.t)});return{n:[...pre],strong:true}}
+  h3.filter(w=>w.h>=mh*.7).forEach(w=>{if(!o.includes(w.t))o.push(w.t)});return{n:o,strong:false}};
+// วันที่งวดจากรูป (พ.ศ.): หาคู่ "วัน ปี" ที่ตรงกับงวดในข้อมูล ถ้าตรงงวดเดียวจึงใช้
+const ocrDraw=data=>{for(const l of(data.lines||[])){const t=l.words.map(w=>w.text).filter(x=>/^\d+$/.test(x));
+  for(let i=1;i<t.length;i++){const y=+t[i];if(t[i].length==4&&y>=2500&&y<=2700&&t[i-1].length<=2){const m=all.map((d,ix)=>[d,ix]).filter(([d])=>+d.date.slice(0,4)==y-543&&+d.date.slice(8)==+t[i-1]);if(m.length==1)return m[0][1]}}}return -1};
+async function ocrScan(files){const st=$('ckocs'),b=$('ckcam'),m3=n3;b.disabled=true;
+  try{st.textContent='กำลังเตรียมตัวอ่าน… (ครั้งแรกโหลดประมาณ 6 MB)';const w=await ocrWorker(),found=[];let dix=-1,weak=false;
+    for(const f of files){let got=false;for(const md of (m3?[0,1]:[1,0,2])){const c=await ocrPrep(f,md),{data}=await w.recognize(c);
+      const r=m3?ocrN3(data):{n:ocrNums(data),strong:true};if(dix<0)dix=ocrDraw(data);if(r.n.length){r.n.forEach(x=>{if(!found.includes(x))found.push(x)});if(!r.strong)weak=true;got=true;break}}}
+    if(!found.length){st.innerHTML='<span style="color:var(--red)">อ่านเลข '+(m3?'3':'6')+' หลักไม่เจอ</span> ลองถ่ายหรือแคปให้เห็นเลขชัด ตรง ไม่เอียง และมีแสงพอ หรือพิมพ์เอง';return}
+    let dn='';if(dix>=0&&dix!=+$('ckd').value){$('ckd').value=dix;$('ckd').dispatchEvent(new Event('change'));dn=' · เลือกงวด '+th(all[dix].date)+' ให้ตามรูป'}
+    const d=all[+$('ckd').value].date,e=HL.find(x=>x.k==d),old=e?(m3?e.n:e.t):[],had=found.filter(x=>old.includes(x)),nw=found.filter(x=>!had.includes(x));
+    nw.forEach(x=>hAdd(d,x));syncL();ckAct=found[found.length-1];ckPg2=m3?0:Math.floor(Math.max(ckL.length-1,0)/5);ckPrize();
+    st.innerHTML='อ่านได้ <b>'+found.length+'</b> ใบ'+(m3?' (เลขไม่ซ้ำ)':'')+': '+found.join(', ')+(had.length?' (มีอยู่แล้ว '+had.length+')':'')+dn+' · เพิ่มในรายการที่ซื้อแล้ว <b>ตรวจเลขให้ตรงกับสลาก</b> ถ้าผิดกด × ลบแล้วพิมพ์เอง'+(weak?' · <b>รอบนี้อ่านจากเลขใหญ่อย่างเดียว ตรวจให้ดี</b>':'')}
   catch(err){st.innerHTML='<span style="color:var(--red)">สแกนไม่สำเร็จ: '+esc(err.message||err)+'</span>'}finally{b.disabled=false}}
 $('ckcam').onclick=()=>$('ckimg').click();
 $('ckimg').onchange=()=>{const fs=[...$('ckimg').files];$('ckimg').value='';if(fs.length&&all.length)ocrScan(fs)};
@@ -483,7 +495,7 @@ const num=mkDg('#cn',calc),ckNum=mkDg('#ckb',()=>ckPrize(),()=>n3?3:6);
 document.querySelectorAll('.ckm button').forEach(b=>b.onclick=()=>{n3=b.dataset.m=='3';ckAct='';document.querySelectorAll('.ckm button').forEach(x=>x.classList.toggle('on',x==b));
   document.querySelectorAll('#ckb .dg').forEach((x,i)=>{x.value='';x.style.display=n3&&i>2?'none':''});
   $('cksub').textContent=n3?'ใส่เลข 3 หลักของสลาก N3 เลือกงวดที่ต้องการตรวจ':'ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ';
-  $('ckbuy').querySelector('h2').textContent=n3?'รายการ N3 ที่ซื้อ':'รายการที่ซื้อ';$('ckbuy').querySelector('.ckpv').style.display=n3?'none':'';$('ckocr').style.display=n3?'none':'';ckPrize()});
+  $('ckbuy').querySelector('h2').textContent=n3?'รายการ N3 ที่ซื้อ':'รายการที่ซื้อ';$('ckbuy').querySelector('.ckpv').style.display=n3?'none':'';ckPrize()});
 const eo=s=>[...s].map(c=>c%2?'คี่':'คู่').join('');
 const luTxt=d=>d.lu.s+' '+d.lu.n+' ค่ำ';
 const thLong=d=>new Date(d+'T00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
