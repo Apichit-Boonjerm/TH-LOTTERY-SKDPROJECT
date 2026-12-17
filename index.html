@@ -262,7 +262,7 @@ footer{padding-bottom:8rem}
     <div class="srow"><div><b>ราคาสลาก 6 หลักต่อใบ (เริ่มต้น)</b><small>ใช้คำนวณยอดจ่ายในรายการที่ซื้อ เมื่อไม่ได้ใส่ยอดรวมเอง</small></div><span><input id="ssp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>ราคา N3 ต่อใบ</b><small>ใช้แสดงยอดรวมของใบ N3 (ไม่รวมในยอดจ่ายของสลาก 6 หลัก)</small></div><span><input id="snp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>คีย์ AI (Anthropic)</b><small>ใช้กับการ์ด "AI ภายนอก" ใส่คีย์ของคุณเอง เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง · อย่าใช้บนเครื่องที่คนอื่นใช้ร่วม และควรตั้งวงเงินที่ฝั่งผู้ให้บริการ</small></div><span><input id="sak" type="password" autocomplete="off" placeholder="sk-ant-…" style="width:11rem"></span></div>
-    <div class="srow"><div><b>ศาสตร์ &amp; สูตรเสริม</b><small>ปิดไว้ตอนเริ่มต้น เลื่อนสวิตช์เพื่อเปิด/ปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย</small></div><span class="swl"><label class="sw"><span>ดวงดาว &amp; เลขศาสตร์ <small>(แท็บการคำนวณ)</small></span><input type="checkbox" id="sast" role="switch"><i></i></label><label class="sw"><span>คู่ / คี่ <small>(แท็บสถิติ)</small></span><input type="checkbox" id="spat" role="switch"><i></i></label><label class="sw"><span>วันที่สลากออก <small>(แท็บสถิติ)</small></span><input type="checkbox" id="swk" role="switch"><i></i></label></span></div>
+    <div class="srow"><div><b>ศาสตร์ &amp; สูตรเสริม</b><small>ปิดไว้ตอนเริ่มต้น เลื่อนสวิตช์เพื่อเปิด/ปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย</small></div><span class="swl"><label class="sw"><span>ดวงดาว &amp; เลขศาสตร์ <small>(แท็บการคำนวณ)</small></span><input type="checkbox" id="sast" role="switch"><i></i></label><label class="sw"><span>คู่ / คี่ <small>(แท็บสถิติ)</small></span><input type="checkbox" id="spat" role="switch"><i></i></label><label class="sw"><span>วันที่สลากออก <small>(แท็บสถิติ)</small></span><input type="checkbox" id="swk" role="switch"><i></i></label><label class="sw"><span>ผลรวมเลข <small>(แท็บการคำนวณ)</small></span><input type="checkbox" id="ssm" role="switch"><i></i></label></span></div>
     <div class="srow"><div><b>เวลาปิดรับซื้อ</b><small>ในวันออกรางวัล หลังเวลานี้ปุ่มจะเป็น "หมดเวลาซื้อ"</small></div><span><input id="ssh" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาปิดรับซื้อ 24 ชั่วโมง"> น.</span></div>
     <div class="srow"><div><b>คืนค่าเริ่มต้น</b><small>ราคา 80 บาท · N3 20 บาท · ปิดรับซื้อ 14:00 · โหมดดำ-ทอง (ไม่ลบใบที่ซื้อ)</small></div><button id="srst" class="sbtn">คืนค่า</button></div>
   </div>
@@ -272,6 +272,7 @@ footer{padding-bottom:8rem}
   <div class="card" id="cmp"><h2>เทียบกับคนอื่น</h2><div class="sub">เลือกไฟล์สำรอง (.json) ของเพื่อนมาเทียบกับประวัติของเรา ดูอย่างเดียว ไม่ทับข้อมูลเรา และไม่เก็บไว้ ปิดหน้าเว็บแล้วหาย · นับเฉพาะงวดที่ออกผลแล้ว ใบ 6 หลักคิดเงิน N3 นับเฉพาะถูก/ไม่ถูก</div><div style="display:flex;gap:.5rem;margin:.6rem 0"><button id="cmpb" class="sbtn">เลือกไฟล์</button><button id="cmpc" class="sbtn" hidden>ล้างที่เทียบ</button><input id="cmpf" type="file" accept=".json,application/json" multiple hidden></div><div id="cmpo" style="overflow-x:auto"></div></div></div>
   <div id="t3" hidden><div class="cwrap"><nav id="cnav" class="card" aria-label="หัวข้อ"></nav><div id="cmain">
   <div class="card" id="astc"><h2 id="asth" role="button" tabindex="0" aria-expanded="true" style="cursor:pointer;display:flex;justify-content:space-between">ดวงดาว &amp; เลขศาสตร์ <span id="astx">▾</span></h2><div id="astb"><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><div class="sub">วันเกิด วว ดด ปปปป (พ.ศ. หรือ ค.ศ. ก็ได้ วางเลข 8 ตัวได้เลย)</div><div id="bdb" class="dgs"></div><div id="asto"></div></div></div>
+  <div class="card" id="sumc" hidden><h2>ผลรวมเลข</h2><div class="sub">บวกเลขทีละหลัก แล้วดูสถิติผลรวมจากงวดตามตัวกรองปัจจุบัน · เพื่อความบันเทิง ไม่ใช่การทำนาย</div><label>ใส่เลข (1–6 หลัก)<input id="sumin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="เช่น 123456" style="max-width:12rem"></label><div id="sumres" aria-live="polite"></div><div class="rcol" id="sumst"></div></div>
   <div class="card" id="cprob"><h2>ใส่เลข เพื่อประเมินโอกาสออก</h2><div class="sub">คำนวณโอกาสตามโครงสร้างรางวัลต่อ 1 งวด และย้อนทดสอบกับงวดในอดีตตามตัวกรองปัจจุบัน</div>
     <div id="cn" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div id="cout"></div></div>
   </div></div></div>
@@ -500,7 +501,7 @@ function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1
 $('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
 $('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
 $('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
-function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('sak').value=AK;$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
+function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('ssm').checked=!!S.sum;$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('sak').value=AK;$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
 $('sth').onchange=()=>setTheme($('sth').value);
 $('sak').onchange=()=>{AK=$('sak').value.trim();try{localStorage.setItem('aik',AK)}catch(e){}};
 $('snm').oninput=()=>{S.name=$('snm').value.trim().slice(0,30);sSave()};
@@ -523,7 +524,7 @@ $('sfile').onchange=async()=>{const f=$('sfile').files[0];$('sfile').value='';if
     const hv=hClean(d.history);if(!confirm('นำเข้า'+(typeof d.name=='string'&&d.name?' ของ “'+d.name.slice(0,30)+'”':'')+' '+t.length+' ใบ ประวัติ '+hv.length+' งวด และการตั้งค่า? ข้อมูลปัจจุบันจะถูกแทนที่'))return;
     const n3o=Array.isArray(d.n3)?[...new Set(d.n3.filter(v=>/^\d{3}$/.test(v)))]:[]; // ไฟล์สำรองเก่าไม่มี n3
     ckAct='';HL=hv;hSave();legacyMove(t,n3o,String(d.paid||''));syncL();
-    S={price:+s.price>=0?+s.price:80,n3p:+s.n3p>=0&&s.n3p!==undefined?+s.n3p:20,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh,astro:s.astro===true,pat:s.pat===true,wk:s.wk===true,name:typeof d.name=='string'?d.name.slice(0,30):''};sSave();
+    S={price:+s.price>=0?+s.price:80,n3p:+s.n3p>=0&&s.n3p!==undefined?+s.n3p:20,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh,astro:s.astro===true,pat:s.pat===true,wk:s.wk===true,sum:s.sum===true,name:typeof d.name=='string'?d.name.slice(0,30):''};sSave();
     setTheme(d.theme);sUi();stRender();setNd();reco();ckPrize();hRender();$('sbk').textContent='นำเข้าแล้ว · '+t.length+' ใบ'}
   catch(e){alert('ไฟล์ไม่ถูกต้อง ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้')}};
 // ประวัติการซื้อ: {k:วันที่งวด, t:[เลข], p:ยอดจ่าย, a:วันที่บันทึก}
@@ -605,9 +606,23 @@ $('t1').addEventListener('click',e=>{const h=e.target.closest('.side h2');if(h)t
 $('t1').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.side h2');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();t1Tog(h)}});
 // เมนูซ้ายของหน้าคำนวณ: สร้างจากหัวข้อ h2 ของการ์ดในหน้า กดแล้วเลื่อนไปหัวข้อนั้น
 function cnavBuild(){$('cnav').innerHTML=[...document.querySelectorAll('#cmain>.card:not([hidden])')].map(c=>`<button data-go="${c.id}">${c.querySelector('h2').innerHTML.replace(/<span.*<\/span>/,'')}</button>`).join('')}
-function featApply(){$('astc').hidden=!S.astro;cnavBuild();
+// ผลรวมเลข: บวกเลขทีละหลัก · สถิติจากงวดตามตัวกรอง (หลักหน่วยของผลรวม 0–9)
+let LASTD=[];const dsum=t=>[...t].reduce((a,c)=>a+ +c,0);
+const sumHist=l=>{const h=Array(10).fill(0);l.forEach(v=>h[dsum(v)%10]++);return h};
+function sumChain(t){const p=[...t].join(' + '),a=dsum(t);let o=p+' = <b>'+a+'</b>',x=a;while(x>9){const y=dsum(String(x));o+=' → '+String(x).split('').join(' + ')+' = <b>'+y+'</b>';x=y}return[o,a,x]}
+function sumRender(){if(!$('sumc')||$('sumc').hidden)return;
+  const D=LASTD||[],l2=D.map(d=>d.last2).filter(x=>/^\d{2}$/.test(x)),f6=D.map(d=>d.first).filter(x=>/^\d{6}$/.test(x)),h2=sumHist(l2),h1=sumHist(f6),v=$('sumin').value.replace(/\D/g,'');
+  let r='';if(v){const c=sumChain(v);r+=`<div class="sub" style="margin-top:.8rem">ผลรวมทุกหลัก</div><div class="rn">${c[0]}</div>`;
+    if(v.length>=2){const t=v.slice(-2),a=dsum(t),u=a%10,n=h2[u];r+=`<div class="sub">2 ตัวท้าย ${t}: ${[...t].join(' + ')} = <b>${a}</b> · หลักหน่วย <b>${u}</b> · เลขท้าย 2 ตัวที่ผลรวมลงท้าย ${u} เคยออก <b>${n}</b> จาก ${l2.length} งวด (${l2.length?(n/l2.length*100).toFixed(1):0}%)</div>`}
+    if(v.length==6){const a=dsum(v),u=a%10,n=h1[u];r+=`<div class="sub">รางวัลที่ 1 ที่ผลรวมลงท้าย ${u} เคยออก <b>${n}</b> จาก ${f6.length} งวด (${f6.length?(n/f6.length*100).toFixed(1):0}%)</div>`}}
+  $('sumres').innerHTML=r;
+  const bx=(h,n)=>bars(h.map((x,i)=>[i,x,n]),(x,n)=>x+' ครั้ง'+(n?' · '+(x/n*100).toFixed(1)+'%':''));
+  $('sumst').innerHTML=`<div><div class="rg">เลขท้าย 2 ตัว · หลักหน่วยของผลรวม (${l2.length} งวด)</div>${bx(h2,l2.length)}</div><div><div class="rg">รางวัลที่ 1 · หลักหน่วยของผลรวม 6 หลัก (${f6.length} งวด)</div>${bx(h1,f6.length)}</div><div class="sub" style="grid-column:1/-1">ถ้าสุ่มจริงแต่ละค่าควรใกล้ 10% (ผลรวม 2 หลักไม่เท่ากันพอดี แต่ใกล้เคียง) ผลแต่ละงวดไม่เกี่ยวข้องกัน</div>`}
+$('sumin').oninput=()=>{const x=$('sumin');x.value=x.value.replace(/\D/g,'');sumRender()};
+function featApply(){$('astc').hidden=!S.astro;$('sumc').hidden=!S.sum;cnavBuild();if(S.sum)sumRender();
   const p=$('pat').closest('.side'),w=$('days').closest('.side');p.hidden=!S.pat;w.hidden=!S.wk;$('t1').querySelector('.lcol').hidden=!S.pat&&!S.wk;$('t1').querySelector('.layout').classList.toggle('nolcol',!S.pat&&!S.wk);
   let ch=0;if(!S.pat&&patSel){patSel=null;ch=1}if(!S.wk&&pick>=0){pick=-1;ch=1}if(ch&&typeof render=='function'&&all.length)render()} // ศาสตร์เสริม: ปิดเป็นค่าเริ่มต้น
+$('ssm').onchange=()=>{S.sum=$('ssm').checked;sSave();featApply()};
 $('sast').onchange=()=>{S.astro=$('sast').checked;sSave();featApply()};
 $('spat').onchange=$('swk').onchange=()=>{S.pat=$('spat').checked;S.wk=$('swk').checked;sSave();featApply()};
 $('cnav').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;$(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#cnav button').forEach(x=>x.classList.toggle('on',x==b))};
@@ -660,7 +675,7 @@ function render(){
   domCnt={};base.forEach(d=>{const k=+d.date.slice(8);domCnt[k]=(domCnt[k]||0)+1});drawDom();
   const af=[n,f,t,ls,ln,$('yr').value].filter(Boolean).length+(domSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=af||'';
   dayCount=Array(7).fill(0);R.forEach(d=>dayCount[new Date(d.date+'T00:00').getDay()]++);
-  const D=pick<0?R:R.filter(d=>new Date(d.date+'T00:00').getDay()==pick);
+  const D=pick<0?R:R.filter(d=>new Date(d.date+'T00:00').getDay()==pick);LASTD=D;if(typeof sumRender=='function')sumRender();
   $('range').textContent=(D.length?`${D.length} งวด · ${th(D[D.length-1].date)} – ${th(D[0].date)}`:'ไม่มีงวดในช่วงที่เลือก')+(pick<0?'':` · เฉพาะวัน${DAYS[pick][1]}`)+(domSel.size?` · วันที่ ${[...domSel].sort((a,b)=>a-b).join(', ')}`:'')+(ls||ln?` · ${ls?'ข้าง'+ls:''}${ln?(ls?' ':'')+ln+' ค่ำ':''}`:'');
   const c2=new Map(),seen=new Map(),f3=new Map(),b3=new Map();
   for(let i=0;i<100;i++)c2.set(String(i).padStart(2,'0'),0);
