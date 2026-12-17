@@ -229,7 +229,7 @@ footer{padding-bottom:8rem}
 </style>
 <header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612171921</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
-  <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t6">อัปเดต</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
+  <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
   <div id="fbk" hidden></div><button id="ffab" type="button" aria-label="เปิดตัวกรอง" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/></svg><em id="fcnt2"></em></button>
   <aside id="filter" class="card" aria-label="ตัวกรอง"><button id="ftog" type="button" aria-label="ปิดตัวกรอง"><span>ตัวกรอง <span id="fcnt"></span></span><span>✕</span></button>
@@ -301,12 +301,12 @@ footer{padding-bottom:8rem}
     <div class="srow"><div><b>เพิ่มลงปฏิทิน</b><small>ได้ไฟล์ .ics ที่มีนัดเตือนก่อนออกรางวัลและเวลาตรวจผล ของงวดที่จะถึง เปิดแล้วเพิ่มเข้าปฏิทินมือถือ จะเตือนแม้ไม่ได้เปิดเว็บ</small><small id="ntst"></small></div><span style="display:flex;gap:.5rem;flex-wrap:wrap"><button id="ntest" class="sbtn" type="button">ลองแจ้งเตือน</button><button id="nics" class="sbtn" type="button">ดาวน์โหลด .ics</button></span></div>
   </div>
   <div class="card" id="schd"><h2>ตารางงวด</h2><div class="sub">งวดปกติออกวันที่ 1 และ 16 ถ้างวดไหนเลื่อน (เช่น ควรออก 16 แต่ไปออก 17) ให้แก้ "วันออกจริง" ระบบใช้วันนี้กับการ์ด "งวดนี้ซื้อหรือยัง?" และเวลาปิดรับซื้อ</div><table class="stb" id="stb"></table><div class="pager pgb" id="stpg" hidden></div></div>
-  </div>
-  <div id="t6" hidden><div class="card" id="upc"><h2>อัปเดต</h2><div class="sub">ตรวจว่ามีผลรางวัลหรือเวอร์ชันเว็บใหม่หรือยัง</div>
+  <div class="card" id="upc"><h2>อัปเดต</h2><div class="sub">ตรวจว่ามีผลรางวัลหรือเวอร์ชันเว็บใหม่หรือยัง</div>
     <div class="srow"><div><b>เวอร์ชันเว็บ</b><small id="uv"></small></div></div>
     <div class="srow"><div><b>ข้อมูลผลรางวัล</b><small id="ud"></small></div></div>
-    <div class="srow"><div><b>ตรวจสอบอัปเดต</b><small id="ures" aria-live="polite"></small></div><span style="display:flex;gap:.5rem;flex-wrap:wrap"><button id="uchk" class="sbtn" type="button">ตรวจสอบ</button><button id="urel" class="sbtn" type="button" hidden>โหลดหน้าใหม่</button></span></div></div>
-  <div class="card" id="uch"><h2>มีอะไรใหม่</h2><div id="uchl"></div></div></div>
+    <div class="srow"><div><b>ตรวจสอบอัปเดต</b><small id="ures" aria-live="polite"></small></div><span style="display:flex;gap:.5rem;flex-wrap:wrap"><button id="uchk" class="sbtn" type="button">ตรวจสอบ</button><button id="urel" class="sbtn" type="button" hidden>โหลดหน้าใหม่</button></span></div>
+    <div class="dh">มีอะไรใหม่</div><div id="uchl"></div></div>
+  </div>
   <div id="t5" hidden><div class="card" id="hist"><h2>ประวัติการซื้อ</h2><div class="sub">เก็บใบที่ซื้อแยกตามงวด พร้อมผลถูกรางวัลและกำไร/ขาดทุน</div><div id="hsum"></div><div id="hlist"></div><div class="pager pgb" id="hpg" hidden></div></div>
   <div class="card" id="cmp"><h2>เทียบกับคนอื่น</h2><div class="sub">เลือกไฟล์สำรอง (.json) ของเพื่อนมาเทียบกับประวัติของเรา ดูอย่างเดียว ไม่ทับข้อมูลเรา และไม่เก็บไว้ ปิดหน้าเว็บแล้วหาย · นับเฉพาะงวดที่ออกผลแล้ว ใบ 6 หลักคิดเงิน N3 นับเฉพาะถูก/ไม่ถูก</div><div style="display:flex;gap:.5rem;margin:.6rem 0"><button id="cmpb" class="sbtn">เลือกไฟล์</button><button id="cmpc" class="sbtn" hidden>ล้างที่เทียบ</button><input id="cmpf" type="file" accept=".json,application/json" multiple hidden></div><div id="cmpo" style="overflow-x:auto"></div></div></div>
   <div id="t3" hidden><div class="cwrap"><div id="cmain">
@@ -530,7 +530,7 @@ document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button'
   if(b.id=='burger'){const o=!e.currentTarget.classList.contains('open');e.currentTarget.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
   e.currentTarget.classList.remove('open');$('burger').setAttribute('aria-expanded','false');$('burgerl').textContent=b.textContent;
   document.querySelectorAll('.toptabs button[data-tt]').forEach(x=>x.classList.toggle('on',x==b));
-  ['t0','t1','t2','t3','t4','t5','t6'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0'||b.dataset.tt=='t6';$('ffab').hidden=$('filter').hidden;fOpen(false);document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();if(b.dataset.tt=='t6')uRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
+  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0'; $('ffab').hidden=$('filter').hidden;fOpen(false);document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
 // ช่องกรองเริ่มที่ระดับเดียวกับการ์ดความถี่ (หรือการ์ดแรกของแท็บ) แล้วตรึงที่ 16px เมื่อเลื่อนลง (ไม่สูงกว่าแท็บ)
 function placeFilter(){}
 addEventListener('scroll',()=>{document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
@@ -622,7 +622,7 @@ function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1
 $('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
 $('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
 $('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
-function sUi(){stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('ssm').checked=!!S.sum;$('sup').checked=S.up!==false;$('sut').value=S.ut||'16:30';$('srm').checked=S.rm!==false;$('srt').value=S.rt||'14:00';$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('sak').value=AK;$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
+function sUi(){uRender();stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('ssm').checked=!!S.sum;$('sup').checked=S.up!==false;$('sut').value=S.ut||'16:30';$('srm').checked=S.rm!==false;$('srt').value=S.rt||'14:00';$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('sak').value=AK;$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
 $('sth').onchange=()=>setTheme($('sth').value);
 $('sak').onchange=()=>{AK=$('sak').value.trim();try{localStorage.setItem('aik',AK)}catch(e){}};
 $('snm').oninput=()=>{S.name=$('snm').value.trim().slice(0,30);sSave()};
