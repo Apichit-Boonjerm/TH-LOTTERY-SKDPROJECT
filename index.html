@@ -229,7 +229,7 @@ footer{padding-bottom:8rem}
 </style>
 <header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612171921</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
-  <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
+  <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t6">อัปเดต</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
   <div id="fbk" hidden></div><button id="ffab" type="button" aria-label="เปิดตัวกรอง" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/></svg><em id="fcnt2"></em></button>
   <aside id="filter" class="card" aria-label="ตัวกรอง"><button id="ftog" type="button" aria-label="ปิดตัวกรอง"><span>ตัวกรอง <span id="fcnt"></span></span><span>✕</span></button>
@@ -302,6 +302,11 @@ footer{padding-bottom:8rem}
   </div>
   <div class="card" id="schd"><h2>ตารางงวด</h2><div class="sub">งวดปกติออกวันที่ 1 และ 16 ถ้างวดไหนเลื่อน (เช่น ควรออก 16 แต่ไปออก 17) ให้แก้ "วันออกจริง" ระบบใช้วันนี้กับการ์ด "งวดนี้ซื้อหรือยัง?" และเวลาปิดรับซื้อ</div><table class="stb" id="stb"></table><div class="pager pgb" id="stpg" hidden></div></div>
   </div>
+  <div id="t6" hidden><div class="card" id="upc"><h2>อัปเดต</h2><div class="sub">ตรวจว่ามีผลรางวัลหรือเวอร์ชันเว็บใหม่หรือยัง</div>
+    <div class="srow"><div><b>เวอร์ชันเว็บ</b><small id="uv"></small></div></div>
+    <div class="srow"><div><b>ข้อมูลผลรางวัล</b><small id="ud"></small></div></div>
+    <div class="srow"><div><b>ตรวจสอบอัปเดต</b><small id="ures" aria-live="polite"></small></div><span style="display:flex;gap:.5rem;flex-wrap:wrap"><button id="uchk" class="sbtn" type="button">ตรวจสอบ</button><button id="urel" class="sbtn" type="button" hidden>โหลดหน้าใหม่</button></span></div></div>
+  <div class="card" id="uch"><h2>มีอะไรใหม่</h2><div id="uchl"></div></div></div>
   <div id="t5" hidden><div class="card" id="hist"><h2>ประวัติการซื้อ</h2><div class="sub">เก็บใบที่ซื้อแยกตามงวด พร้อมผลถูกรางวัลและกำไร/ขาดทุน</div><div id="hsum"></div><div id="hlist"></div><div class="pager pgb" id="hpg" hidden></div></div>
   <div class="card" id="cmp"><h2>เทียบกับคนอื่น</h2><div class="sub">เลือกไฟล์สำรอง (.json) ของเพื่อนมาเทียบกับประวัติของเรา ดูอย่างเดียว ไม่ทับข้อมูลเรา และไม่เก็บไว้ ปิดหน้าเว็บแล้วหาย · นับเฉพาะงวดที่ออกผลแล้ว ใบ 6 หลักคิดเงิน N3 นับเฉพาะถูก/ไม่ถูก</div><div style="display:flex;gap:.5rem;margin:.6rem 0"><button id="cmpb" class="sbtn">เลือกไฟล์</button><button id="cmpc" class="sbtn" hidden>ล้างที่เทียบ</button><input id="cmpf" type="file" accept=".json,application/json" multiple hidden></div><div id="cmpo" style="overflow-x:auto"></div></div></div>
   <div id="t3" hidden><div class="cwrap"><div id="cmain">
@@ -525,7 +530,7 @@ document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button'
   if(b.id=='burger'){const o=!e.currentTarget.classList.contains('open');e.currentTarget.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
   e.currentTarget.classList.remove('open');$('burger').setAttribute('aria-expanded','false');$('burgerl').textContent=b.textContent;
   document.querySelectorAll('.toptabs button[data-tt]').forEach(x=>x.classList.toggle('on',x==b));
-  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0';$('ffab').hidden=$('filter').hidden;fOpen(false);document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
+  ['t0','t1','t2','t3','t4','t5','t6'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0'||b.dataset.tt=='t6';$('ffab').hidden=$('filter').hidden;fOpen(false);document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();if(b.dataset.tt=='t6')uRender();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
 // ช่องกรองเริ่มที่ระดับเดียวกับการ์ดความถี่ (หรือการ์ดแรกของแท็บ) แล้วตรึงที่ 16px เมื่อเลื่อนลง (ไม่สูงกว่าแท็บ)
 function placeFilter(){}
 addEventListener('scroll',()=>{document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
@@ -719,6 +724,19 @@ document.querySelectorAll('#t1 .side h2').forEach(h=>{h.tabIndex=0;h.setAttribut
 const t1Tog=h=>h.closest('.card').classList.toggle('cl');
 $('t1').addEventListener('click',e=>{const h=e.target.closest('.side h2');if(h)t1Tog(h)});
 $('t1').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.side h2');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();t1Tog(h)}});
+// แท็บอัปเดต: เวอร์ชัน · สถานะข้อมูล · ตรวจผลใหม่ · สิ่งที่เปลี่ยน
+const CHG=[['V.1.8.0',['แท็บใหม่: รางวัล / สถิติ / การวิเคราะห์ / อัปเดต','ตัวกรองเป็นปุ่มกรวยมุมขวาล่าง กดแล้วแผงเลื่อนออกจากขวา','แผงรายละเอียดเลข: เลขใหญ่กลางแผง การ์ดงวดละ 3 ใบ มีลูกศรเปลี่ยนหน้า และผลรวมเลข (เปิดด้วยสวิตช์)','สถิติ: เพิ่มการ์ดเดือน, หุบการ์ดได้','ตั้งค่า: การเชื่อมต่อ, ศาสตร์ & สูตรเสริม (สวิตช์), แจ้งเตือน & อัปเดตผล','หน้าแนะนำแบ่ง 3 ขั้น: รู้จักโปรแกรม / โปรไฟล์+ธีม / เลือกฟีเจอร์','สแกนสลากด้วย OCR และกล้องสด, ตรวจรางวัลล่วงหน้าและอัตโนมัติเมื่อผลออก','ผลรางวัลบนมือถือ: เลขท้ายใหญ่ขึ้น รางวัลที่ 1 เล็กลง']]];
+function uRender(){$('uv').textContent=($('ver').textContent||'').trim();
+  $('ud').textContent=all.length?all.length+' งวด · งวดล่าสุด '+thLong(all[0].date)+(window.FEEDU?' · ไฟล์อัปเดต '+th(window.FEEDU.slice(0,10)):''):'ยังไม่ได้โหลดข้อมูล';
+  $('uchl').innerHTML=CHG.map(([v,l])=>'<div class="dh">'+v+'</div><ul class="il" style="font-size:.9rem;gap:.4rem">'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('')}
+$('uchk').onclick=async()=>{const r=$('ures'),bt=$('uchk');bt.disabled=true;r.textContent='กำลังตรวจ…';$('urel').hidden=true;let msg=[],newer=false;
+  try{const j=await fetch(URL_+'?_='+Date.now(),{cache:'no-store'}).then(x=>{if(!x.ok)throw x.status;return x.json()});
+    const D=(j.draws||j).filter(d=>d.complete!==false).map(d=>d.date).sort().reverse(),n=D.filter(d=>!all.some(a=>a.date==d)).length;
+    if(n){newer=true;msg.push('พบผลรางวัลใหม่ '+n+' งวด (ล่าสุด '+thLong(D[0])+')')}else msg.push('ผลรางวัลเป็นปัจจุบันแล้ว (ล่าสุด '+thLong(D[0])+')')}catch(e){msg.push('ตรวจผลรางวัลไม่สำเร็จ ('+e+')')}
+  try{const t=await fetch(location.pathname,{cache:'no-store'}).then(x=>{if(!x.ok)throw 0;return x.text()}),m=t.match(/V\.\d+\.\d+\.\d+\.\d{12}/),cur=($('ver').textContent||'').trim();
+    if(m&&m[0]!=cur){newer=true;msg.push('มีเวอร์ชันเว็บใหม่ '+m[0])}else if(m)msg.push('เวอร์ชันเว็บเป็นปัจจุบันแล้ว')}catch(e){}
+  r.textContent=msg.join(' · ');$('urel').hidden=!newer;bt.disabled=false};
+$('urel').onclick=()=>location.reload();
 // หน้าตั้งค่า: กดหัวข้อการ์ดเพื่อหุบ/ขยาย เริ่มต้นหุบทุกการ์ดยกเว้นบัญชี
 document.querySelectorAll('#t4>.card:not(#sxc)').forEach(c=>{const h=c.querySelector('h2');h.tabIndex=0;h.setAttribute('role','button');if(c.id!='acc')c.classList.add('cl')});
 const t4Tog=h=>h.closest('.card').classList.toggle('cl');
@@ -890,7 +908,7 @@ async function ntTick(){if(!all.length||!nd)return;const now=new Date(),T=iso(no
     if(await refreshFeed()&&all.some(d=>d.date==T)&&!fired('u')){mark('u');const d=all.find(x=>x.date==T),e=HL.find(x=>x.k==T),w=e?e.t.filter(n=>ckWin(n,d)).length:0;notify('ผลรางวัลออกแล้ว','รางวัลที่ 1 '+d.first+' · เลขท้าย 2 ตัว '+d.last2+(e&&e.t.length?' · ใบที่เก็บไว้ถูก '+w+' จาก '+e.t.length+' ใบ':''))}}}
 setInterval(ntTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntTick()});
 fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
-  const FJ=j;all=(j.draws||j).filter(d=>d.complete!==false).sort((a,b)=>b.date.localeCompare(a.date));
+  const FJ=j;window.FEEDU=j.updatedAt||'';all=(j.draws||j).filter(d=>d.complete!==false).sort((a,b)=>b.date.localeCompare(a.date));
   all.forEach(d=>d.lu=lunar(d.date));
   $('sfeed').textContent='เชื่อมต่อแล้ว · '+all.length+' งวด · งวดล่าสุด '+thLong(all[0].date)+(FJ.updatedAt?' · อัปเดตไฟล์ '+th(FJ.updatedAt.slice(0,10)):'');
   $('n').onchange=render;$('ln').innerHTML='<option value="">ทุกค่ำ</option>'+[...Array(15)].map((_,i)=>`<option value="${i+1}">${i+1} ค่ำ</option>`).join('');
