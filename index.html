@@ -253,10 +253,13 @@ footer{padding-bottom:8rem}
     <div class="srow"><div><b>โหมดสี</b><small>เลือกชุดสีของทั้งเว็บ รวมแถบแท็บ</small></div><select id="sth"><optgroup label="มืด"><option value="dark">มืด</option><option value="gold">ดำ-ทอง (ค่าเริ่มต้น)</option><option value="mono">ดำ-ขาว</option></optgroup><optgroup label="สว่าง"><option value="light">สว่าง (ค่าเริ่มต้น)</option><option value="l-orange">สว่าง · ส้ม</option><option value="l-mono">สว่าง · ขาว-ดำ</option></optgroup></select></div>
     <div class="srow"><div><b>ราคาสลาก 6 หลักต่อใบ (เริ่มต้น)</b><small>ใช้คำนวณยอดจ่ายในรายการที่ซื้อ เมื่อไม่ได้ใส่ยอดรวมเอง</small></div><span><input id="ssp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>ราคา N3 ต่อใบ</b><small>ใช้แสดงยอดรวมของใบ N3 (ไม่รวมในยอดจ่ายของสลาก 6 หลัก)</small></div><span><input id="snp" type="number" inputmode="numeric" min="0"> บาท</span></div>
-    <div class="srow"><div><b>คีย์ AI (Anthropic)</b><small>ใช้กับการ์ด "AI ภายนอก" ใส่คีย์ของคุณเอง เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง · อย่าใช้บนเครื่องที่คนอื่นใช้ร่วม และควรตั้งวงเงินที่ฝั่งผู้ให้บริการ</small></div><span><input id="sak" type="password" autocomplete="off" placeholder="sk-ant-…" style="width:11rem"></span></div>
     <div class="srow"><div><b>ศาสตร์เสริม</b><small>ปิดไว้ตอนเริ่มต้น ติ๊กเพื่อเปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย</small></div><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="sast"> ดวงดาว &amp; เลขศาสตร์ <small>(แท็บการวิเคราะห์)</small></label></div>
     <div class="srow"><div><b>เวลาปิดรับซื้อ</b><small>ในวันออกรางวัล หลังเวลานี้ปุ่มจะเป็น "หมดเวลาซื้อ"</small></div><span><input id="ssh" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาปิดรับซื้อ 24 ชั่วโมง"> น.</span></div>
     <div class="srow"><div><b>คืนค่าเริ่มต้น</b><small>ราคา 80 บาท · N3 20 บาท · ปิดรับซื้อ 14:00 · โหมดดำ-ทอง (ไม่ลบใบที่ซื้อ)</small></div><button id="srst" class="sbtn">คืนค่า</button></div>
+  </div>
+  <div class="card" id="conn"><h2>การเชื่อมต่อ</h2>
+    <div class="srow"><div><b>ข้อมูลผลรางวัล</b><small id="sfeed">กำลังโหลด…</small></div></div>
+    <div class="srow"><div><b>คีย์ AI (Anthropic)</b><small>ใช้กับการ์ด "AI ภายนอก" ใส่คีย์ของคุณเอง เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง · อย่าใช้บนเครื่องที่คนอื่นใช้ร่วม และควรตั้งวงเงินที่ฝั่งผู้ให้บริการ</small></div><span><input id="sak" type="password" autocomplete="off" placeholder="sk-ant-…" style="width:11rem"></span></div>
   </div>
   <div class="card" id="feat"><h2>ฟีเจอร์เสริม</h2>
     <div class="srow"><div><b>สถิติเสริม</b><small>ปิดไว้ตอนเริ่มต้น ติ๊กเพื่อเปิด การ์ดจะโผล่ในแท็บสถิติ</small></div><span style="display:flex;flex-direction:column;gap:.3rem"><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="spat"> คู่ / คี่</label><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="swk"> วันที่สลากออก</label></span></div>
@@ -689,8 +692,9 @@ function render(){
     return `<div><b style="font-size:.8rem">หลักที่ ${p+1}</b><div class="col">${c.map((v,i)=>`<i title="เลข ${i}: ${v} ครั้ง" style="height:${v/m*100}%"></i>`).join('')}</div><div class="lbl">${c.map((_,i)=>`<span>${i}</span>`).join('')}</div></div>`}).join('');
 }
 fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
-  all=(j.draws||j).filter(d=>d.complete!==false).sort((a,b)=>b.date.localeCompare(a.date));
+  const FJ=j;all=(j.draws||j).filter(d=>d.complete!==false).sort((a,b)=>b.date.localeCompare(a.date));
   all.forEach(d=>d.lu=lunar(d.date));
+  $('sfeed').textContent='เชื่อมต่อแล้ว · '+all.length+' งวด · งวดล่าสุด '+thLong(all[0].date)+(FJ.updatedAt?' · อัปเดตไฟล์ '+th(FJ.updatedAt.slice(0,10)):'');
   $('n').onchange=render;$('ln').innerHTML='<option value="">ทุกค่ำ</option>'+[...Array(15)].map((_,i)=>`<option value="${i+1}">${i+1} ค่ำ</option>`).join('');
   $('ckd').innerHTML=all.map((d,i)=>`<option value="${i}">${i?'':'งวดล่าสุด · '}${thLong(d.date)}</option>`).join('');
   $('ckd').onchange=()=>{ckAct='';syncL();ckPrize()};
@@ -715,6 +719,6 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
     $('dqn').innerHTML=(d.pending?'<div class="dqo">ประเมินการออก · ใช้วันที่ วัน และค่ำของงวดนี้กรองสถิติในอดีต</div>':'')+(w.length?w.map(x=>'<div class="dqw">⚠ '+x+'</div>').join(''):d.pending?'':'<div class="dqo">✓ ไม่พบความคลาดเคลื่อน</div>')};
   $('dclr').onclick=()=>{$('yr').value='';$('dq').value='';$('dqn').innerHTML='';domSel.clear();monSel.clear();patSel=null;pick=-1;$('n').value='0';$('df').value=$('dt').value=$('ls').value=$('ln').value='';render()};
   $('df').min=$('dt').min=all[all.length-1].date;$('df').max=$('dt').max=all[0].date;render();
-}).catch(e=>$('range').textContent='โหลดข้อมูลไม่สำเร็จ: '+e);
+}).catch(e=>{$('range').textContent='โหลดข้อมูลไม่สำเร็จ: '+e;$('sfeed').textContent='เชื่อมต่อไม่สำเร็จ ('+e+') · ลองรีเฟรชหน้า'});
 </script>
 </html>
