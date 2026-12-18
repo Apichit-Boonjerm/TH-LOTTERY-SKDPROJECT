@@ -239,7 +239,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.3.202612182202</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.3.202612182210</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -375,9 +375,11 @@ function n3Prize(){const t=ckNum(),d=ckDraw(),o=$('ckr');if(t.length==3)ckAct=''
   const r=n3Res(n,d),f=d.first.slice(3),cmp=(a,b)=>[...a].map((c,j)=>`<i class="${c==b[j]?'g':'r'}">${c}</i>`).join(''),
     rows=[['สามตรง',cmp(f,n),r.s,'ตรงทั้งเลขและตำแหน่ง'],['สามสลับหลัก (โต๊ด)',[...f].map(c=>`<i class="${r.t?'g':'r'}">${c}</i>`).join(''),r.t,r.s?'ถูกสามตรงแล้วไม่ได้โต๊ด':'เลขชุดเดียวกัน สลับตำแหน่งได้'],['สองตรง',cmp(d.last2,n.slice(1)),r.two,'2 ตัวท้ายของ N3 กับเลขท้าย 2 ตัว · ยังไม่ยืนยันกติกา']],w=rows.filter(x=>x[2]).length;
   o.innerHTML=(w?'<div class="ckw">🎉 ถูก '+w+' รางวัล</div>':`<div class="ckl">N3 ${n} ไม่ถูกรางวัลในงวด ${th(d.date)} · ตัวเลขสีเขียวตรงกับเลขของคุณ สีแดงไม่ตรง</div>`)+rows.map(([a,g,ok,h])=>`<div class="ckp ${ok?'ok':'no'}"><span>${a}<small>${h}</small></span><span class="nm">${g}</span><b>${ok?'ถูก':'ไม่ถูก'}</b></div>`).join('')+'<div class="sub">N3 เช็กถูก/ไม่ถูกเท่านั้น ไม่คิดเงิน (เงินรางวัลขึ้นกับยอดขาย · รางวัลพิเศษสุ่มจากผู้ถูกสามตรง) · อิงสลาก 6 หลักของงวดเดียวกัน ตรวจกับสำนักงานสลากฯ อีกครั้ง</div>'}
-function ckOpts(){const v=$('ckd').value;if(!all.length)return;
+let ckInit=true;
+function ckOpts(){let v=$('ckd').value;if(!all.length)return;
   const P=[['n',nd,'งวดที่กำลังจะออก'],['n2',nd2,'งวดถัดไป (+1 งวด)']].filter(([,d])=>d&&!all.some(x=>x.date==d.date)&&!(d===nd2&&nd2.date==nd.date));
   $('ckd').innerHTML=P.map(([v,d,t])=>`<option value="${v}">${t} · ${thLong(d.date)} (รอผล · เก็บใบไว้ตรวจให้อัตโนมัติ)</option>`).join('')+all.map((d,i)=>`<option value="${i}">${i?'':'งวดล่าสุด · '}${thLong(d.date)}</option>`).join('');
+  if(ckInit&&P.length){v=P[0][0];ckInit=false}
   $('ckd').value=[...$('ckd').options].some(o=>o.value==v)?v:'0'}
 function ckTabs(){const d=ckDraw();
   if(n3){n3Save();$('ckarw').hidden=true;$('ckbg').hidden=true;return $('ckt').innerHTML=n3L.length?n3L.map(n=>`<span class="ckc ${!d.pending&&(n3Res(n,d).s||n3Res(n,d).t||n3Res(n,d).two)?'w':'n'}${n==ckAct?' on':''}" data-n="${n}"><span class="nm">${d.pending?n:n3Dig(n,d)}</span>${nqOf(curE(),n)>1?`<small class="qb">×${nqOf(curE(),n)}</small>`:''}<button data-x="${n}" aria-label="ลบ N3 ${n}">×</button></span>`).join('')+`<div class="sub" style="flex-basis:100%">${nTot(curE()||{n:n3L})} ใบ · รวม ${fm(nTot(curE()||{n:n3L})*S.n3p)} บาท (ใบละ ${fm(S.n3p)} · ไม่รวมในสรุปเงินของสลาก 6 หลัก)</div>`:'<div class="sub">ยังไม่มีใบ N3 กรอกเลข 3 หลักแล้วกด + หรือ Enter เพื่อเก็บ</div>'}
