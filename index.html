@@ -136,6 +136,7 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 #live{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column}#live[hidden]{display:none}#live video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}.lvtop{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:linear-gradient(#000c,#0000);color:#fff}.lvtop button{border:1px solid #fff6;background:#0008;color:#fff;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.2rem;cursor:pointer}.lvbot{background:var(--card);padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.6rem;max-height:42vh}.lvl{display:flex;flex-wrap:wrap;gap:.4rem;overflow:auto;max-height:18vh}#lvdone{min-height:46px}
 #toast{position:fixed;left:50%;top:1rem;transform:translateX(-50%);z-index:200;max-width:min(92vw,28rem);background:var(--card);color:var(--navy);border:1px solid var(--gold);border-radius:14px;padding:.8rem 1rem;box-shadow:0 8px 30px #000a;cursor:pointer;font-weight:600}#toast[hidden]{display:none}
 #rep{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:1rem}#rep[hidden]{display:none}#repc{max-width:34rem;width:100%;max-height:88vh;overflow:auto;margin:0}.rps{border-top:1px solid var(--line);padding:.8rem 0;display:flex;flex-direction:column;gap:.4rem}.rps:first-of-type{border-top:0}.rpw{display:flex;flex-wrap:wrap;gap:.4rem}
+.fbf{display:flex;flex-direction:column;gap:.8rem;margin-top:.8rem}.fbf textarea,.fbf input[type=text]{width:100%;box-sizing:border-box;background:var(--inp);color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;font:inherit;font-size:16px}.fbf textarea{resize:vertical;min-height:6rem}.fbck{flex-direction:row!important;align-items:flex-start;gap:.5rem!important;font-size:.85rem!important;color:var(--mute)}.fbck input{margin-top:.2rem}
 .qb{font-size:.7rem;font-weight:700;color:var(--gold);margin:0 .2rem}
 .ckocr{margin-top:.8rem;text-align:center}.ckocr .sub{margin:.5rem 0 0}
 .toptabs+.card,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child{border-top-left-radius:0}
@@ -233,7 +234,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.8.0.202612180203</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>สถิติสลากกินแบ่งรัฐบาล</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.9.0.202612181228</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -306,6 +307,15 @@ footer{padding-bottom:8rem}
     <div class="srow"><div><b>อัปเดตผลหลังออกรางวัล</b><small>วันออกรางวัล หลังเวลานี้เว็บจะดึงผลใหม่ให้เองทุก 2 นาที จนกว่าผลงวดนี้จะขึ้น (ต้องเปิดหน้าเว็บค้างไว้)</small></div><span style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end"><label class="sw"><span>เปิดใช้</span><input type="checkbox" id="sup" role="switch"><i></i></label><span><input id="sut" type="text" inputmode="numeric" maxlength="5" placeholder="16:30" aria-label="เวลาอัปเดตผล 24 ชั่วโมง" style="width:5rem"> น.</span></span></div>
     <div class="srow"><div><b>แจ้งเตือนก่อนออกรางวัล</b><small>เปิดไว้เป็นค่าเริ่มต้น · ปิดได้ด้วยสวิตช์ · วันออกรางวัล แจ้งเตือนเมื่อถึงเวลานี้ (ต้องเปิดหน้าเว็บค้างไว้ และอนุญาตการแจ้งเตือน) · ถ้าปิดแอปไว้ ให้ใช้ปุ่มเพิ่มลงปฏิทินด้านล่าง</small></div><span style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end"><label class="sw"><span>เปิดใช้</span><input type="checkbox" id="srm" role="switch"><i></i></label><span><input id="srt" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาแจ้งเตือน 24 ชั่วโมง" style="width:5rem"> น.</span></span></div>
     <div class="srow"><div><b>เพิ่มลงปฏิทิน</b><small>ได้ไฟล์ .ics ที่มีนัดเตือนก่อนออกรางวัลและเวลาตรวจผล ของงวดที่จะถึง เปิดแล้วเพิ่มเข้าปฏิทินมือถือ จะเตือนแม้ไม่ได้เปิดเว็บ</small><small id="ntst"></small></div><span style="display:flex;gap:.5rem;flex-wrap:wrap"><button id="ntest" class="sbtn" type="button">ลองแจ้งเตือน</button><button id="nics" class="sbtn" type="button">ดาวน์โหลด .ics</button></span></div>
+  </div>
+  <div class="card" id="fbc"><h2>ส่งความเห็น (Feedback)</h2>
+    <div class="sub">บอกปัญหา ข้อเสนอแนะ หรือคำถามได้เลย ข้อความจะถูกส่งเข้า Google Sheet ของผู้ดูแล · ไม่ส่งใบที่ซื้อหรือข้อมูลส่วนตัวของคุณ</div>
+    <div class="fbf"><label>ประเภท<select id="fbt"><option>ข้อเสนอแนะ</option><option>แจ้งปัญหา/บั๊ก</option><option>คำถาม</option><option>ชื่นชม</option></select></label>
+    <label>ข้อความ <small id="fbn">0/1000</small><textarea id="fbm" rows="4" maxlength="1000" placeholder="เล่าให้ฟังหน่อย เช่น กดปุ่มไหนแล้วเกิดอะไรขึ้น"></textarea></label>
+    <label>ช่องทางติดต่อกลับ (ไม่บังคับ)<input id="fbc2" type="text" maxlength="80" placeholder="อีเมล / ไลน์ / เบอร์"></label>
+    <label class="fbck"><input type="checkbox" id="fbd" checked> แนบข้อมูลเครื่อง (เวอร์ชันเว็บ ขนาดหน้าจอ ชนิดเบราว์เซอร์) ช่วยให้หาสาเหตุปัญหาได้ง่ายขึ้น</label>
+    <input id="fbh" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <div class="rbt2"><button id="fbs" class="sbtn on" type="button">ส่งความเห็น</button></div><div id="fbr" class="sub" aria-live="polite"></div></div>
   </div>
   <div class="card" id="schd"><h2>ตารางงวด</h2><div class="sub">งวดปกติออกวันที่ 1 และ 16 ถ้างวดไหนเลื่อน (เช่น ควรออก 16 แต่ไปออก 17) ให้แก้ "วันออกจริง" ระบบใช้วันนี้กับการ์ด "งวดนี้ซื้อหรือยัง?" และเวลาปิดรับซื้อ</div><table class="stb" id="stb"></table><div class="pager pgb" id="stpg" hidden></div></div>
   <div class="card" id="upc"><h2>อัปเดต</h2><div class="sub">ตรวจว่ามีผลรางวัลหรือเวอร์ชันเว็บใหม่หรือยัง</div>
@@ -921,6 +931,27 @@ function autoCheck(){if(!all.length||!HL.length)return false;const done=repGet()
   $('repx').onclick=()=>repEl.hidden=true;
   $('repgo').onclick=()=>{repEl.hidden=true;const ix=all.findIndex(x=>x.date==secs[0].d.date);document.querySelector('[data-tt=t0]').click();if(ix>=0){$('ckd').value=ix;$('ckd').dispatchEvent(new Event('change'))}$('chk').scrollIntoView({behavior:'smooth',block:'start'})};
   return true}
+// ===== Feedback → Google Sheet (Apps Script) =====
+// ตั้งลิงก์ Web App ของ Apps Script ที่ FB_DEFAULT (ดู README) · ทดสอบ/ตั้งชั่วคราวได้ด้วย localStorage.fbUrl
+const FB_DEFAULT='';
+const fbUrl=()=>{try{return localStorage.getItem('fbUrl')||FB_DEFAULT}catch(e){return FB_DEFAULT}};
+function fbUi(){const on=!!fbUrl();$('fbs').disabled=!on;if(!on)$('fbr').innerHTML='ยังไม่ได้เชื่อม Google Sheet (ผู้ดูแลต้องตั้งค่าลิงก์ก่อน)'}
+$('fbm').oninput=()=>$('fbn').textContent=$('fbm').value.length+'/1000';
+$('fbs').onclick=async()=>{const u=fbUrl(),r=$('fbr'),msg=$('fbm').value.trim();
+  if(!u)return fbUi();
+  if(msg.length<5){r.innerHTML='<span style="color:var(--red)">พิมพ์ข้อความอย่างน้อย 5 ตัวอักษร</span>';return}
+  if(!navigator.onLine){r.innerHTML='<span style="color:var(--red)">ไม่มีอินเทอร์เน็ต ลองใหม่ตอนต่อเน็ตได้</span>';return}
+  let last=0;try{last=+localStorage.getItem('fbLast')||0}catch(e){}
+  if(Date.now()-last<30000){r.innerHTML='<span style="color:var(--red)">ส่งถี่เกินไป รออีกสักครู่แล้วลองใหม่</span>';return}
+  const p={type:$('fbt').value,msg,contact:$('fbc2').value.trim(),hp:$('fbh').value,tab:(document.querySelector('.toptabs button.on')||{}).dataset?.tt||''};
+  if($('fbd').checked){p.ver=($('ver')||{}).textContent||'';p.scr=innerWidth+'x'+innerHeight;p.ua=navigator.userAgent.slice(0,200)}
+  $('fbs').disabled=true;r.textContent='กำลังส่ง…';
+  try{await fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+    try{localStorage.setItem('fbLast',String(Date.now()))}catch(e){}
+    $('fbm').value='';$('fbn').textContent='0/1000';r.innerHTML='ส่งแล้ว ขอบคุณสำหรับความเห็นครับ 🙏'}
+  catch(e){r.innerHTML='<span style="color:var(--red)">ส่งไม่สำเร็จ ลองใหม่อีกครั้ง</span>'}
+  finally{$('fbs').disabled=false}};
+fbUi();
 let refBusy=false;
 async function refreshFeed(){if(refBusy)return false;refBusy=true;
   try{const r=await fetch(URL_+'?_='+Date.now(),{cache:'no-store'});if(!r.ok)throw r.status;const j=await r.json(),na=(j.draws||j).filter(d=>d.complete!==false).sort((a,b)=>b.date.localeCompare(a.date));

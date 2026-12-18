@@ -1,0 +1,46 @@
+/**
+ * รับ feedback จากเว็บแล้วเขียนลง Google Sheet
+ * วิธีติดตั้งดูใน README.md หัวข้อ "ระบบ Feedback (Google Sheet)"
+ */
+const SHEET_NAME = 'Feedback';
+const NOTIFY_EMAIL = ''; // ใส่อีเมลถ้าอยากให้แจ้งเตือนเมื่อมีความเห็นใหม่ (เว้นว่าง = ไม่ส่ง)
+
+function doPost(e) {
+  try {
+    const d = JSON.parse((e.postData && e.postData.contents) || '{}');
+    if (d.hp) return out_('ok');                      // ช่องดักบอท (honeypot) ถ้ามีค่า = บอท
+    const msg = clean_(d.msg, 1000);
+    if (!msg) return out_('empty');
+    const lock = LockService.getScriptLock();
+    lock.waitLock(8000);
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+      if (sh.getLastRow() === 0) {
+        sh.appendRow(['เวลา', 'ประเภท', 'ข้อความ', 'ติดต่อ', 'เวอร์ชันเว็บ', 'หน้าจอ', 'เบราว์เซอร์', 'แท็บ']);
+        sh.setFrozenRows(1);
+      }
+      sh.appendRow([new Date(), clean_(d.type, 20), msg, clean_(d.contact, 80),
+                    clean_(d.ver, 40), clean_(d.scr, 20), clean_(d.ua, 200), clean_(d.tab, 20)]);
+    } finally {
+      lock.releaseLock();
+    }
+    if (NOTIFY_EMAIL) {
+      MailApp.sendEmail(NOTIFY_EMAIL, 'Feedback ใหม่: ' + clean_(d.type, 20), msg + '\n\nติดต่อ: ' + clean_(d.contact, 80));
+    }
+    return out_('ok');
+  } catch (err) {
+    return out_('error');
+  }
+}
+
+function doGet() { return out_('feedback endpoint ready'); }
+
+// กันสูตรใน Sheet (formula injection): ข้อความที่ขึ้นต้นด้วย = + - @ ใส่ ' นำหน้า
+function clean_(v, max) {
+  let s = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s;
+}
+
+function out_(t) { return ContentService.createTextOutput(t); }
