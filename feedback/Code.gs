@@ -10,18 +10,22 @@ function doPost(e) {
     const d = JSON.parse((e.postData && e.postData.contents) || '{}');
     if (d.hp) return out_('ok');                      // ช่องดักบอท (honeypot) ถ้ามีค่า = บอท
     const msg = clean_(d.msg, 1000);
-    if (!msg) return out_('empty');
+    const rt = d.rate || {};
+    const hasRate = ['all', 'ease', 'acc', 'ocr', 'speed'].some(k => +rt[k] > 0);
+    if (!msg && !hasRate && !d.rec) return out_('empty');
     const lock = LockService.getScriptLock();
     lock.waitLock(8000);
     try {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
       if (sh.getLastRow() === 0) {
-        sh.appendRow(['เวลา', 'ประเภท', 'ข้อความ', 'ติดต่อ', 'เวอร์ชันเว็บ', 'หน้าจอ', 'เบราว์เซอร์', 'แท็บ']);
+        sh.appendRow(['เวลา', 'ประเภท', 'คะแนนรวม', 'ใช้งานง่าย', 'ข้อมูลถูกต้อง', 'สแกน OCR', 'ความเร็ว', 'ฟังก์ชันที่ใช้บ่อย', 'แนะนำต่อ', 'ข้อความ', 'ติดต่อ', 'เวอร์ชันเว็บ', 'หน้าจอ', 'เบราว์เซอร์', 'แท็บ']);
         sh.setFrozenRows(1);
       }
-      sh.appendRow([new Date(), clean_(d.type, 20), msg, clean_(d.contact, 80),
-                    clean_(d.ver, 40), clean_(d.scr, 20), clean_(d.ua, 200), clean_(d.tab, 20)]);
+      const star = k => { const v = +rt[k]; return v >= 1 && v <= 5 ? v : ''; };
+      const used = (Array.isArray(d.used) ? d.used : []).slice(0, 10).map(x => clean_(x, 30)).join(', ');
+      sh.appendRow([new Date(), clean_(d.type, 20), star('all'), star('ease'), star('acc'), star('ocr'), star('speed'), used, clean_(d.rec, 20), msg,
+                    clean_(d.contact, 80), clean_(d.ver, 40), clean_(d.scr, 20), clean_(d.ua, 200), clean_(d.tab, 20)]);
     } finally {
       lock.releaseLock();
     }
