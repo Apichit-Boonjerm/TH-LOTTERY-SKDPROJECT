@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210117</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210118</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t6">ตรวจ</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -331,7 +331,7 @@ footer{padding-bottom:8rem}
   <div id="t3" hidden><div class="cwrap"><div id="cmain">
   <div class="card" id="cprob"><h2>ใส่เลข เพื่อประเมินโอกาสออก</h2><div class="sub">คำนวณโอกาสตามโครงสร้างรางวัลต่อ 1 งวด และย้อนทดสอบกับงวดในอดีตตามตัวกรองปัจจุบัน</div>
     <div id="cn" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><div class="ckocr"><button id="cpcam" type="button" class="sbtn">📷 ถ่ายรูปแผง แล้วประเมินทุกใบ</button> <button id="cplive" type="button" class="sbtn">🎥 สแกนสด</button><input id="cpimg" type="file" accept="image/*" multiple hidden><div id="cpos" class="sub" aria-live="polite"></div></div><div id="cplist"></div><div id="cout"></div></div>
-  <div class="card" id="astc"><h2 id="asth" role="button" tabindex="0" aria-expanded="true" style="cursor:pointer;display:flex;justify-content:space-between">ดวงดาว &amp; เลขศาสตร์ <span id="astx">▾</span></h2><div id="astb"><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><div class="sub">วันเกิด วว ดด ปปปป (พ.ศ. หรือ ค.ศ. ก็ได้ วางเลข 8 ตัวได้เลย)</div><div id="bdb" class="dgs"></div><div id="asto"></div></div></div>
+  <div class="card" id="astc"><h2 id="asth">ดวงดาว &amp; เลขศาสตร์</h2><div id="astb"><div class="sub">เพื่อความบันเทิง ไม่ใช่การทำนาย · วันเกิดเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</div><div class="sub">วันเกิด วว ดด ปปปป (พ.ศ. หรือ ค.ศ. ก็ได้ วางเลข 8 ตัวได้เลย)</div><div id="bdb" class="dgs"></div><div id="asto"></div></div></div>
   </div></div></div>
   <div class="note">สลากกินแบ่งเป็นการสุ่ม แต่ละงวดไม่ขึ้นกับงวดก่อนหน้า เลขที่ "ออกบ่อย" หรือ "หายไปนาน" ไม่ได้ทำให้งวดหน้ามีโอกาสออกมากขึ้นหรือน้อยลง หน้านี้มีไว้ดูข้อมูลเชิงสถิติเท่านั้น ไม่ใช่การทำนาย</div>
 </main>
@@ -748,8 +748,6 @@ function bdCb(){const d=bdNum();if(d.length<8)return;let y=+d.slice(4);if(y>2400
   if(y<1900||t>new Date()||t.getMonth()!=m-1||t.getDate()!=dd){$('asto').innerHTML='<div class="sub" style="color:var(--red)">วันเกิดไม่ถูกต้อง</div>';return}
   BD=y+'-'+String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0');try{localStorage.setItem('bd',BD)}catch(e){}astRender()}
 // หัวข้อกดหุบ/ขยายการ์ดได้
-const astTog=()=>{const h=$('astb').hidden=!$('astb').hidden;$('astx').textContent=h?'▸':'▾';$('asth').setAttribute('aria-expanded',!h)};
-$('asth').onclick=astTog;$('asth').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();astTog()}};
 // รูปแบบ: เลขท้าย 2 ตัว 3 ชุด · เลขท้าย 3 ตัว 3 ชุด (เก็บเป็น N3 ได้) · เลข 6 หลัก 1 ชุด
 // เลขแนะนำแสดงเป็นกล่องเหมือนการ์ดสถิติ: เลข + ออกกี่ครั้ง + % ของงวด (2/3 ตัว = เลขที่ออกจริงในงวดทั้งหมด · 6 หลัก = ถูกรางวัลกี่งวด) · แตะเลข 3/6 หลักเพื่อเก็บ
 const occ=n=>{let c=0;if(n.length==2)c=all.filter(d=>d.last2==n).length;else if(n.length==3)all.forEach(d=>{c+=[...d.front3,...d.back3].filter(k=>k==n).length});else c=all.filter(d=>ckPay(n,d)>0).length;return[c,all.length||1]};
@@ -821,7 +819,7 @@ let SUMOPEN=false;document.addEventListener('toggle',e=>{if(e.target.classList&&
 const FP={};
 function featApply(){$('astc').hidden=!S.astro;$('hfq').hidden=!S.rep;$('zyc').style.display=$('zy').closest('label').style.display=S.nak?'':'none';if(!S.nak&&$('zy').value){$('zy').value='';try{render()}catch(e){}}try{astRender()}catch(e){}try{reco()}catch(e){}
   // ฟังก์ชันเสริม: ติ๊กเปิดครั้งแรก (หรือโหลดหน้า) ให้การ์ดหุบไว้ก่อน · ไม่ติ๊ก = ซ่อน
-  if(S.astro&&!FP.astro){$('astb').hidden=true;$('astx').textContent='▸';$('asth').setAttribute('aria-expanded','false')}
+  if(S.astro&&!FP.astro)$('astc').classList.add('cc')
   if(S.pat&&!FP.pat)$('pat').closest('.side').classList.add('cl');
   if(S.wk&&!FP.wk)$('days').closest('.side').classList.add('cl');
   if(S.sum&&!FP.sum)SUMOPEN=false;
@@ -1063,7 +1061,7 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
 // การ์ดทั่วไปหุบ/กางได้ด้วยการกดหัวข้อ (การ์ดที่มีระบบหุบของตัวเองอยู่แล้วไม่ยุ่ง: งวดนี้ซื้อหรือยัง?, ตั้งค่า, การ์ดข้างในสถิติ)
 (()=>{const cs=[...document.querySelectorAll('.card')].filter(c=>c.id!='rec'&&!c.classList.contains('side')&&!c.closest('#t4')&&!c.closest('#rep,#fbp,#drawer,#intro')&&c.querySelector('h2'));
 for(const c of cs){const h=c.querySelector('h2');let head=h;while(head.parentElement!=c)head=head.parentElement;if(head==c)continue;
- head.classList.add('cch');h.dataset.cc='1';h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','true');const v=document.createElement('span');v.className='cchev';v.textContent='▾';v.setAttribute('aria-hidden','true');head.appendChild(v)}
+ head.classList.add('cch');h.dataset.cc='1';h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded',!c.classList.contains('cc'));const v=document.createElement('span');v.className='cchev';v.textContent='▾';v.setAttribute('aria-hidden','true');head.appendChild(v)}
 const tog=h=>{const c=h.closest('.card');c.classList.toggle('cc');h.setAttribute('aria-expanded',!c.classList.contains('cc'))};
 document.addEventListener('click',e=>{const cv=e.target.closest('.cchev');const h=cv?cv.parentElement.querySelector('h2')||cv.parentElement:e.target.closest('.card .cch h2, .card>h2.cch');if(h&&h.dataset.cc&&!e.target.closest('button,input,select,label,a'))tog(h)});
 document.addEventListener('keydown',e=>{const h=e.target;if(h.tagName=='H2'&&h.dataset.cc&&(e.key=='Enter'||e.key==' ')){e.preventDefault();tog(h)}});
