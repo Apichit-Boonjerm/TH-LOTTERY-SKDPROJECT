@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.5.202612202154</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.6.202612202239</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -699,12 +699,13 @@ const hSave=()=>{try{localStorage.setItem('hist',JSON.stringify(HL))}catch(e){}}
 let BD='';try{BD=localStorage.getItem('bd')||''}catch(e){}
 const ZOD=[[1,20,'กุมภ์'],[2,19,'มีน'],[3,21,'เมษ'],[4,20,'พฤษภ'],[5,21,'เมถุน'],[6,21,'กรกฎ'],[7,23,'สิงห์'],[8,23,'กันย์'],[9,23,'ตุลย์'],[10,23,'พิจิก'],[11,22,'ธนู'],[12,22,'มังกร']];
 const bdFmt=i=>/^\d{4}-\d{2}-\d{2}$/.test(i)?i.slice(8)+'/'+i.slice(5,7)+'/'+(+i.slice(0,4)+543):'';
+const NAK=['ชวด','ฉลู','ขาล','เถาะ','มะโรง','มะเส็ง','มะเมีย','มะแม','วอก','ระกา','จอ','กุน'],nak=y=>NAK[(((+y-4)%12)+12)%12]; // ปีนักษัตรเปลี่ยนวันที่ 1 ม.ค. (ใช้ปี ค.ศ.)
 function astRender(){const o=$('asto');bdBoxes();if(!/^\d{4}-\d{2}-\d{2}$/.test(BD)||!nd)return o.innerHTML='<div class="sub">ใส่วันเกิดเพื่อดูราศี เลขชีวิต และเลขประจำงวด</div>';
   const [y,m,d]=BD.split('-').map(Number);let z='มังกร';ZOD.forEach(([zm,zd,n])=>{if(m>zm||m==zm&&d>=zd)z=n});
   let lp=[...BD.replace(/\D/g,'')].reduce((a,c)=>a+ +c,0);while(lp>9)lp=[...String(lp)].reduce((a,c)=>a+ +c,0);
   let h=2166136261;for(const c of BD+nd.date)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
   const dg=[];for(let i=0;i<6;i++){h=(Math.imul(h,1664525)+1013904223)>>>0;dg.push((h>>>16)%10)}dg[5]=lp;const n=dg.join('');
-  o.innerHTML=`<div class="sub">ราศี${z} · เกิดวัน${DAYS[new Date(BD+'T00:00').getDay()][1]} · เลขชีวิต ${lp}</div><div class="pk">${n}</div><div class="sub">เลขประจำงวด ${th(nd.date)} ของคุณ (ผสมวันเกิดกับวันที่งวด ใช้เลขชีวิตเป็นหลักท้าย)</div><div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`}
+  o.innerHTML=`<div class="sub">ราศี${z} · ปี${nak(y)} · เกิดวัน${DAYS[new Date(BD+'T00:00').getDay()][1]} · เลขชีวิต ${lp}</div><div class="pk">${n}</div><div class="sub">เลขประจำงวด ${th(nd.date)} ของคุณ (ผสมวันเกิดกับวันที่งวด ใช้เลขชีวิตเป็นหลักท้าย)</div><div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`}
 // พิมพ์เลขล้วน ใส่ / ให้เอง · ปี > 2400 ถือเป็น พ.ศ.
 // วันเกิด 8 ช่อง (วววดดปปปป) · ปี > 2400 ถือเป็น พ.ศ.
 $('bdb').innerHTML=Array.from({length:8},(_,i)=>`<input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="วันเกิดหลักที่ ${i+1}">`).join('');
