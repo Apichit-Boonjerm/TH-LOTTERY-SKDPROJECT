@@ -1,4 +1,4 @@
-# สถิติสลากกินแบ่งรัฐบาล
+# THE Lottery Statistics (TH)
 
 เว็บไฟล์เดียว (`index.html`) ไม่มี build ไม่มี dependency · ข้อมูลผลรางวัลดึงจาก `lotto-thai-feed` · ข้อมูลผู้ใช้เก็บในเบราว์เซอร์เท่านั้น
 
