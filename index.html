@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.6.202612202239</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.7.202612202241</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -527,7 +527,7 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
     if(q==0||(tp(a2,pf).length>=3&&tp(b2,pf).length>=3))break}
   const dropped=C.slice(q).map(c=>c[0]),[a1,b1]=cnt(all);
   const lbl=(q?C.slice(0,q).map(c=>c[0]).join(' · '):'ทุกงวด')+(dropped.length?' <b>(ตัดออก: '+dropped.join(', ')+')</b>':'');
-  $('rout').innerHTML='<div class="rcol"><div><div class="rg">ออกบ่อยที่สุด · ทั้งหมด '+all.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a1),all.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b1),all.length)+'</div></div><div><div class="rg">เข้าเงื่อนไข · '+lbl+' · '+R.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a2,pf),R.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b2,pf),R.length)+'</div></div></div><div class="rw">เป็นแค่เลขที่ออกบ่อยในอดีต ไม่ใช่การทำนาย โอกาสถูกของทุกเลขเท่ากัน (2 ตัวท้ายราว 1 ใน 100) หวยเป็นการเสี่ยงโชค ซื้อแล้วอาจไม่ได้อะไรเลย ซื้อเท่าที่เสียได้ และไม่ซื้อก็เป็นทางเลือกที่ดี</div>';}
+  $('rout').innerHTML='<div class="rcol"><div><div class="rg">ออกบ่อยที่สุด · ทั้งหมด '+all.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a1),all.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b1),all.length)+'</div></div><div><div class="rg">เข้าเงื่อนไข · '+lbl+' · '+R.length+' งวด <small>('+(q?'กรองสถิติ':'ยังไม่ได้กรองสถิติ')+')</small></div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a2,pf),R.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b2,pf),R.length)+'</div></div></div><div class="rw">เป็นแค่เลขที่ออกบ่อยในอดีต ไม่ใช่การทำนาย โอกาสถูกของทุกเลขเท่ากัน (2 ตัวท้ายราว 1 ใน 100) หวยเป็นการเสี่ยงโชค ซื้อแล้วอาจไม่ได้อะไรเลย ซื้อเท่าที่เสียได้ และไม่ซื้อก็เป็นทางเลือกที่ดี</div>';}
 setInterval(reco,30000);
 document.querySelector('.rbt').onclick=e=>{const b=e.target.closest('button');if(!b)return;buy=buy==b.dataset.b?null:b.dataset.b;reco()};
 const th=d=>new Date(d+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
