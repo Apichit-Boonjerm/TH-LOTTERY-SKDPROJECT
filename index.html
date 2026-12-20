@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210050</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210052</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -257,7 +257,7 @@ footer{padding-bottom:8rem}
   <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div class="rsec" id="aic"><h3>AI เลือกจากสถิติย้อนหลัง</h3><div class="sub">คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม</div><div id="rout"></div></div>
   <div class="rsec" id="xa1"><h3>สถิติจากการกรองของคุณ</h3><div class="sub">เลขที่ออกบ่อยสุด 3 อันดับ จากงวดที่ตรงกับตัวกรองที่ตั้งไว้ · เจอไม่ครบแสดงเท่าที่เจอ · แล้วลองตัดตัวกรองออกทีละข้อ · ไม่ใช่การทำนาย</div><div id="xa1o"></div></div>
   <div class="rsec" id="yst"><h3>สถิติภายในปี</h3><div class="sub">อิงปีของงวดล่าสุด · ต้นปีที่ยังมีงวดไม่ถึง 3 งวด ใช้ปีก่อนหน้าแทน · ไม่ใช่การทำนาย</div><div id="ysto"></div></div>
-  <div class="rsec" id="rfq"><h3>เลขที่ซื้อซ้ำบ่อย</h3><div class="sub">เลขที่คุณซื้อซ้ำมากที่สุดจากประวัติ · เป็นสถิติการซื้อของคุณเอง ไม่ใช่การรับประกันว่าจะถูก</div><div id="rfqo"></div></div>
+  <div class="rsec" id="rfq"><h3>เลขที่ซื้อซ้ำบ่อย</h3><div class="sub">เลขที่คุณซื้อซ้ำมากที่สุดจากประวัติ · เป็นสถิติการซื้อของคุณเอง ไม่ใช่การทำนาย</div><div id="rfqo"></div></div>
   <div class="rsec" id="rndc"><h3 style="display:flex;justify-content:space-between;align-items:center">AI สุ่มเลข <button class="sbtn" id="rndb">สุ่มใหม่</button></h3><div class="sub">สุ่มจริงในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย</div><div id="rndo"></div></div>
   </div>
   <div class="card" id="chk"><h2>ตรวจรางวัล</h2><div class="sub" id="cksub">ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ</div><div class="tablist ckm"><button data-m="6" class="on">สลาก 6 หลัก</button><button data-m="3">N3 · 3 หลัก</button></div><div class="ckrow"><div id="ckb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><button id="ckadd" aria-label="เพิ่มเลขนี้เป็นแท็บ" title="เก็บเลขนี้ (Enter)">+</button></div><div class="ck"><select id="ckd" aria-label="งวด"></select></div><div id="ckocr" class="ckocr"><button id="ckcam" type="button" class="sbtn">📷 สแกนจากรูป</button> <button id="cklive" type="button" class="sbtn">🎥 สแกนสด (หลายใบ)</button><input id="ckimg" type="file" accept="image/*" multiple hidden><div id="ckocs" class="sub" aria-live="polite"></div></div></div>
@@ -821,7 +821,7 @@ const sxTog=()=>{const o=$('sxb').hidden;$('sxb').hidden=!o;$('sxh').setAttribut
 $('ssm').onchange=()=>{S.sum=$('ssm').checked;sSave();featApply()};
 $('sast').onchange=()=>{S.astro=$('sast').checked;sSave();featApply()};
 $('spat').onchange=$('swk').onchange=()=>{S.pat=$('spat').checked;S.wk=$('swk').checked;sSave();featApply()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc')){hAdd(nd.date,b.dataset.add);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓';return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc,#rfq')){hAdd(nd.date,b.dataset.add);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓';return}
   if(e.target.id=='rndb'){aiR=rndSet();aiRender()}});
 // เทียบกับไฟล์ของคนอื่น: อ่านอย่างเดียว เก็บในหน่วยความจำ ไม่แตะ HL/ckL/localStorage
 let CMP=[];const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -844,7 +844,7 @@ const fq6=e=>e.t.map(n=>[n,1]),fq3=e=>e.n.map(n=>[n,nqOf(e,n)]);
 const fqE3=e=>e.t.map(n=>[n.slice(-3),1]),fqE2=e=>e.t.map(n=>[n.slice(-2),1]); // เลขท้าย 3/2 ตัวของสลาก 6 หลักที่ซื้อ
 const fqAll=N=>fqB('สลาก 6 หลัก',fqF(fq6,N))+fqB('ท้าย 3 ตัว (จากสลาก 6 หลัก)',fqF(fqE3,N))+fqB('ท้าย 2 ตัว (จากสลาก 6 หลัก)',fqF(fqE2,N))+fqB('N3',fqF(fq3,N));
 const hfq=()=>{$('hfqo').innerHTML=fqAll(5)};
-const rfq=()=>{const c=(t,g)=>{const L=fqF(g,3);return'<div class="rg">'+t+'</div><div class="rbt2">'+(L.length?L.map(([n,o])=>'<span class="sbtn">'+n+' · '+o.c+' ครั้ง</span>').join(''):'<small>ยังไม่มีข้อมูล</small>')+'</div>'};$('rfqo').innerHTML=c('2 ตัวท้าย',fqE2)+c('3 ตัวท้าย',fqE3)};
+const rfq=()=>{const t2=fqF(fqE2,3),t3=fqF(fqE3,3),t6=fqF(fq6,1);$('rfqo').innerHTML=t6.length?pickHtml({d2:t2.map(x=>x[0]),d3:t3.map(x=>x[0]),n6:t6[0][0],why:'ซื้อซ้ำบ่อยสุดจากประวัติของคุณ: 6 หลัก '+t6[0][0]+' ('+t6[0][1].c+' ครั้ง)'+(t2[0]?' · 2 ตัวท้าย '+t2[0][0]+' ('+t2[0][1].c+' ครั้ง)':'')+(t3[0]?' · 3 ตัวท้าย '+t3[0][0]+' ('+t3[0][1].c+' ครั้ง)':'')}):'<div class="sub">ยังไม่มีประวัติการซื้อ</div>'};
 function hRender(){hfq();cmpRender();sUi();const by={};all.forEach(d=>by[d.date]=d);
   const rows=HL.map((e,i)=>({e,i,d:by[e.k],win:by[e.k]?e.t.reduce((s,n)=>s+ckPay(n,by[e.k]),0):0})),st=rows.filter(x=>x.d),
     paid=st.reduce((s,x)=>s+x.e.p,0),won=st.reduce((s,x)=>s+x.win,0),net=won-paid,wt=st.reduce((s,x)=>s+x.e.t.filter(n=>ckWin(n,x.d)).length,0),nt=st.reduce((s,x)=>s+x.e.t.length,0),
