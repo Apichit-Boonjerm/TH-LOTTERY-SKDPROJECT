@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.4.202612202324</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612202331</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -256,6 +256,7 @@ footer{padding-bottom:8rem}
   <div class="note" id="bkn" hidden><span id="bkt"></span> <button id="bkgo" class="sbtn" type="button">สำรองเลย</button> <button id="bkx" class="sbtn" type="button">ไว้ก่อน</button></div>
   <div class="card" id="rec"><h2>งวดนี้ซื้อหรือยัง?</h2><div class="sub" id="rnext"></div><div class="rbt"><button data-b="1">ซื้อแล้ว</button><button data-b="0">ยังไม่ได้ซื้อ</button></div><div class="rsec" id="aic"><h3>AI เลือกจากสถิติย้อนหลัง</h3><div class="sub">คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม</div><div id="rout"></div></div>
   <div class="rsec" id="xa1"><h3>สถิติจากการกรองของคุณ</h3><div class="sub">เลขที่ออกบ่อยสุด 3 อันดับ จากงวดที่ตรงกับตัวกรองที่ตั้งไว้ · เจอไม่ครบแสดงเท่าที่เจอ · แล้วลองตัดตัวกรองออกทีละข้อ · ไม่ใช่การทำนาย</div><div id="xa1o"></div></div>
+  <div class="rsec" id="yst"><h3>สถิติภายในปี</h3><div class="sub">อิงปีของงวดล่าสุด · ต้นปีที่ยังมีงวดไม่ถึง 3 งวด ใช้ปีก่อนหน้าแทน · ไม่ใช่การทำนาย</div><div id="ysto"></div></div>
   <div class="rsec" id="rndc"><h3 style="display:flex;justify-content:space-between;align-items:center">AI สุ่มเลข <button class="sbtn" id="rndb">สุ่มใหม่</button></h3><div class="sub">สุ่มจริงในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย</div><div id="rndo"></div></div>
   </div>
   <div class="card" id="chk"><h2>ตรวจรางวัล</h2><div class="sub" id="cksub">ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ</div><div class="tablist ckm"><button data-m="6" class="on">สลาก 6 หลัก</button><button data-m="3">N3 · 3 หลัก</button></div><div class="ckrow"><div id="ckb" class="dgs"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 1"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 2"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 3"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 4"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 5"><input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="หลักที่ 6"></div><button id="ckadd" aria-label="เพิ่มเลขนี้เป็นแท็บ" title="เก็บเลขนี้ (Enter)">+</button></div><div class="ck"><select id="ckd" aria-label="งวด"></select></div><div id="ckocr" class="ckocr"><button id="ckcam" type="button" class="sbtn">📷 สแกนจากรูป</button> <button id="cklive" type="button" class="sbtn">🎥 สแกนสด (หลายใบ)</button><input id="ckimg" type="file" accept="image/*" multiple hidden><div id="ckocs" class="sub" aria-live="polite"></div></div></div>
@@ -492,7 +493,7 @@ const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+Stri
 // ตารางงวด: วันที่ 1 และ 16 ของเดือน (ย้อน 2 เดือน ถึงล่วงหน้า 3 เดือน) ปรับวันออกจริงได้ในแท็บตั้งค่า (S.shift)
 function sched(){const t=new Date(),L=[];for(let i=-2;i<=3;i++)for(const d of[1,16]){const k=iso(new Date(t.getFullYear(),t.getMonth()+i,d));L.push({k,a:(S.shift||{})[k]||k})}return L.sort((p,q)=>p.a<q.a?-1:p.a>q.a?1:0)}
 function nextDraw(i=0){const T=iso(new Date()),L=sched(),F=L.filter(x=>x.a>=T&&!(typeof all!='undefined'&&all.some(d=>d.date==x.a)));return{date:(F[i]||L[L.length-1]).a}}
-function reco(){reco0();$('aic').hidden=$('rndc').hidden=$('xa1').hidden=buy!='0'} // การ์ด AI โชว์เฉพาะตอนกด "ยังไม่ได้ซื้อ"
+function reco(){reco0();$('aic').hidden=$('rndc').hidden=$('xa1').hidden=$('yst').hidden=buy!='0'} // การ์ด AI โชว์เฉพาะตอนกด "ยังไม่ได้ซื้อ"
 function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate();
   // งวดล่าสุด (1 หรือ 16 ที่ผ่านมาแล้วหรือเป็นวันนี้) · ถ้าวันนี้เป็นวันออกรางวัลก็ใช้งวดของวันนี้
   const T=iso(t);let a=(sched().filter(x=>x.a<=T).pop()||sched()[0]).a;const a5=iso(new Date(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8)+5));if(all.some(d=>d.date>=a&&d.date<=a5))a=nextDraw().date;const nx=new Date(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8)),isToday=a==T;
@@ -539,6 +540,11 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
     const none=!nr(C);if(none)h+=`<div class="sub" style="color:var(--gold)">ยังไม่มีงวดที่ตรงตัวกรองครบทุกข้อ (เช่น ปีใหม่ที่ยังไม่มีผลออก) · ดูผลเมื่อตัดตัวกรองออกด้านล่าง</div>`;
     if((act||none)&&C.length>=1)h+=C.map((c,ix)=>{const Cs=C.filter((_,j)=>j!=ix);return `<details class="sumd"${none&&nr(Cs)?' open':''}><summary>ตัด “${c[0]}” ออก · ${nr(Cs)} งวด</summary>${blk(Cs)}</details>`}).join('');
     $('xa1o').innerHTML=h}
+  { // สถิติภายในปี: ปีของงวดล่าสุด · ต้นปีมีไม่ถึง 3 งวด → ใช้ปีก่อนหน้า
+    let Y=+all[0].date.slice(0,4),Ry=all.filter(d=>+d.date.slice(0,4)==Y),note='';
+    if(Ry.length<3){const P=Y-1,Rp=all.filter(d=>+d.date.slice(0,4)==P);if(Rp.length){note=`<div class="sub" style="color:var(--gold)">ปี ${Y+543} มีเพียง ${Ry.length} งวด จึงใช้ปี ${P+543} แทน</div>`;Y=P;Ry=Rp}}
+    const [ay,by]=cnt(Ry);
+    $('ysto').innerHTML=note+`<div class="rg"><b>ปี พ.ศ. ${Y+543}</b> · ${Ry.length} งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">${sp(tp(ay),Ry.length)}</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">${sp(tp(by),Ry.length)}</div>`}
 }
 setInterval(reco,30000);
 document.querySelector('.rbt').onclick=e=>{const b=e.target.closest('button');if(!b)return;buy=buy==b.dataset.b?null:b.dataset.b;reco()};
