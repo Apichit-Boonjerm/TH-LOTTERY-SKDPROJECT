@@ -93,7 +93,7 @@ select{font:inherit;border-radius:10px;border:1px solid var(--line);background:v
 .rr{display:grid;grid-template-columns:minmax(10rem,1.3fr) auto 1fr;gap:.6rem 1.2rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line)}
 .rd{font-weight:500;font-size:.9rem}.rd small{display:block;color:var(--mute);font-size:.72rem}
 .r1{font-size:1.5rem;font-weight:700;letter-spacing:.15rem;color:var(--red);font-variant-numeric:tabular-nums}
-.rc{display:flex;flex-wrap:wrap;gap:.4rem}
+.rc{display:flex;flex-wrap:wrap;gap:.4rem}.rc.rx{flex-basis:100%;justify-content:center}
 .rc span{background:var(--line);border-radius:8px;padding:.15rem .6rem;font-size:.8rem;color:var(--mute)}.rc b{color:var(--navy);margin-left:.2rem;font-variant-numeric:tabular-nums}
 .heat div,#h3 div{position:relative;cursor:pointer;transition:transform .1s}.heat div:hover,#h3 div:hover{transform:scale(1.08);z-index:3}
 .heat div.sel,#h3 div.sel{outline:3px solid var(--red);outline-offset:1px;position:relative;z-index:1}
@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210023</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210035</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -631,7 +631,7 @@ function drawRes(){
   const s=shown.slice(rpage*P,rpage*P+P);
   $('rinfo').textContent=shown.length?`งวดที่ ${rpage*P+1}–${rpage*P+s.length} จาก ${shown.length} (ใหม่ → เก่า)`:'ไม่มีงวดในช่วงที่เลือก';
   $('rpg').innerHTML=pgHtml(rpage,max+1,'data-rs="1"');$('rpg').hidden=max<1;
-  $('rlist').innerHTML=s.map(d=>`<div class="rr"><div class="rd">${thLong(d.date)}</div><div class="r1">${d.first}</div><div class="rc"><span>หน้า 3<b>${d.front3.join(' ')}</b></span><span class="lt">ท้าย 3<b>${d.back3.join(' ')}</b></span><span class="lt">ท้าย 2<b>${d.last2}</b> · ${eo(d.last2)}</span><span>${luTxt(d)}</span></div></div>`).join('')}
+  $('rlist').innerHTML=s.map(d=>`<div class="rr"><div class="rd">${thLong(d.date)}</div><div class="r1">${d.first}</div><div class="rc"><span>หน้า 3<b>${d.front3.join(' ')}</b></span><span class="lt">ท้าย 3<b>${d.back3.join(' ')}</b></span><span class="lt">ท้าย 2<b>${d.last2}</b></span>${act?`<div class="rc rx"><span>${eo(d.last2)}</span><span>${luTxt(d)}</span></div>`:''}</div></div>`).join('')}
 $('rpg').onclick=e=>{const b=e.target.closest('[data-rs]');if(!b||b.disabled)return;rpage='go' in b.dataset?+b.dataset.go:rpage+ +b.dataset.d;drawRes()};
 const hitsOf=(k,ty,d)=>{if(ty=='2')return d.last2==k?['ท้าย 2 ตัว']:[];const m=$('m3').value,o=[];
   if((m=='all'||m=='front3')&&d.front3.includes(k))o.push('หน้า 3 ตัว');
