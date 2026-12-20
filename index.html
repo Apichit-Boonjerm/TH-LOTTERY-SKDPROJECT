@@ -946,7 +946,7 @@ function autoCheck(){if(!all.length||!HL.length)return false;const done=repGet()
   return true}
 // ===== Feedback → Google Sheet (Apps Script) =====
 // ตั้งลิงก์ Web App ของ Apps Script ที่ FB_DEFAULT (ดู README) · ทดสอบ/ตั้งชั่วคราวได้ด้วย localStorage.fbUrl
-const FB_DEFAULT='https://script.google.com/macros/s/AKfycbx7Gs8p9IyAodFzO9QKcLyd0iokBjbFgj2hzbggtxP5o0ODPcpaSEgXUbLEoXRljtiw/exec';
+const FB_DEFAULT='https://script.google.com/macros/s/AKfycbzYSVPuIXd9DYZuwHgA4pZRJPBh3HTKWOijluBiSB_GXMPshGZzSw7rXENV_kRgxreZ/exec';
 const fbUrl=()=>{try{return localStorage.getItem('fbUrl')||FB_DEFAULT}catch(e){return FB_DEFAULT}};
 const FBR={},FBK=['all','ease','acc','ocr','speed'];let fbRec='';
 function fbUi(){const on=!!fbUrl();$('fbs').disabled=!on;if(!on&&!$('fbr').textContent)$('fbr').innerHTML='ยังไม่ได้เชื่อม Google Sheet (ผู้ดูแลต้องตั้งค่าลิงก์ก่อน)'}
