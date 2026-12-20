@@ -1,0 +1,67 @@
+/* UI V2 — ชั้นหน้าตาแยกจากตรรกะ (ดู docs/UI-V2-requirements.md)
+   โหลดเฉพาะเมื่อผู้ใช้เลือก "แบบใหม่" · ทุกกฎขึ้นต้นด้วย html[data-ui=v2] จึงไม่กระทบแบบเก่า
+   ห้ามใส่ตรรกะ/ข้อมูลที่นี่ · สีใช้ตัวแปรธีมเดิม (--gold --card --line ...) ธีมสว่าง/มืดจึงใช้ได้ทั้งหมด */
+
+html[data-ui=v2]{--r:22px;--r2:14px;--soft:color-mix(in srgb,var(--line) 55%,transparent);--tabh:4.2rem}
+html[data-ui=v2] body{font-size:1rem;line-height:1.55}
+
+/* ---------- หัวเว็บ: แถบบางแทนฮีโร่ใหญ่ ---------- */
+html[data-ui=v2] header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .9rem;text-align:left;padding:.85rem max(1rem,calc((100vw - 1100px)/2));background:var(--bg);border-bottom:1px solid var(--soft)}
+html[data-ui=v2] header h1{font-size:1.2rem;font-weight:700;letter-spacing:.01em;color:var(--navy)}
+html[data-ui=v2] header .pw,html[data-ui=v2] header .ver{margin:0;font-size:.7rem;opacity:.6;color:var(--mute)}
+html[data-ui=v2] header .pw b{color:var(--gold)}
+
+/* ---------- เนื้อหา: ไม่ซ้อนทับหัว ---------- */
+html[data-ui=v2] main{margin:0 auto 2rem!important;width:auto!important;max-width:1100px!important;padding:1rem 1rem 1rem}
+
+/* ---------- แท็บ: เส้นใต้บนจอใหญ่ ---------- */
+html[data-ui=v2] .toptabs{gap:.15rem;margin:0 0 1.1rem;padding:.2rem 0 0;border-bottom:1px solid var(--soft);background:var(--bg);overflow-x:auto;scrollbar-width:none}
+html[data-ui=v2] .toptabs::-webkit-scrollbar{display:none}
+html[data-ui=v2] .toptabs.stuck{background:var(--bg);box-shadow:none}
+html[data-ui=v2] .toptabs button{flex:1 0 auto;max-width:none;padding:.85rem .9rem .75rem;border:0;border-bottom:3px solid transparent;border-radius:12px 12px 0 0;background:transparent;color:var(--mute);backdrop-filter:none;font-weight:600;font-size:.95rem}
+html[data-ui=v2] .toptabs button:hover{background:rgba(var(--gr),.08);color:var(--navy)}
+html[data-ui=v2] .toptabs button.on{background:transparent;color:var(--gold);border-bottom-color:var(--gold)}
+
+/* ---------- การ์ด ---------- */
+html[data-ui=v2] .card{border:1px solid var(--soft);border-radius:var(--r);padding:1.25rem 1.35rem;box-shadow:0 10px 30px -14px var(--sh,#0008)}
+html[data-ui=v2] .card>h2,html[data-ui=v2] .card h2:first-child{font-size:1.12rem;font-weight:700;letter-spacing:0}
+html[data-ui=v2] .side{border-radius:var(--r)}
+html[data-ui=v2] .side h2{font-size:1rem}
+html[data-ui=v2] .sub{color:var(--mute);font-size:.85rem}
+html[data-ui=v2] .note{border-left:0;border-radius:var(--r2);background:rgba(var(--gr),.08);color:var(--navy)}
+
+/* ---------- ปุ่ม / ช่องกรอก ---------- */
+html[data-ui=v2] .sbtn,html[data-ui=v2] .tablist button,html[data-ui=v2] .ptabs button{border-radius:999px;min-height:44px;font-weight:600}
+html[data-ui=v2] .tablist{border-radius:999px;background:var(--bg);padding:.2rem;border:1px solid var(--soft)}
+html[data-ui=v2] .tablist button{border:0}
+html[data-ui=v2] select,html[data-ui=v2] input:not([type=checkbox]):not([type=radio]):not(.dg){border-radius:var(--r2);min-height:44px;border-color:var(--soft)}
+html[data-ui=v2] .dg{border-radius:16px;border-width:1.5px;border-color:var(--soft);background:var(--bg)}
+html[data-ui=v2] .dg:focus{border-color:var(--gold);outline:0;box-shadow:0 0 0 3px rgba(var(--gr),.25)}
+html[data-ui=v2] #dom button,html[data-ui=v2] #mons button,html[data-ui=v2] #zys button,html[data-ui=v2] #par button,html[data-ui=v2] #pat button{border-color:var(--soft);background:var(--bg)}
+html[data-ui=v2] #dom button.on,html[data-ui=v2] #mons button.on,html[data-ui=v2] #zys button.on,html[data-ui=v2] #par button.on,html[data-ui=v2] #pat button.on{background:var(--gold);border-color:var(--gold)}
+
+/* ---------- แถวตั้งค่า / รายการ ---------- */
+html[data-ui=v2] .srow{border-top-color:var(--soft);padding:1rem 0}
+html[data-ui=v2] .ckp,html[data-ui=v2] .il li{border-color:var(--soft);border-radius:var(--r2)}
+html[data-ui=v2] .rn span,html[data-ui=v2] .addt{border-radius:var(--r2)}
+
+/* ---------- มือถือ: แท็บเป็นแถบล่าง (เอื้อมนิ้วโป้งถึง) ---------- */
+@media(max-width:700px){
+  html[data-ui=v2] header{padding:.7rem 1rem}
+  html[data-ui=v2] main{padding:.8rem .8rem calc(var(--tabh) + 1.2rem + env(safe-area-inset-bottom))}
+  html[data-ui=v2] .toptabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;margin:0;padding:.35rem .3rem calc(.35rem + env(safe-area-inset-bottom));background:var(--card);border:0;border-top:1px solid var(--soft);border-radius:0;flex-wrap:nowrap;gap:.1rem;box-shadow:0 -8px 24px -12px #0009}
+  html[data-ui=v2] .toptabs.stuck{background:var(--card)}
+  html[data-ui=v2] #burger{display:none!important}
+  html[data-ui=v2] .toptabs button[data-tt]{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;flex:1 1 0;min-width:0;min-height:0;padding:.4rem .1rem;font-size:.62rem;white-space:nowrap;text-align:center;border:0;border-radius:14px;line-height:1.2}
+  html[data-ui=v2] .toptabs button[data-tt]::before{font-size:1.3rem;line-height:1}
+  html[data-ui=v2] .toptabs button.on{background:rgba(var(--gr),.14);border:0}
+  html[data-ui=v2] .toptabs button[data-tt=t0]::before{content:'🏠'}
+  html[data-ui=v2] .toptabs button[data-tt=t6]::before{content:'✅'}
+  html[data-ui=v2] .toptabs button[data-tt=t1]::before{content:'📊'}
+  html[data-ui=v2] .toptabs button[data-tt=t3]::before{content:'🔎'}
+  html[data-ui=v2] .toptabs button[data-tt=t2]::before{content:'🏆'}
+  html[data-ui=v2] .toptabs button[data-tt=t5]::before{content:'🕘'}
+  html[data-ui=v2] .toptabs button[data-tt=t4]::before{content:'⚙️'}
+  html[data-ui=v2] #fabs{bottom:calc(var(--tabh) + .8rem + env(safe-area-inset-bottom))}
+  html[data-ui=v2] .card{padding:1.05rem 1.1rem;border-radius:20px}
+}

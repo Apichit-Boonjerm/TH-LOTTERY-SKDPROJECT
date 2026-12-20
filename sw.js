@@ -8,7 +8,7 @@ self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url),ocr=u.origin===location.origin&&u.pathname.includes('/ocr/'),
-    data=u.pathname.endsWith('/all.json'),page=r.mode==='navigate'||(u.origin===location.origin&&(u.pathname.endsWith('/')||u.pathname.endsWith('.html')));
+    data=u.pathname.endsWith('/all.json'),page=r.mode==='navigate'||(u.origin===location.origin&&(u.pathname.endsWith('/')||u.pathname.endsWith('.html')||u.pathname.endsWith('.css')));
   if(!(ocr||data||page))return;
   e.respondWith((async()=>{
     const c=await caches.open(C);
