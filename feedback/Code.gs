@@ -3,6 +3,7 @@
  * วิธีติดตั้งดูใน README.md หัวข้อ "ระบบ Feedback (Google Sheet)"
  */
 const SHEET_NAME = 'Feedback';
+const SHEET_ID = ''; // ใส่ ID ของ Google Sheet (ข้อความยาวใน URL ระหว่าง /d/ กับ /edit) ถ้าสคริปต์ไม่ได้สร้างจากเมนู ส่วนขยาย ของชีตนั้น (เว้นว่าง = ใช้ชีตที่สคริปต์ผูกอยู่)
 const NOTIFY_EMAIL = ''; // ใส่อีเมลถ้าอยากให้แจ้งเตือนเมื่อมีความเห็นใหม่ (เว้นว่าง = ไม่ส่ง)
 
 function doPost(e) {
@@ -16,7 +17,8 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(8000);
     try {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+      if (!ss) throw new Error('สคริปต์ไม่ได้ผูกกับ Google Sheet ใส่ SHEET_ID ที่ต้นไฟล์');
       const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
       if (sh.getLastRow() === 0) {
         sh.appendRow(['เวลา', 'ประเภท', 'คะแนนรวม', 'ใช้งานง่าย', 'ข้อมูลถูกต้อง', 'สแกน OCR', 'ความเร็ว', 'ฟังก์ชันที่ใช้บ่อย', 'แนะนำต่อ', 'ข้อความ', 'ติดต่อ', 'เวอร์ชันเว็บ', 'หน้าจอ', 'เบราว์เซอร์', 'แท็บ']);
@@ -34,11 +36,17 @@ function doPost(e) {
     }
     return out_('ok');
   } catch (err) {
-    return out_('error');
+    return out_('error: ' + err.message);
   }
 }
 
 function doGet() { return out_('feedback endpoint ready'); }
+
+// เรียกใช้ฟังก์ชันนี้จากตัวแก้ไข Apps Script (ปุ่ม เรียกใช้) เพื่อทดสอบเขียนชีตและขออนุญาตสิทธิ์ครั้งแรก
+function testWrite() {
+  const r = doPost({ postData: { contents: JSON.stringify({ type: 'ทดสอบระบบ', msg: '[ทดสอบ] ลบแถวนี้ได้', ver: 'test' }) } });
+  Logger.log(r.getContent());
+}
 
 // กันสูตรใน Sheet (formula injection): ข้อความที่ขึ้นต้นด้วย = + - @ ใส่ ' นำหน้า
 function clean_(v, max) {
