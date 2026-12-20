@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.0.202612202309</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.1.202612202312</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -306,7 +306,6 @@ footer{padding-bottom:8rem}
   </div>
   <div class="card" id="conn"><h2>การเชื่อมต่อ</h2>
     <div class="srow"><div><b>ข้อมูลผลรางวัล</b><small id="sfeed">กำลังโหลด…</small></div></div>
-    <div class="srow"><div><b>คีย์ AI (Anthropic)</b><small>ใช้กับการ์ด "AI ภายนอก" ใส่คีย์ของคุณเอง เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง · อย่าใช้บนเครื่องที่คนอื่นใช้ร่วม และควรตั้งวงเงินที่ฝั่งผู้ให้บริการ</small></div><span><input id="sak" type="password" autocomplete="off" placeholder="sk-ant-…" style="width:11rem"></span></div>
   </div>
   <div class="card" id="sxc"><h2 id="sxh" role="button" tabindex="0" aria-expanded="false" style="cursor:pointer;display:flex;justify-content:space-between">ศาสตร์ &amp; สูตรเสริม <span id="sxx">▸</span></h2><div id="sxb" hidden><div class="srow"><div><b>ศาสตร์ &amp; สูตรเสริม</b><small>ปิดไว้ตอนเริ่มต้น เลื่อนสวิตช์เพื่อเปิด/ปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย</small></div><span class="swl"><label class="sw"><span>ดวงดาว &amp; เลขศาสตร์ <small>(แท็บการวิเคราะห์)</small></span><input type="checkbox" id="sast" role="switch"><i></i></label><label class="sw"><span>คู่ / คี่ <small>(แท็บสถิติ)</small></span><input type="checkbox" id="spat" role="switch"><i></i></label><label class="sw"><span>วันที่สลากออก <small>(แท็บสถิติ)</small></span><input type="checkbox" id="swk" role="switch"><i></i></label><label class="sw"><span>ผลรวมเลข <small>(แท็บการวิเคราะห์)</small></span><input type="checkbox" id="ssm" role="switch"><i></i></label></span></div></div></div>
   <div class="card" id="ntc"><h2>แจ้งเตือน &amp; อัปเดตผล</h2>
@@ -664,9 +663,8 @@ function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1
 $('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
 $('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
 $('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
-function sUi(){uRender();$('sbk').textContent=BK0+' · '+bkTxt();stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('ssm').checked=!!S.sum;$('sup').checked=S.up!==false;$('sut').value=S.ut||'16:30';$('srm').checked=S.rm!==false;$('srt').value=S.rt||'14:00';$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('sak').value=AK;$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
+function sUi(){uRender();$('sbk').textContent=BK0+' · '+bkTxt();stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('ssm').checked=!!S.sum;$('sup').checked=S.up!==false;$('sut').value=S.ut||'16:30';$('srm').checked=S.rm!==false;$('srt').value=S.rt||'14:00';$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
 $('sth').onchange=()=>setTheme($('sth').value);
-$('sak').onchange=()=>{AK=$('sak').value.trim();try{localStorage.setItem('aik',AK)}catch(e){}};
 $('snm').oninput=()=>{S.name=$('snm').value.trim().slice(0,30);sSave()};
 $('snp').oninput=()=>{S.n3p=Math.max(0,+$('snp').value||0);sSave();ckTabs();hRender()};
 $('ssp').oninput=()=>{S.price=Math.max(0,+$('ssp').value||0);sSave();ckTabs()};
@@ -728,26 +726,8 @@ function bdCb(){const d=bdNum();if(d.length<8)return;let y=+d.slice(4);if(y>2400
 // หัวข้อกดหุบ/ขยายการ์ดได้
 const astTog=()=>{const h=$('astb').hidden=!$('astb').hidden;$('astx').textContent=h?'▸':'▾';$('asth').setAttribute('aria-expanded',!h)};
 $('asth').onclick=astTog;$('asth').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();astTog()}};
-// AI ภายนอก (Anthropic Messages API): ใช้คีย์ของผู้ใช้เอง เก็บในเครื่อง ไม่อยู่ในไฟล์สำรอง · ส่งไปเฉพาะสถิติผลรางวัล ไม่ส่งข้อมูลส่วนตัว
-let AK='';try{AK=localStorage.getItem('aik')||''}catch(e){}
 // รูปแบบ: เลขท้าย 2 ตัว 3 ชุด · เลขท้าย 3 ตัว 3 ชุด (เก็บเป็น N3 ได้) · เลข 6 หลัก 1 ชุด
 const pickHtml=x=>`<div class="rcol pkc"><div><div class="rg">2 ตัวท้าย</div><div class="rbt2">${x.d2.map(n=>`<span class="sbtn">${n}</span>`).join('')}</div><div class="rg">3 ตัวท้าย (กดเก็บเป็น N3)</div><div class="rbt2">${x.d3.map(n=>`<button class="sbtn" data-add="${n}">${n}</button>`).join('')}</div></div><div><div class="rg">6 หลัก</div><div class="pk">${x.n6}</div><div class="rbt2"><button class="sbtn" data-add="${x.n6}">เก็บเลข 6 หลักนี้</button></div></div></div>${x.why?`<div class="sub">${esc(x.why)}</div>`:''}`;
-const AIM='claude-haiku-5-5',AIP={
-  stat:r=>'ผลรางวัลที่ 1 และเลขท้าย 2 ตัวของสลากกินแบ่งรัฐบาลไทยย้อนหลัง (ใหม่→เก่า):\n'+r+'\nช่วยเลือกเลขท้าย 2 ตัว 3 ชุด เลขท้าย 3 ตัว 3 ชุด และเลข 6 หลัก 1 ชุด โดยอ้างอิงรูปแบบจากสถิติข้างบน พร้อมเหตุผลสั้น ๆ 1-2 ประโยคภาษาไทย (เพื่อความบันเทิง ผลแต่ละงวดเป็นอิสระ) ตอบเป็น JSON อย่างเดียว: {"d2":["..","..",".."],"d3":["...","...","..."],"n6":"เลข 6 หลัก","why":"เหตุผล"}',
-  rand:()=>'สุ่มเลขท้าย 2 ตัว 3 ชุด เลขท้าย 3 ตัว 3 ชุด และเลข 6 หลัก 1 ชุดสำหรับซื้อสลากกินแบ่งรัฐบาลไทย แบบสุ่มสร้างสรรค์ ไม่ต้องอิงสถิติ พร้อมคำอวยพรสั้น ๆ 1 ประโยคภาษาไทย ตอบเป็น JSON อย่างเดียว: {"d2":["..","..",".."],"d3":["...","...","..."],"n6":"เลข 6 หลัก","why":"ข้อความ"}'};
-async function aiAsk(mode){
-  if(!AK)throw new Error('ยังไม่ได้ใส่คีย์ AI ที่ ตั้งค่า > การเชื่อมต่อ');
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':AK,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:AIM,max_tokens:400,messages:[{role:'user',content:AIP[mode](all.slice(0,60).map(d=>d.date+' '+d.first+' ท้าย2='+d.last2).join('\n'))}]})});
-  if(!r.ok)throw new Error('AI ตอบกลับผิดพลาด ('+r.status+')');
-  const j=await r.json(),m=(j.content||[]).map(c=>c.text||'').join('').match(/\{[\s\S]*\}/);
-  const o=m&&JSON.parse(m[0]);if(!o||!/^\d{6}$/.test(String(o.n6)))throw new Error('AI ตอบรูปแบบที่อ่านไม่ได้ ลองกดใหม่');
-  const pk=(a,l)=>(Array.isArray(a)?a:[]).map(String).filter(v=>new RegExp('^\\d{'+l+'}$').test(v)).slice(0,3);
-  const d2=pk(o.d2,2),d3=pk(o.d3,3);if(!d2.length||!d3.length)throw new Error('AI ตอบรูปแบบที่อ่านไม่ได้ ลองกดใหม่');
-  return{d2,d3,n6:String(o.n6),why:String(o.why||'').slice(0,200)}}
-async function aiClick(b){const o=$(b.dataset.o);b.disabled=true;b.textContent='กำลังถาม AI…';
-  try{const x=await aiAsk(b.dataset.ai);o.innerHTML=pickHtml(x)+`<div class="rbt2"><button class="sbtn" data-ai="${b.dataset.ai}" data-o="${b.dataset.o}">ถามใหม่</button></div>`}
-  catch(e){o.innerHTML=`<div class="sub" style="color:var(--red)">${esc(e.message||'เรียก AI ไม่สำเร็จ (ตรวจคีย์/เครือข่าย)')}</div><div class="rbt2"><button class="sbtn" data-ai="${b.dataset.ai}" data-o="${b.dataset.o}">ลองใหม่</button></div>`}}
 // การ์ดเลขแนะนำ: ① AI จากสถิติ = บล็อก "ออกบ่อยที่สุด / เข้าเงื่อนไข" ใน reco() ② สุ่ม · เก็บลงประวัติของงวดที่กำลังจะออก
 const rnd10=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return[...a].map(x=>x%10).join('')};
 const rs=(n,k)=>{const q=new Set();while(q.size<k)q.add(rnd10().slice(0,n));return[...q]},rndSet=()=>({d2:rs(2,3),d3:rs(3,3),n6:rnd10(),why:''});let aiR=rndSet();
@@ -825,7 +805,6 @@ $('ssm').onchange=()=>{S.sum=$('ssm').checked;sSave();featApply()};
 $('sast').onchange=()=>{S.astro=$('sast').checked;sSave();featApply()};
 $('spat').onchange=$('swk').onchange=()=>{S.pat=$('spat').checked;S.wk=$('swk').checked;sSave();featApply()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc')){hAdd(nd.date,b.dataset.add);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓';return}
-  const q=e.target.closest('[data-ai]');if(q&&!q.disabled)return aiClick(q);
   if(e.target.id=='rndb'){aiR=rndSet();aiRender()}});
 // เทียบกับไฟล์ของคนอื่น: อ่านอย่างเดียว เก็บในหน่วยความจำ ไม่แตะ HL/ckL/localStorage
 let CMP=[];const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1068,7 +1047,7 @@ const EN={
 'สำรองเลย':'Back up now','ไว้ก่อน':'Later','งวดนี้ซื้อหรือยัง?':'Bought this draw yet?','ซื้อแล้ว':'Bought','ยังไม่ได้ซื้อ':'Not yet','หมดเวลาซื้อ':'Sales closed',
 'AI เลือกจากสถิติย้อนหลัง':'AI pick from past stats','คำนวณจากสถิติในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย แต่ละงวดเป็นการสุ่ม':'Computed locally from past stats, no external AI · not a prediction, every draw is random',
 'AI สุ่มเลข':'AI random numbers','สุ่มใหม่':'Reroll','สุ่มจริงในเครื่อง ไม่ได้เรียก AI ภายนอก · ไม่ใช่การทำนาย':'Truly random on your device, no external AI · not a prediction',
-'AI ภายนอก · วิเคราะห์สถิติย้อนหลัง':'External AI · past stats analysis','ส่งสถิติผลรางวัลไปให้ Claude (Anthropic) ผ่านคีย์ของคุณ มีค่าใช้จ่ายตามการใช้งาน · ไม่ใช่การทำนาย':'Sends result stats to Claude (Anthropic) with your own key, usage fees apply · not a prediction','ถาม AI':'Ask AI','AI ภายนอก · สุ่มเลข':'External AI · random numbers',
+
 'ตรวจรางวัล':'Check prizes','ใส่เลข 6 หลัก เลือกงวดที่ต้องการตรวจ':'Enter 6 digits and pick the draw to check','สลาก 6 หลัก':'6-digit lottery','N3 · 3 หลัก':'N3 · 3 digits','📷 สแกนจากรูป':'📷 Scan from photo','🎥 สแกนสด (หลายใบ)':'🎥 Live scan (many tickets)',
 'รายการที่ซื้อ':'Purchases','ยอดรวมที่จ่าย':'Total paid','บาท':'THB','เว้นว่าง = คิดใบละ 80 บาท · ใส่ยอดรวมจริงถ้าซื้อแพงกว่า ระบบหารเฉลี่ยราคาต่อใบให้':'Blank = 80 THB per ticket · enter the real total if you paid more, the average per ticket is computed',
 'งวดของใบเหล่านี้':'Draw of these tickets','บันทึกเข้าประวัติ':'Save to history','เว้นวันที่ว่าง = งวดที่เลือกตรวจด้านบน · ใส่วันที่ถ้าซื้อไว้ล่วงหน้าก่อนผลออก':'Blank date = the draw picked above · enter a date if bought before the result',
@@ -1086,7 +1065,7 @@ const EN={
 'ราคาสลาก 6 หลักต่อใบ (เริ่มต้น)':'6-digit ticket price (default)','ใช้คำนวณยอดจ่ายในรายการที่ซื้อ เมื่อไม่ได้ใส่ยอดรวมเอง':'Used to compute spending when you do not enter a total','ราคา N3 ต่อใบ':'N3 price per ticket','ใช้แสดงยอดรวมของใบ N3 (ไม่รวมในยอดจ่ายของสลาก 6 หลัก)':'Used for the N3 total (not included in the 6-digit spending)',
 'เวลาปิดรับซื้อ':'Sales cut-off time','ในวันออกรางวัล หลังเวลานี้ปุ่มจะเป็น "หมดเวลาซื้อ"':'On draw day, after this time the button shows "Sales closed"','น.':'',
 'คืนค่าเริ่มต้น':'Reset to defaults','ราคา 80 บาท · N3 20 บาท · ปิดรับซื้อ 14:00 · โหมดดำ-ทอง (ไม่ลบใบที่ซื้อ)':'80 THB · N3 20 THB · cut-off 14:00 · black-gold theme (purchases are kept)','คืนค่า':'Reset',
-'การเชื่อมต่อ':'Connections','ข้อมูลผลรางวัล':'Result data','คีย์ AI (Anthropic)':'AI key (Anthropic)','ใช้กับการ์ด "AI ภายนอก" ใส่คีย์ของคุณเอง เก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง · อย่าใช้บนเครื่องที่คนอื่นใช้ร่วม และควรตั้งวงเงินที่ฝั่งผู้ให้บริการ':'For the "External AI" cards. Use your own key, stored only on this device and not in backups · do not use on shared devices and set a spending limit with the provider',
+'การเชื่อมต่อ':'Connections','ข้อมูลผลรางวัล':'Result data',
 'ศาสตร์ & สูตรเสริม':'Extras & formulas','ปิดไว้ตอนเริ่มต้น เลื่อนสวิตช์เพื่อเปิด/ปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย':'Off by default, flip the switch to turn on/off · for fun, not a prediction','ดวงดาว & เลขศาสตร์':'Astrology & numerology','(แท็บการวิเคราะห์)':'(Analysis tab)','(แท็บสถิติ)':'(Statistics tab)','ผลรวมเลข':'Digit sum',
 'แจ้งเตือน & อัปเดตผล':'Alerts & result updates','อัปเดตผลหลังออกรางวัล':'Update results after the draw','วันออกรางวัล หลังเวลานี้เว็บจะดึงผลใหม่ให้เองทุก 2 นาที จนกว่าผลงวดนี้จะขึ้น (ต้องเปิดหน้าเว็บค้างไว้)':'On draw day, after this time the site fetches new results every 2 minutes until this draw appears (keep the page open)','เปิดใช้':'Enable',
 'แจ้งเตือนก่อนออกรางวัล':'Pre-draw reminder','เปิดไว้เป็นค่าเริ่มต้น · ปิดได้ด้วยสวิตช์ · วันออกรางวัล แจ้งเตือนเมื่อถึงเวลานี้ (ต้องเปิดหน้าเว็บค้างไว้ และอนุญาตการแจ้งเตือน) · ถ้าปิดแอปไว้ ให้ใช้ปุ่มเพิ่มลงปฏิทินด้านล่าง':'On by default · can be switched off · on draw day you are notified at this time (keep the page open and allow notifications) · if the app is closed, use the add-to-calendar button below',
