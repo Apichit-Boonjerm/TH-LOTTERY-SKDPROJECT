@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.2.202612202316</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.3.202612202320</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -570,11 +570,12 @@ document.querySelector('.toptabs').onclick=e=>{const b=e.target.closest('button'
   if(b.id=='burger'){const o=!e.currentTarget.classList.contains('open');e.currentTarget.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
   e.currentTarget.classList.remove('open');$('burger').setAttribute('aria-expanded','false');$('burgerl').textContent=b.textContent;
   document.querySelectorAll('.toptabs button[data-tt]').forEach(x=>x.classList.toggle('on',x==b));
-  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=wd||b.dataset.tt=='t0'; $('ffab').hidden=$('filter').hidden;fOpen(false);document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();if(b.dataset.tt=='t0')bkNote();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
+  ['t0','t1','t2','t3','t4','t5'].forEach(id=>$(id).hidden=id!=b.dataset.tt);const wd=b.dataset.tt=='t4'||b.dataset.tt=='t5';$('filter').hidden=$('ffab').hidden=false; // ตัวกรองเปิดได้ทุกหน้า (ปุ่มลัดขวาล่าง)
+  fOpen(false);document.body.classList.toggle('wide',wd);if(b.dataset.tt=='t4')sUi();if(b.dataset.tt=='t5')hRender();if(b.dataset.tt=='t0')bkNote();$('sum').hidden=b.dataset.tt!='t1';placeFilter();closeDrawer()};
 // ช่องกรองเริ่มที่ระดับเดียวกับการ์ดความถี่ (หรือการ์ดแรกของแท็บ) แล้วตรึงที่ 16px เมื่อเลื่อนลง (ไม่สูงกว่าแท็บ)
 function placeFilter(){}
 addEventListener('scroll',()=>{document.querySelector('.toptabs').classList.toggle('stuck',document.querySelector('.toptabs').getBoundingClientRect().top<=0)},{passive:true});addEventListener('resize',placeFilter);addEventListener('load',placeFilter);placeFilter();
-$('filter').hidden=true;$('ffab').hidden=true; // ตัวกรองมีผลเฉพาะ รางวัล/สถิติ/การวิเคราะห์ · หน้าแรกไม่ใช้
+$('filter').hidden=false;$('ffab').hidden=false; // ตัวกรองใช้ได้ทุกหน้า
 const fOpen=o=>{$('filter').classList.toggle('open',o);$('fbk').hidden=!o;$('ffab').setAttribute('aria-expanded',o);if(o)$('ftog').focus()};
 const fMenu=o=>{$('fabs').classList.toggle('open',o);$('fsub').hidden=!o;$('fmn').setAttribute('aria-expanded',o)};
 $('fmn').onclick=()=>fMenu(!$('fabs').classList.contains('open'));$('fsub').addEventListener('click',()=>setTimeout(()=>fMenu(false)));document.addEventListener('click',e=>{if(!e.target.closest('#fabs'))fMenu(false)});document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('fabs').classList.contains('open')){fMenu(false);$('fmn').focus()}});
