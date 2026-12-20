@@ -119,10 +119,10 @@ main>.note{margin-top:1rem}.note{font-size:.8rem;background:var(--nbg);color:var
 input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--navy);padding:.5rem .8rem;width:100%;min-height:2.6rem}
 #dclr{font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--navy);padding:.5rem 1rem;min-height:2.6rem;cursor:pointer}
 #dclr:hover{border-color:var(--gold);color:var(--gold)}
-#dom,#par,#mons{display:flex;flex-wrap:wrap;gap:.6rem .5rem}
-#dom button,#par button,#mons button{position:relative;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);font:700 .85rem Prompt,sans-serif;cursor:pointer}
-#dom button:hover,#par button:hover,#mons button:hover{border-color:var(--gold)}
-#dom button.on,#par button.on,#mons button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
+#dom,#par,#mons,#zys{display:flex;flex-wrap:wrap;gap:.6rem .5rem}
+#dom button,#par button,#mons button,#zys button{position:relative;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);font:700 .85rem Prompt,sans-serif;cursor:pointer}
+#dom button:hover,#par button:hover,#mons button:hover,#zys button:hover{border-color:var(--gold)}
+#dom button.on,#par button.on,#mons button.on,#zys button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
 :is([data-theme=light],[data-theme^=l-]) #dom button.on,:is([data-theme=light],[data-theme^=l-]) #par button.on{color:#fff}
 .toptabs{display:flex;gap:.3rem;margin:0 0 .8rem;padding:.2rem 0;position:sticky;top:0;z-index:9}.toptabs.stuck{background:var(--hbg);box-shadow:0 1px 0 var(--line)}
 .toptabs button{flex:0 1 9.5rem;min-width:0;white-space:nowrap;padding:.75rem .3rem;border-radius:14px;border:1px solid #ffffff30;background:#0006;color:#ffffffd0;font:600 1rem Prompt,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
@@ -214,7 +214,7 @@ footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
 /* แท็บสถิติ: โทรศัพท์/จอแคบเรียงเป็นคอลัมน์เดียว (เว็บจอกว้างใช้เลย์เอาต์เดิม) ความถี่ → วันที่ออก → คู่/คี่ → วันที่สลากออก → ความถี่เลขท้าย · กดหัวข้อเพื่อหุบ/ขยาย */
 @media(max-width:900px){#t1 .layout{display:flex;flex-direction:column;gap:1rem}#t1 .sidecol,#t1 .lcol{display:flex;flex-direction:column;gap:1rem;width:100%}#t1 .layout>.card,#t1 .layout .side{margin:0}}
 #t1 .side h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t1 .side h2::after{content:'▾';color:var(--mute)}
-#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}#dom button.z:not(.on),#mons button.z:not(.on){opacity:.35}#t4>.card:not(#sxc)>h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t4>.card:not(#sxc)>h2::after{content:'▾';color:var(--mute)}#t4>.card.cl>h2::after{content:'▸'}#t4>.card.cl>:not(h2){display:none}#mons button{width:auto;min-width:2.5rem;padding:0 .8rem;border-radius:999px}:is([data-theme=light],[data-theme^=l-]) #mons button.on{color:#fff}#t1 .sidecol>#mon{grid-column:1/-1}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
+#t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}#dom button.z:not(.on),#mons button.z:not(.on),#zys button.z:not(.on){opacity:.35}#t4>.card:not(#sxc)>h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t4>.card:not(#sxc)>h2::after{content:'▾';color:var(--mute)}#t4>.card.cl>h2::after{content:'▸'}#t4>.card.cl>:not(h2){display:none}#mons button,#zys button{width:auto;min-width:2.5rem;padding:0 .8rem;border-radius:999px}:is([data-theme=light],[data-theme^=l-]) #mons button.on,:is([data-theme=light],[data-theme^=l-]) #zys button.on{color:#fff}#t1 .sidecol>#mon{grid-column:1/-1}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
 /* ผลการออกรางวัลบนมือถือ: วันที่ซ้าย เลขรางวัลที่ 1 ขวา ป้ายเลขรองเต็มบรรทัดล่าง */
 @media all{#rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:.8rem;margin-top:.8rem}.rr{grid-template-columns:1fr;gap:.45rem;padding:.9rem .7rem;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.rd{font-size:.85rem}.r1{font-size:1.5rem;letter-spacing:.12rem;white-space:nowrap}.rc{justify-content:center;align-items:center;gap:.25rem;max-width:30rem;margin:0 auto;width:100%}.rc span{font-size:.6rem;padding:.08rem .4rem;white-space:nowrap;color:var(--navy)}.rc b{font-size:.66rem;margin-left:.2rem}}
 @media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px}
@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210113</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210116</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t6">ตรวจ</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -270,6 +270,7 @@ footer{padding-bottom:8rem}
   <div class="sidecol"><aside class="card side"><h2>ความถี่</h2><div class="sub">เลือกจำนวนตัวเลข</div><div class="tablist" id="tabrail" role="tablist"><button role="tab" data-t="p2" class="on">2<small>ตัว</small></button><button role="tab" data-t="p3">3<small>ตัว</small></button></div></aside>
   <aside class="card side"><h2>วันที่ออก</h2><div class="sub">วันที่ของเดือน เลือกได้หลายวัน</div><div id="dom"></div></aside>
   <aside class="card side" id="mon"><h2>เดือน</h2><div class="sub">เดือนที่ออก เลือกได้หลายเดือน</div><div id="mons"></div></aside>
+  <aside class="card side" id="zyc"><h2>ปีนักษัตร</h2><div class="sub">ปีนักษัตรของงวด เลือกได้ทีละปี (ปีเปลี่ยนวันที่ 1 ม.ค.)</div><div id="zys"></div></aside>
     </div>
   <div class="lcol">
   <aside class="card side"><h2>คู่ / คี่</h2><div class="sub">กดรูปแบบเพื่อเน้นในตาราง</div><div id="pat"></div></aside>
@@ -311,7 +312,7 @@ footer{padding-bottom:8rem}
   <div class="card" id="conn"><h2>การเชื่อมต่อ</h2>
     <div class="srow"><div><b>ข้อมูลผลรางวัล</b><small id="sfeed">กำลังโหลด…</small></div></div>
   </div>
-  <div class="card" id="sxc"><h2 id="sxh" role="button" tabindex="0" aria-expanded="false" style="cursor:pointer;display:flex;justify-content:space-between">ศาสตร์ &amp; สูตรเสริม <span id="sxx">▸</span></h2><div id="sxb" hidden><div class="srow"><div><b>ศาสตร์ &amp; สูตรเสริม</b><small>ปิดไว้ตอนเริ่มต้น เลื่อนสวิตช์เพื่อเปิด/ปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย</small></div><span class="swl"><label class="sw"><span>ดวงดาว &amp; เลขศาสตร์ <small>(แท็บการวิเคราะห์)</small></span><input type="checkbox" id="sast" role="switch"><i></i></label><label class="sw"><span>คู่ / คี่ <small>(แท็บสถิติ)</small></span><input type="checkbox" id="spat" role="switch"><i></i></label><label class="sw"><span>วันที่สลากออก <small>(แท็บสถิติ)</small></span><input type="checkbox" id="swk" role="switch"><i></i></label><label class="sw"><span>ผลรวมเลข <small>(แท็บการวิเคราะห์)</small></span><input type="checkbox" id="ssm" role="switch"><i></i></label><label class="sw"><span>เลขที่ซื้อซ้ำ <small>(หน้าแรก · ประวัติ · แจ้งเตือนซื้อเลขซ้ำ)</small></span><input type="checkbox" id="srep" role="switch"><i></i></label></span></div></div></div>
+  <div class="card" id="sxc"><h2 id="sxh" role="button" tabindex="0" aria-expanded="false" style="cursor:pointer;display:flex;justify-content:space-between">ศาสตร์ &amp; สูตรเสริม <span id="sxx">▸</span></h2><div id="sxb" hidden><div class="srow"><div><b>ศาสตร์ &amp; สูตรเสริม</b><small>ปิดไว้ตอนเริ่มต้น เลื่อนสวิตช์เพื่อเปิด/ปิด · เพื่อความบันเทิง ไม่ใช่การทำนาย</small></div><span class="swl"><label class="sw"><span>ดวงดาว &amp; เลขศาสตร์ <small>(แท็บการวิเคราะห์)</small></span><input type="checkbox" id="sast" role="switch"><i></i></label><label class="sw"><span>คู่ / คี่ <small>(แท็บสถิติ)</small></span><input type="checkbox" id="spat" role="switch"><i></i></label><label class="sw"><span>วันที่สลากออก <small>(แท็บสถิติ)</small></span><input type="checkbox" id="swk" role="switch"><i></i></label><label class="sw"><span>ผลรวมเลข <small>(แท็บการวิเคราะห์)</small></span><input type="checkbox" id="ssm" role="switch"><i></i></label><label class="sw"><span>เลขที่ซื้อซ้ำ <small>(หน้าแรก · ประวัติ · แจ้งเตือนซื้อเลขซ้ำ)</small></span><input type="checkbox" id="srep" role="switch"><i></i></label><label class="sw"><span>ปีนักษัตร <small>(ตัวกรองปีชวด–กุน · การ์ดหน้าสถิติ · ป้ายปีในการ์ดดวงดาว)</small></span><input type="checkbox" id="snak" role="switch"><i></i></label></span></div></div></div>
   <div class="card" id="ntc"><h2>แจ้งเตือน &amp; อัปเดตผล</h2>
     <div class="srow"><div><b>อัปเดตผลหลังออกรางวัล</b><small>วันออกรางวัล หลังเวลานี้เว็บจะดึงผลใหม่ให้เองทุก 2 นาที จนกว่าผลงวดนี้จะขึ้น (ต้องเปิดหน้าเว็บค้างไว้)</small></div><span style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end"><label class="sw"><span>เปิดใช้</span><input type="checkbox" id="sup" role="switch"><i></i></label><span><input id="sut" type="text" inputmode="numeric" maxlength="5" placeholder="16:30" aria-label="เวลาอัปเดตผล 24 ชั่วโมง" style="width:5rem"> น.</span></span></div>
     <div class="srow"><div><b>แจ้งเตือนก่อนออกรางวัล</b><small>เปิดไว้เป็นค่าเริ่มต้น · ปิดได้ด้วยสวิตช์ · วันออกรางวัล แจ้งเตือนเมื่อถึงเวลานี้ (ต้องเปิดหน้าเว็บค้างไว้ และอนุญาตการแจ้งเตือน) · ถ้าปิดแอปไว้ ให้ใช้ปุ่มเพิ่มลงปฏิทินด้านล่าง</small></div><span style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end"><label class="sw"><span>เปิดใช้</span><input type="checkbox" id="srm" role="switch"><i></i></label><span><input id="srt" type="text" inputmode="numeric" maxlength="5" placeholder="14:00" aria-label="เวลาแจ้งเตือน 24 ชั่วโมง" style="width:5rem"> น.</span></span></div>
@@ -683,7 +684,7 @@ function stRender(){const T=iso(new Date()),L=sched(),mx=Math.ceil(L.length/5)-1
 $('stb').onchange=e=>{const i=e.target.closest('.sd');if(!i)return;const k=i.dataset.k;if(!i.value||i.value==k)delete S.shift[k];else S.shift[k]=i.value;sSave();stRender();setNd();reco()};
 $('stpg').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.disabled)return;stPg='go' in b.dataset?+b.dataset.go:stPg+ +b.dataset.d;stRender()};
 $('stb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;delete S.shift[b.dataset.r];sSave();stRender();setNd();reco()};
-function sUi(){uRender();$('sbk').textContent=BK0+' · '+bkTxt();stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('ssm').checked=!!S.sum;$('srep').checked=!!S.rep;$('sup').checked=S.up!==false;$('sut').value=S.ut||'16:30';$('srm').checked=S.rm!==false;$('srt').value=S.rt||'14:00';$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
+function sUi(){uRender();$('sbk').textContent=BK0+' · '+bkTxt();stRender();$('sth').value=document.documentElement.dataset.theme;$('ssp').value=S.price;$('snp').value=S.n3p;$('snm').value=S.name||'';$('sast').checked=!!S.astro;$('ssm').checked=!!S.sum;$('srep').checked=!!S.rep;$('snak').checked=!!S.nak;$('sup').checked=S.up!==false;$('sut').value=S.ut||'16:30';$('srm').checked=S.rm!==false;$('srt').value=S.rt||'14:00';$('spat').checked=!!S.pat;$('swk').checked=!!S.wk;featApply();$('ssh').value=S.close;{const a=HL.reduce((s,e)=>s+e.t.length,0),b=HL.reduce((s,e)=>s+e.n.length,0);$('ssn').textContent=a+' ใบ'+(b?' + N3 '+b+' ใบ':'')+' · '+HL.length+' งวด (เก็บตามงวดในประวัติ)'}}
 $('sth').onchange=()=>setTheme($('sth').value);
 $('snm').oninput=()=>{S.name=$('snm').value.trim().slice(0,30);sSave()};
 $('snp').oninput=()=>{S.n3p=Math.max(0,+$('snp').value||0);sSave();ckTabs();hRender()};
@@ -710,7 +711,7 @@ $('sfile').onchange=async()=>{const f=$('sfile').files[0];$('sfile').value='';if
     const hv=hClean(d.history);if(!confirm('นำเข้า'+(typeof d.name=='string'&&d.name?' ของ “'+d.name.slice(0,30)+'”':'')+' '+t.length+' ใบ ประวัติ '+hv.length+' งวด และการตั้งค่า? ข้อมูลปัจจุบันจะถูกแทนที่'))return;
     const n3o=Array.isArray(d.n3)?[...new Set(d.n3.filter(v=>/^\d{3}$/.test(v)))]:[]; // ไฟล์สำรองเก่าไม่มี n3
     ckAct='';HL=hv;hSave();legacyMove(t,n3o,String(d.paid||''));syncL();
-    S={price:+s.price>=0?+s.price:80,n3p:+s.n3p>=0&&s.n3p!==undefined?+s.n3p:20,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh,astro:s.astro===true,pat:s.pat===true,wk:s.wk===true,sum:s.sum===true,rep:s.rep===true,up:s.up!==false,rm:s.rm!==false,ut:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.ut)?s.ut:'16:30',rt:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.rt)?s.rt:'14:00',name:typeof d.name=='string'?d.name.slice(0,30):''};sSave();
+    S={price:+s.price>=0?+s.price:80,n3p:+s.n3p>=0&&s.n3p!==undefined?+s.n3p:20,close:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.close)?s.close:'14:00',shift:sh,astro:s.astro===true,pat:s.pat===true,wk:s.wk===true,sum:s.sum===true,rep:s.rep===true,nak:s.nak===true,up:s.up!==false,rm:s.rm!==false,ut:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.ut)?s.ut:'16:30',rt:/^([01]\d|2[0-3]):[0-5]\d$/.test(s.rt)?s.rt:'14:00',name:typeof d.name=='string'?d.name.slice(0,30):''};sSave();
     setTheme(d.theme);sUi();stRender();setNd();reco();ckPrize();hRender();$('sbk').textContent='นำเข้าแล้ว · '+t.length+' ใบ'}
   catch(e){alert('ไฟล์ไม่ถูกต้อง ใช้ได้เฉพาะไฟล์ที่ส่งออกจากหน้านี้')}};
 // ประวัติการซื้อ: {k:วันที่งวด, t:[เลข], p:ยอดจ่าย, a:วันที่บันทึก}
@@ -737,7 +738,7 @@ function astRender(){const o=$('asto');bdBoxes();if(!/^\d{4}-\d{2}-\d{2}$/.test(
   let lp=[...BD.replace(/\D/g,'')].reduce((a,c)=>a+ +c,0);while(lp>9)lp=[...String(lp)].reduce((a,c)=>a+ +c,0);
   let h=2166136261;for(const c of BD+nd.date)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
   const dg=[];for(let i=0;i<6;i++){h=(Math.imul(h,1664525)+1013904223)>>>0;dg.push((h>>>16)%10)}dg[5]=lp;const n=dg.join('');
-  o.innerHTML=`<div class="rn astn"><span class="pin"><b class="nk">${nake(y)} ${nak(y)}</b><small>ปีนักษัตร</small></span><span><b>${z}</b><small>ราศี</small></span><span><b>${DAYS[new Date(BD+'T00:00').getDay()][1]}</b><small>เกิดวัน</small></span><span><b>${lp}</b><small>เลขชีวิต</small></span></div><div class="pk">${n}</div><div class="sub">เลขประจำงวด ${th(nd.date)} ของคุณ (ผสมวันเกิดกับวันที่งวด ใช้เลขชีวิตเป็นหลักท้าย)</div><div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`}
+  o.innerHTML=`<div class="rn astn">${S.nak?`<span class="pin"><b class="nk">${nake(y)} ${nak(y)}</b><small>ปีนักษัตร</small></span>`:''}<span><b>${z}</b><small>ราศี</small></span><span><b>${DAYS[new Date(BD+'T00:00').getDay()][1]}</b><small>เกิดวัน</small></span><span><b>${lp}</b><small>เลขชีวิต</small></span></div><div class="pk">${n}</div><div class="sub">เลขประจำงวด ${th(nd.date)} ของคุณ (ผสมวันเกิดกับวันที่งวด ใช้เลขชีวิตเป็นหลักท้าย)</div><div class="rbt2"><button class="sbtn" data-add="${n}">เก็บเลข 6 หลักนี้</button><button class="sbtn" data-add="${n.slice(3)}">เก็บ N3 ${n.slice(3)}</button></div>`}
 // พิมพ์เลขล้วน ใส่ / ให้เอง · ปี > 2400 ถือเป็น พ.ศ.
 // วันเกิด 8 ช่อง (วววดดปปปป) · ปี > 2400 ถือเป็น พ.ศ.
 $('bdb').innerHTML=Array.from({length:8},(_,i)=>`<input class="dg" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="วันเกิดหลักที่ ${i+1}">`).join('');
@@ -818,7 +819,7 @@ function sumBlock(n){if(!S.sum)return'';
   <div class="sub">เลขของคุณเทียบจาก ${e2?'2 ตัวท้าย '+e2:''}${e2&&e3?' และ ':''}${e3?'3 ตัวท้าย '+e3:''} · เพื่อความบันเทิง ไม่ใช่การทำนาย</div></details>`}
 let SUMOPEN=false;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('sumd'))SUMOPEN=e.target.open},true);
 const FP={};
-function featApply(){$('astc').hidden=!S.astro;$('hfq').hidden=!S.rep;try{reco()}catch(e){}
+function featApply(){$('astc').hidden=!S.astro;$('hfq').hidden=!S.rep;$('zyc').style.display=$('zy').closest('label').style.display=S.nak?'':'none';if(!S.nak&&$('zy').value){$('zy').value='';try{render()}catch(e){}}try{astRender()}catch(e){}try{reco()}catch(e){}
   // ฟังก์ชันเสริม: ติ๊กเปิดครั้งแรก (หรือโหลดหน้า) ให้การ์ดหุบไว้ก่อน · ไม่ติ๊ก = ซ่อน
   if(S.astro&&!FP.astro){$('astb').hidden=true;$('astx').textContent='▸';$('asth').setAttribute('aria-expanded','false')}
   if(S.pat&&!FP.pat)$('pat').closest('.side').classList.add('cl');
@@ -830,6 +831,7 @@ function featApply(){$('astc').hidden=!S.astro;$('hfq').hidden=!S.rep;try{reco()
 const sxTog=()=>{const o=$('sxb').hidden;$('sxb').hidden=!o;$('sxh').setAttribute('aria-expanded',o);$('sxx').textContent=o?'▾':'▸'};$('sxh').onclick=sxTog;$('sxh').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sxTog()}};
 $('ssm').onchange=()=>{S.sum=$('ssm').checked;sSave();featApply()};
 $('srep').onchange=()=>{S.rep=$('srep').checked;sSave();featApply()};
+$('snak').onchange=()=>{S.nak=$('snak').checked;sSave();featApply()};
 $('sast').onchange=()=>{S.astro=$('sast').checked;sSave();featApply()};
 $('spat').onchange=$('swk').onchange=()=>{S.pat=$('spat').checked;S.wk=$('swk').checked;sSave();featApply()};
 document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('.rn span[data-add]')){e.preventDefault();e.target.click()}});
@@ -900,7 +902,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!
 const topN=(map,n)=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,n);
 // ปีนักษัตรของงวด (เปลี่ยนวันที่ 1 ม.ค. ใช้ปี ค.ศ.) · ค่า zy = 0..11 เริ่มชวด
 function zyOk(d){const z=$('zy').value;return z===''||((+d.date.slice(0,4)-4)%12+12)%12==+z}
-function render(){
+const ZYN=['🐭 ชวด','🐮 ฉลู','🐯 ขาล','🐰 เถาะ','🐲 มะโรง','🐍 มะเส็ง','🐴 มะเมีย','🐐 มะแม','🐵 วอก','🐔 ระกา','🐶 จอ','🐷 กุน'];
+function drawZy(){const v=$('zy').value,has=new Set(all.map(d=>((+d.date.slice(0,4)-4)%12+12)%12));$('zys').innerHTML=ZYN.map((n,i)=>`<button data-z="${i}" class="${v!==''&&+v==i?'on':''}${has.has(i)?'':' z'}">${n}</button>`).join('')}
+$('zys').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('zy').value=$('zy').value===b.dataset.z?'':b.dataset.z;render()};
+function render(){drawZy();
   let f=$('df').value,t=$('dt').value;if(f&&t&&f>t)[f,t]=[t,f];
   const ls=$('ls').value,ln=$('ln').value,base=all.filter(d=>(!f||d.date>=f)&&(!t||d.date<=t)&&(!ls||d.lu.s==ls)&&(!ln||d.lu.n==+ln)&&(!$('yr').value||d.date.slice(0,4)==$('yr').value)&&zyOk(d)),base2=base.filter(d=>(!domSel.size||domSel.has(+d.date.slice(8)))&&(!monSel.size||monSel.has(+d.date.slice(5,7)))),n=+$('n').value,R=n?base2.slice(0,n):base2;
   // นับแบบไขว้: จำนวนของ 'วันที่' นับเฉพาะเดือนที่เลือก และจำนวนของ 'เดือน' นับเฉพาะวันที่ที่เลือก ไม่งั้นเลขบนปุ่มไม่ตรงกับผลที่ได้
