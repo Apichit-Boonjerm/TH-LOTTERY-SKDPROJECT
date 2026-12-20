@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.1.202612202312</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.2.202612202316</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -530,12 +530,13 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
     return pin.map(([k,v])=>`<span class="pin">${k}<small>ออก ${v} ครั้ง</small><small><b>${(v/Ns*100).toFixed(1)}%</b> ของ ${Ns} งวดที่ตรงครบ</small><em>★ ตรงทุกเงื่อนไข</em></span>`).join('')+sp(rest,N2)};
   const pinNote=Rs&&(tp(as2,pfs).length||tp(bs2,pfs).length)?'<div class="rg"><b style="color:var(--gold)">★</b> = ตรงเงื่อนไขครบทุกข้อ ('+Rs.length+' งวด) · ที่เหลือมาจากชุดที่ผ่อนเงื่อนไข</div>':'';
   const lbl=(q?C.slice(0,q).map(c=>c[0]).join(' · '):'ทุกงวด')+(dropped.length?' <b>(ตัดออก: '+dropped.join(', ')+')</b>':'');
-  $('rout').innerHTML='<div class="rcol"><div><div class="rg">ออกบ่อยที่สุด · ทั้งหมด '+all.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a1),all.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b1),all.length)+'</div></div><div><div class="rg">เข้าเงื่อนไข · '+lbl+' · '+R.length+' งวด <span class="fst '+(q?'on':'')+'">'+(q?'กรองสถิติ':'ยังไม่ได้กรองสถิติ')+'</span></div><div class="rg">2 ตัวท้าย</div><div class="rn">'+mix(as2,a2,Rs&&Rs.length,R.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+mix(bs2,b2,Rs&&Rs.length,R.length)+'</div></div></div>'+pinNote+'<div class="rw">เป็นแค่เลขที่ออกบ่อยในอดีต ไม่ใช่การทำนาย โอกาสถูกของทุกเลขเท่ากัน (2 ตัวท้ายราว 1 ใน 100) หวยเป็นการเสี่ยงโชค ซื้อแล้วอาจไม่ได้อะไรเลย ซื้อเท่าที่เสียได้ และไม่ซื้อก็เป็นทางเลือกที่ดี</div>';
+  $('rout').innerHTML='<div class="rcol"><div><div class="rg">ออกบ่อยที่สุด · ทั้งหมด '+all.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a1),all.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b1),all.length)+'</div></div><div><div class="rg">เข้าเงื่อนไข · '+lbl+' · '+R.length+' งวด <span class="fst '+(act&&q?'on':'')+'">'+(act&&q?'กรองสถิติ':'ยังไม่ได้กรองสถิติ')+'</span></div><div class="rg">2 ตัวท้าย</div><div class="rn">'+mix(as2,a2,Rs&&Rs.length,R.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+mix(bs2,b2,Rs&&Rs.length,R.length)+'</div></div></div>'+pinNote+'<div class="rw">เป็นแค่เลขที่ออกบ่อยในอดีต ไม่ใช่การทำนาย โอกาสถูกของทุกเลขเท่ากัน (2 ตัวท้ายราว 1 ใน 100) หวยเป็นการเสี่ยงโชค ซื้อแล้วอาจไม่ได้อะไรเลย ซื้อเท่าที่เสียได้ และไม่ซื้อก็เป็นทางเลือกที่ดี</div>';
   { // การ์ด "สถิติจากการกรองของคุณ": ตรงตัวกรองครบทุกข้อ (ไม่ผ่อน) top 3 เท่าที่เจอ + ตัดตัวกรองออกทีละข้อ
     const blk=(Cs)=>{const Rx=Cs.reduce((L,c)=>c[1](L),all),[ax,bx]=cnt(Rx),pz=Cs.some(c=>c[2]);return `<div class="rg">2 ตัวท้าย</div><div class="rn">${sp(tp(ax,pz),Rx.length)}</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">${sp(tp(bx,pz),Rx.length)}</div>`+(Rx.length?'':'')},
       nr=Cs=>Cs.reduce((L,c)=>c[1](L),all).length;
-    let h=`<div class="rg"><b>ตรงตัวกรองครบทุกข้อ</b> · ${C.map(c=>c[0]).join(' · ')||'ทุกงวด'} · ${nr(C)} งวด</div>`+blk(C);
-    if(C.length>=1)h+=C.map((c,ix)=>{const Cs=C.filter((_,j)=>j!=ix);return `<details class="sumd"><summary>ตัด “${c[0]}” ออก · ${nr(Cs)} งวด</summary>${blk(Cs)}</details>`}).join('');
+    const pill=act?'<span class="fst on">กรองสถิติ</span>':'<span class="fst">ยังไม่ได้กรองสถิติ</span>';
+    let h=`<div class="rg"><b>${act?'ตรงตัวกรองครบทุกข้อ':'ยังไม่ได้กรอง · ใช้ค่าเริ่มต้น'}</b> ${pill}</div><div class="rg">${C.map(c=>c[0]).join(' · ')||'ทุกงวด'} · ${nr(C)} งวด</div>`+blk(C);
+    if(act&&C.length>=1)h+=C.map((c,ix)=>{const Cs=C.filter((_,j)=>j!=ix);return `<details class="sumd"><summary>ตัด “${c[0]}” ออก · ${nr(Cs)} งวด</summary>${blk(Cs)}</details>`}).join('');
     $('xa1o').innerHTML=h}
 }
 setInterval(reco,30000);
