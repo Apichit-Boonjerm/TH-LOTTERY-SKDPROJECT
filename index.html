@@ -124,10 +124,10 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 #dom button:hover,#par button:hover,#mons button:hover{border-color:var(--gold)}
 #dom button.on,#par button.on,#mons button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
 :is([data-theme=light],[data-theme^=l-]) #dom button.on,:is([data-theme=light],[data-theme^=l-]) #par button.on{color:#fff}
-.toptabs{display:flex;gap:.3rem;margin:0;padding:0;position:sticky;top:0;z-index:9}.toptabs.stuck{background:var(--hbg);box-shadow:0 1px 0 var(--line)}
-.toptabs button{flex:0 1 9.5rem;min-width:0;white-space:nowrap;padding:.75rem .3rem;border-radius:16px 16px 0 0;border:1px solid #ffffff30;border-bottom:0;background:#0006;color:#ffffffd0;font:600 1rem Prompt,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.toptabs{display:flex;gap:.3rem;margin:0 0 .8rem;padding:.2rem 0;position:sticky;top:0;z-index:9}.toptabs.stuck{background:var(--hbg);box-shadow:0 1px 0 var(--line)}
+.toptabs button{flex:0 1 9.5rem;min-width:0;white-space:nowrap;padding:.75rem .3rem;border-radius:14px;border:1px solid #ffffff30;background:#0006;color:#ffffffd0;font:600 1rem Prompt,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
 .toptabs button:hover{background:#0009}
-.toptabs button.on{position:relative;z-index:2;margin-bottom:-1px;background:var(--card);border-color:var(--line);color:var(--gold)}
+.toptabs button.on{position:relative;z-index:2;background:var(--card);border-color:var(--line);color:var(--gold)}
 #burger{display:none}
 @media(max-width:600px){.toptabs{flex-wrap:wrap;gap:.25rem;background:var(--hbg);padding:.4rem .5rem;border-radius:14px}#burger{display:flex;align-items:center;gap:.5rem;flex:1 1 100%;justify-content:flex-start;padding:.6rem .9rem;min-height:44px;border-radius:12px;border:1px solid #ffffff30;background:#0006;color:#ffffffd0;font:600 1rem Prompt,sans-serif;cursor:pointer}#burger span{font-size:1.4rem;line-height:1}#burger b{font-weight:600}.toptabs button[data-tt]{display:none;flex:1 1 100%;font-size:1rem;padding:.7rem .9rem;min-height:44px;text-align:left;border-radius:12px;border-bottom:1px solid #ffffff30}.toptabs.open button[data-tt]{display:block}.toptabs button.on{margin-bottom:0}}
 .swl{display:flex;flex-direction:column;gap:.6rem;min-width:min(100%,17rem)}.sw{display:flex!important;flex-direction:row!important;font-size:1rem!important;text-align:left;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;min-height:36px}.sw input{position:absolute;opacity:0;width:0;height:0}.sw i{flex:none;position:relative;width:2.8rem;height:1.6rem;border-radius:1rem;background:var(--line);border:1px solid var(--mute);transition:.2s}.sw i::after{content:"";position:absolute;top:2px;left:2px;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--mute);transition:.2s}.sw input:checked+i{background:var(--gold);border-color:var(--gold)}.sw input:checked+i::after{left:calc(100% - 1.2rem - 2px);background:var(--on)}.sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
@@ -147,8 +147,6 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 .fbrec{display:flex;gap:.4rem;flex-wrap:wrap}.fbrec button{border:1px solid var(--line);background:transparent;color:var(--navy);border-radius:999px;padding:.4rem .8rem;min-height:2.4rem;cursor:pointer;font:inherit;font-size:.85rem}.fbrec button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
 .qb{font-size:.7rem;font-weight:700;color:var(--gold);margin:0 .2rem}
 .ckocr{margin-top:.8rem;text-align:center}.ckocr .sub{margin:.5rem 0 0}
-.toptabs+.card,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child{border-top-left-radius:0}
-#sum:not([hidden]),#sum[hidden]~#t0>.card:first-child,#sum[hidden]~#t2>.card:first-child,#sum[hidden]~#t3>.card:first-child,#sum[hidden]~#t4>.card:first-child,#sum[hidden]~#t5>.card:first-child,#t1 .layout>:first-child>.card:first-child{border-top:0;border-top-left-radius:0}
 #sum .kpi{margin-top:0}
 #filter{position:fixed;top:0;right:0;bottom:0;width:min(22rem,100vw);margin:0;padding:.4rem 1.1rem 1.5rem;overflow:auto;z-index:60;border-radius:16px 0 0 16px;transform:translateX(105%);transition:transform .22s;box-shadow:-8px 0 30px var(--sh)}#filter.open{transform:none}#filter[hidden]{display:none}
 #fbk{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5)}#fbk[hidden]{display:none}
@@ -218,7 +216,7 @@ footer{font-size:.75rem;color:var(--mute);text-align:center;padding:0 1rem 2rem}
 #t1 .cl h2::after{content:'▸'}#t1 .side.cl>:not(h2){display:none}#dom button.z:not(.on),#mons button.z:not(.on){opacity:.35}#t4>.card:not(#sxc)>h2{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}#t4>.card:not(#sxc)>h2::after{content:'▾';color:var(--mute)}#t4>.card.cl>h2::after{content:'▸'}#t4>.card.cl>:not(h2){display:none}#mons button{width:auto;min-width:2.5rem;padding:0 .8rem;border-radius:999px}:is([data-theme=light],[data-theme^=l-]) #mons button.on{color:#fff}#t1 .sidecol>#mon{grid-column:1/-1}.side[hidden],.lcol[hidden]{display:none}#t1 .layout.nolcol{grid-template-columns:1fr}
 /* ผลการออกรางวัลบนมือถือ: วันที่ซ้าย เลขรางวัลที่ 1 ขวา ป้ายเลขรองเต็มบรรทัดล่าง */
 @media all{#rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:.8rem;margin-top:.8rem}.rr{grid-template-columns:1fr;gap:.45rem;padding:.9rem .7rem;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.rd{font-size:.85rem}.r1{font-size:1.5rem;letter-spacing:.12rem;white-space:nowrap}.rc{justify-content:center;align-items:center;gap:.25rem;max-width:30rem;margin:0 auto;width:100%}.rc span{font-size:.6rem;padding:.08rem .4rem;white-space:nowrap;color:var(--navy)}.rc b{font-size:.66rem;margin-left:.2rem}}
-@media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px 12px 0 0}
+@media(max-width:600px){.toptabs{gap:.15rem}.toptabs button{flex:1 1 auto;font-size:.66rem;padding-left:.15rem;padding-right:.15rem;border-radius:12px}
 .ptabs button{min-width:2.2rem;font-size:.8rem}
 header{padding:1.2rem 3.4rem 3.4rem 1rem}
 header h1{font-size:1.35rem}
@@ -242,7 +240,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.5.202612202024</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.5.202612202139</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
