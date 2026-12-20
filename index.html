@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210048</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210049</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -841,8 +841,10 @@ const n3Win=(e,d)=>d?e.n.reduce((a,n)=>{const r=n3Res(n,d);return a+(r.s||r.t||r
 function fqF(g,N){const m=new Map();HL.forEach(e=>g(e).forEach(([n,q])=>{const o=m.get(n)||{c:0,d:new Set()};o.c+=q;o.d.add(e.k);m.set(n,o)}));return[...m].sort((a,b)=>b[1].c-a[1].c||b[1].d.size-a[1].d.size||(a[0]<b[0]?-1:1)).slice(0,N)}
 function fqB(t,L){return'<div class="hsec"><div class="hh">'+t+'</div>'+(L.length?'<div class="fqg">'+L.map(([n,o])=>'<div class="fqb'+(o.c==L[0][1].c?' top':'')+'"><span><span class="dgs">'+[...n].map(c=>'<i>'+c+'</i>').join('')+'</span></span><b>'+o.c+' ครั้ง · '+o.d.size+' งวด</b></div>').join('')+'</div>':'<div class="sub">ยังไม่มีข้อมูล</div>')+'</div>'}
 const fq6=e=>e.t.map(n=>[n,1]),fq3=e=>e.n.map(n=>[n,nqOf(e,n)]);
-const hfq=()=>{$('hfqo').innerHTML=fqB('สลาก 6 หลัก',fqF(fq6,5))+fqB('N3',fqF(fq3,5))};
-const rfq=()=>{$('rfqo').innerHTML=fqB('สลาก 6 หลัก',fqF(fq6,3))+fqB('N3',fqF(fq3,3))};
+const fqE3=e=>e.t.map(n=>[n.slice(-3),1]),fqE2=e=>e.t.map(n=>[n.slice(-2),1]); // เลขท้าย 3/2 ตัวของสลาก 6 หลักที่ซื้อ
+const fqAll=N=>fqB('สลาก 6 หลัก',fqF(fq6,N))+fqB('ท้าย 3 ตัว (จากสลาก 6 หลัก)',fqF(fqE3,N))+fqB('ท้าย 2 ตัว (จากสลาก 6 หลัก)',fqF(fqE2,N))+fqB('N3',fqF(fq3,N));
+const hfq=()=>{$('hfqo').innerHTML=fqAll(5)};
+const rfq=()=>{$('rfqo').innerHTML=fqAll(3)};
 function hRender(){hfq();cmpRender();sUi();const by={};all.forEach(d=>by[d.date]=d);
   const rows=HL.map((e,i)=>({e,i,d:by[e.k],win:by[e.k]?e.t.reduce((s,n)=>s+ckPay(n,by[e.k]),0):0})),st=rows.filter(x=>x.d),
     paid=st.reduce((s,x)=>s+x.e.p,0),won=st.reduce((s,x)=>s+x.win,0),net=won-paid,wt=st.reduce((s,x)=>s+x.e.t.filter(n=>ckWin(n,x.d)).length,0),nt=st.reduce((s,x)=>s+x.e.t.length,0),
