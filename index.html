@@ -137,7 +137,8 @@ input[type=date]{font:inherit;border-radius:10px;border:1px solid var(--line);ba
 #toast{position:fixed;left:50%;top:1rem;transform:translateX(-50%);z-index:200;max-width:min(92vw,28rem);background:var(--card);color:var(--navy);border:1px solid var(--gold);border-radius:14px;padding:.8rem 1rem;box-shadow:0 8px 30px #000a;cursor:pointer;font-weight:600}#toast[hidden]{display:none}
 #rep{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:1rem}#rep[hidden]{display:none}#repc{max-width:34rem;width:100%;max-height:88vh;overflow:auto;margin:0}.rps{border-top:1px solid var(--line);padding:.8rem 0;display:flex;flex-direction:column;gap:.4rem}.rps:first-of-type{border-top:0}.rpw{display:flex;flex-wrap:wrap;gap:.4rem}
 .fbf{display:flex;flex-direction:column;gap:.8rem;margin-top:.8rem}.fbf textarea,.fbf input[type=text]{width:100%;box-sizing:border-box;background:var(--inp);color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;font:inherit;font-size:16px}.fbf textarea{resize:vertical;min-height:6rem}.fbck{flex-direction:row!important;align-items:flex-start;gap:.5rem!important;font-size:.85rem!important;color:var(--mute)}.fbck input{margin-top:.2rem}
-#fmn{position:relative;flex:none;width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px var(--sh)}#fmn svg{width:1.6rem;height:1.6rem}#fabs.open #fmn{background:var(--gold);color:var(--on)}#flng{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;box-shadow:0 6px 20px var(--sh);font:700 .72rem/1.15 Prompt,sans-serif;padding:0}#flng b{font-weight:700}#flng b.on{color:var(--gold);font-size:.85rem}
+#fmn{position:relative;flex:none;width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px var(--sh)}#fmn svg{width:1.6rem;height:1.6rem}#fabs.open #fmn{background:var(--gold);color:var(--on)}#rec>h2,#rec .rsec>h3{cursor:pointer;user-select:none}#rec>h2::after,#rec .rsec>h3::before{content:'▾';display:inline-block;color:var(--mute);font-size:.8em;transition:transform .15s}#rec>h2::after{float:right}#rec .rsec>h3::before{margin-right:.4rem}#rec .rsec>h3{display:flex!important;align-items:center;justify-content:flex-start!important}#rec .rsec>h3 button{margin-left:auto}#rec.cc>h2::after,#rec .rsec.cc>h3::before{transform:rotate(-90deg)}#rec.cc>:not(h2){display:none}#rec .rsec.cc>:not(h3){display:none}#rec .rsec.cc>h3 button{display:none}
+#flng{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;box-shadow:0 6px 20px var(--sh);font:700 .72rem/1.15 Prompt,sans-serif;padding:0}#flng b{font-weight:700}#flng b.on{color:var(--gold);font-size:.85rem}
 #fsub{display:flex;flex-direction:column-reverse;align-items:center;gap:.7rem}#fsub[hidden]{display:none}#fabs:not(.open):has(#fcnt2:not(:empty)) #fmn::after{content:'';position:absolute;top:.1rem;right:.1rem;width:.8rem;height:.8rem;border-radius:50%;background:#d33}
 #fabs{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column-reverse;align-items:center;gap:.7rem}#fbfab{position:relative;flex:none;width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px var(--sh)}#fbfab svg{width:1.5rem;height:1.5rem}
 #fbp{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:1rem}#fbp[hidden]{display:none}#fbpc{max-width:34rem;width:100%;max-height:92vh;overflow:auto;margin:0}.fbh{display:flex;justify-content:space-between;align-items:center}.fbh h2{margin:0}.fbh button{border:1px solid var(--line);background:transparent;color:var(--navy);border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.1rem;cursor:pointer}
@@ -241,7 +242,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.5.202612202023</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.10.5.202612202024</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -1022,6 +1023,17 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
   $('dclr').onclick=()=>{$('yr').value='';$('dq').value='';$('dqn').innerHTML='';domSel.clear();monSel.clear();patSel=null;pick=-1;$('n').value='0';$('df').value=$('dt').value=$('ls').value=$('ln').value='';render()};
   $('df').min=$('dt').min=all[all.length-1].date;$('df').max=$('dt').max=all[0].date;render();ntTick();autoCheck();
 }).catch(e=>{$('range').textContent='โหลดข้อมูลไม่สำเร็จ: '+e;$('sfeed').textContent='เชื่อมต่อไม่สำเร็จ ('+e+') · ลองรีเฟรชหน้า'});
+</script>
+<script>
+// การ์ด "งวดนี้ซื้อหรือยัง?" หุบได้ · หัวข้อย่อย (AI ต่าง ๆ) หุบเป็นค่าเริ่มต้น
+(()=>{const r=document.getElementById('rec');if(!r)return;
+const heads=()=>[r.querySelector(':scope>h2'),...r.querySelectorAll('.rsec>h3')];
+const sync=()=>heads().forEach(h=>{if(!h)return;const t=h.tagName=='H2'?r:h.parentElement;h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded',!t.classList.contains('cc'))});
+r.querySelectorAll('.rsec').forEach(x=>x.classList.add('cc'));sync();
+const tog=h=>{const t=h.tagName=='H2'?r:h.parentElement;t.classList.toggle('cc');sync()};
+r.addEventListener('click',e=>{const h=e.target.closest('#rec>h2,#rec .rsec>h3');if(h&&!e.target.closest('button'))tog(h)});
+r.addEventListener('keydown',e=>{const h=e.target.closest('#rec>h2,#rec .rsec>h3');if(h&&e.target==h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();tog(h)}});
+})();
 </script>
 <script>
 // ภาษา TH/EN: แปลโดยแทนข้อความไทยที่ตรงกันเป๊ะด้วยพจนานุกรม (ข้อความที่ยังไม่มีในพจนานุกรมจะเป็นไทยต่อไป) · เพิ่มคำใหม่ได้ที่ EN
