@@ -241,14 +241,14 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210112</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210113</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t6">ตรวจ</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
   <div id="fbk" hidden></div><div id="fabs"><button id="fmn" type="button" aria-label="เมนูลัด" aria-expanded="false" aria-controls="fsub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button><div id="fsub" hidden><button id="flng" type="button" aria-label="ภาษา"></button><button id="ffab" type="button" aria-label="เปิดตัวกรอง" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/></svg><em id="fcnt2"></em></button><button id="fbfab" type="button" aria-label="ส่งความเห็น" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L5 21.5V18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 5v2h10V8zm0 4v2h7v-2z"/></svg></button></div></div>
   <aside id="filter" class="card" aria-label="ตัวกรอง"><button id="ftog" type="button" aria-label="ปิดตัวกรอง"><span>ตัวกรอง <span id="fcnt"></span></span><span>✕</span></button>
   <div id="fbody"><div class="fgs">
-    <div class="fg"><h3>งวด / ช่วงข้อมูล</h3><div class="fl"><label>เลือกงวด <select id="dq"><option value="">— ไม่เลือก —</option></select><div id="dqn" aria-live="polite"></div></label><label>ปี (ย้อนหลัง) <select id="yr"><option value="">ทุกปี</option></select></label><label>ช่วงข้อมูล <select id="n"><option value="0">ทั้งหมด</option><option value="100">100 งวดล่าสุด</option><option value="50">50 งวดล่าสุด</option><option value="24">24 งวดล่าสุด</option></select></label></div></div>
+    <div class="fg"><h3>งวด / ช่วงข้อมูล</h3><div class="fl"><label>เลือกงวด <select id="dq"><option value="">— ไม่เลือก —</option></select><div id="dqn" aria-live="polite"></div></label><label>ปี (ย้อนหลัง) <select id="yr"><option value="">ทุกปี</option></select></label><label>ปีนักษัตร <select id="zy"><option value="">ทุกปีนักษัตร</option><option value="0">🐭 ชวด</option><option value="1">🐮 ฉลู</option><option value="2">🐯 ขาล</option><option value="3">🐰 เถาะ</option><option value="4">🐲 มะโรง</option><option value="5">🐍 มะเส็ง</option><option value="6">🐴 มะเมีย</option><option value="7">🐐 มะแม</option><option value="8">🐵 วอก</option><option value="9">🐔 ระกา</option><option value="10">🐶 จอ</option><option value="11">🐷 กุน</option></select></label><label>ช่วงข้อมูล <select id="n"><option value="0">ทั้งหมด</option><option value="100">100 งวดล่าสุด</option><option value="50">50 งวดล่าสุด</option><option value="24">24 งวดล่าสุด</option></select></label></div></div>
     <div class="fg"><h3>ช่วงวันที่</h3><div class="fl"><label>ตั้งแต่วันที่ <input type="date" id="df"></label><label>ถึงวันที่ <input type="date" id="dt"></label></div></div>
     <div class="fg"><h3>ข้างขึ้น / แรม</h3><div class="fl"><label>ข้างขึ้น / แรม <select id="ls"><option value="">ทั้งหมด</option><option value="ขึ้น">ข้างขึ้น</option><option value="แรม">ข้างแรม</option></select></label><label>ค่ำ <select id="ln"></select></label></div></div>
   </div><div class="fact"><button id="dclr" type="button">ล้างตัวกรอง</button></div></div></aside>
@@ -522,6 +522,7 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
     if(ls)C.push(['ข้าง'+ls,L=>L.filter(x=>x.lu.s==ls)]);
     if(ln)C.push([ln+' ค่ำ',L=>L.filter(x=>x.lu.n==+ln)]);
     if($('yr').value)C.push(['ปี '+(+$('yr').value+543),L=>L.filter(x=>x.date.slice(0,4)==$('yr').value)]);
+    if($('zy').value)C.push(['ปี'+$('zy').selectedOptions[0].textContent.slice(3),L=>L.filter(zyOk)]);
     if(df||dt)C.push(['ช่วงวันที่',L=>L.filter(x=>(!df||x.date>=df)&&(!dt||x.date<=dt))]);
     if(nn)C.push(['ช่วง '+nn+' งวดล่าสุด',L=>L.slice(0,nn)]);
     if(patSel)C.push(['รูปแบบ '+patSel,L=>L,1]);
@@ -897,12 +898,14 @@ function pgHtml(cur,tot,att){const s=Math.max(0,Math.min(cur-2,tot-5)),e=Math.mi
   return b+`<button ${att} data-d="1" aria-label="หน้าถัดไป" ${cur>=tot-1?'disabled':''}>▶</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;const k=b.dataset.pg;PGS[k]='go' in b.dataset?+b.dataset.go:PGS[k]+ +b.dataset.d;pshow(k)});
 const topN=(map,n)=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,n);
+// ปีนักษัตรของงวด (เปลี่ยนวันที่ 1 ม.ค. ใช้ปี ค.ศ.) · ค่า zy = 0..11 เริ่มชวด
+function zyOk(d){const z=$('zy').value;return z===''||((+d.date.slice(0,4)-4)%12+12)%12==+z}
 function render(){
   let f=$('df').value,t=$('dt').value;if(f&&t&&f>t)[f,t]=[t,f];
-  const ls=$('ls').value,ln=$('ln').value,base=all.filter(d=>(!f||d.date>=f)&&(!t||d.date<=t)&&(!ls||d.lu.s==ls)&&(!ln||d.lu.n==+ln)&&(!$('yr').value||d.date.slice(0,4)==$('yr').value)),base2=base.filter(d=>(!domSel.size||domSel.has(+d.date.slice(8)))&&(!monSel.size||monSel.has(+d.date.slice(5,7)))),n=+$('n').value,R=n?base2.slice(0,n):base2;
+  const ls=$('ls').value,ln=$('ln').value,base=all.filter(d=>(!f||d.date>=f)&&(!t||d.date<=t)&&(!ls||d.lu.s==ls)&&(!ln||d.lu.n==+ln)&&(!$('yr').value||d.date.slice(0,4)==$('yr').value)&&zyOk(d)),base2=base.filter(d=>(!domSel.size||domSel.has(+d.date.slice(8)))&&(!monSel.size||monSel.has(+d.date.slice(5,7)))),n=+$('n').value,R=n?base2.slice(0,n):base2;
   // นับแบบไขว้: จำนวนของ 'วันที่' นับเฉพาะเดือนที่เลือก และจำนวนของ 'เดือน' นับเฉพาะวันที่ที่เลือก ไม่งั้นเลขบนปุ่มไม่ตรงกับผลที่ได้
   domCnt={};base.filter(d=>!monSel.size||monSel.has(+d.date.slice(5,7))).forEach(d=>{const k=+d.date.slice(8);domCnt[k]=(domCnt[k]||0)+1});drawDom();monCnt={};base.filter(d=>!domSel.size||domSel.has(+d.date.slice(8))).forEach(d=>{const k=+d.date.slice(5,7);monCnt[k]=(monCnt[k]||0)+1});drawMon();
-  const af=[n,f,t,ls,ln,$('yr').value].filter(Boolean).length+(domSel.size?1:0)+(monSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=$('fcnt2').textContent=af||'';
+  const af=[n,f,t,ls,ln,$('yr').value,$('zy').value].filter(Boolean).length+(domSel.size?1:0)+(monSel.size?1:0)+(patSel?1:0)+(pick>=0?1:0);act=af>0;$('fcnt').textContent=$('fcnt2').textContent=af||'';
   dayCount=Array(7).fill(0);R.forEach(d=>dayCount[new Date(d.date+'T00:00').getDay()]++);
   const D=pick<0?R:R.filter(d=>new Date(d.date+'T00:00').getDay()==pick);
   $('range').textContent=(D.length?`${D.length} งวด · ${th(D[D.length-1].date)} – ${th(D[0].date)}`:'ไม่มีงวดในช่วงที่เลือก')+(pick<0?'':` · เฉพาะวัน${DAYS[pick][1]}`)+(domSel.size?` · วันที่ ${[...domSel].sort((a,b)=>a-b).join(', ')}`:'')+(monSel.size?` · เดือน ${[...monSel].sort((a,b)=>a-b).map(m=>MON[m-1]).join(' ')}`:'')+(ls||ln?` · ${ls?'ข้าง'+ls:''}${ln?(ls?' ':'')+ln+' ค่ำ':''}`:'');
@@ -1031,14 +1034,14 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
   if(ckL.length||n3L.length){legacyMove(ckL,n3L,localStorage.getItem('ckpr')||'');try{['ck','n3','ckpr'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
   syncL();ckTabs();ckPrize();
   $('yr').innerHTML+=[...new Set(all.map(d=>d.date.slice(0,4)))].map(y=>`<option value="${y}">พ.ศ. ${+y+543}</option>`).join('');
-  $('yr').onchange=$('df').onchange=$('dt').onchange=$('ls').onchange=$('ln').onchange=render;
+  $('zy').onchange=$('yr').onchange=$('df').onchange=$('dt').onchange=$('ls').onchange=$('ln').onchange=render;
   // เลือกงวด = ตั้งตัวกรองตามวันที่ วัน ข้างขึ้น/แรม ค่ำ ของงวดนั้นอัตโนมัติ
   setNd(); // งวดที่กำลังจะออก ยังไม่มีผลรางวัล
   aiRender();
   $('dq').innerHTML+=`<option value="${nd.date}">งวดที่กำลังจะออก · ${th(nd.date)}</option>`+all.map((d,i)=>`<option value="${d.date}">${i?'':'งวดก่อนหน้า · '}${th(d.date)}</option>`).join('');
   $('dq').onchange=()=>{const d=$('dq').value==nd.date?nd:all.find(x=>x.date==$('dq').value);if(!d)return;
     domSel=new Set([+d.date.slice(8)]);pick=S.wk?new Date(d.date+'T00:00').getDay():-1;patSel=null;
-    $('yr').value='';$('ls').value=d.lu.s;$('ln').value=d.lu.n;$('n').value='0';$('df').value=$('dt').value='';render();chk(d)};
+    $('yr').value='';$('zy').value='';$('ls').value=d.lu.s;$('ln').value=d.lu.n;$('n').value='0';$('df').value=$('dt').value='';render();chk(d)};
   // ตรวจความคลาดเคลื่อนของงวดที่เลือก: วันเลื่อน / ค่ำใกล้รอยต่อ / ข้อมูลรางวัลไม่ครบหรือไม่ตรงกัน
   const chk=d=>{const w=[],dd=+d.date.slice(8);
     if(dd!=1&&dd!=16)w.push('งวดเลื่อน: ออกวันที่ '+dd+' ไม่ใช่วันที่ 1 หรือ 16');
@@ -1047,7 +1050,7 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
     if(L.length)w.push('ข้อมูลรางวัลไม่ครบ: '+L.join(', '));
     if(!d.pending&&!/^\d{6}$/.test(d.first))w.push('เลขรางวัลที่ 1 ผิดรูปแบบ');if(!d.pending&&!/^\d{2}$/.test(d.last2))w.push('เลขท้าย 2 ตัวผิดรูปแบบ');
     $('dqn').innerHTML=(d.pending?'<div class="dqo">ประเมินการออก · ใช้วันที่ วัน และค่ำของงวดนี้กรองสถิติในอดีต</div>':'')+(w.length?w.map(x=>'<div class="dqw">⚠ '+x+'</div>').join(''):d.pending?'':'<div class="dqo">✓ ไม่พบความคลาดเคลื่อน</div>')};
-  $('dclr').onclick=()=>{$('yr').value='';$('dq').value='';$('dqn').innerHTML='';domSel.clear();monSel.clear();patSel=null;pick=-1;$('n').value='0';$('df').value=$('dt').value=$('ls').value=$('ln').value='';render()};
+  $('dclr').onclick=()=>{$('yr').value='';$('zy').value='';$('dq').value='';$('dqn').innerHTML='';domSel.clear();monSel.clear();patSel=null;pick=-1;$('n').value='0';$('df').value=$('dt').value=$('ls').value=$('ln').value='';render()};
   $('df').min=$('dt').min=all[all.length-1].date;$('df').max=$('dt').max=all[0].date;render();ntTick();autoCheck();
 }).catch(e=>{$('range').textContent='โหลดข้อมูลไม่สำเร็จ: '+e;$('sfeed').textContent='เชื่อมต่อไม่สำเร็จ ('+e+') · ลองรีเฟรชหน้า'});
 </script>
