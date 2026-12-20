@@ -21,7 +21,7 @@ document.documentElement.innerHTML='<body style="font-family:sans-serif;padding:
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>THE Lottery Statistics (TH)</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('ui')=='2'){document.documentElement.dataset.ui='v2';var l=document.createElement('link');l.rel='stylesheet';l.id='uiv2';l.href='ui-v2.css';document.head.appendChild(l)}}catch(e){}</script>
+<script>var uiv;try{uiv=localStorage.getItem('ui')}catch(e){}try{if(uiv!='1'){document.documentElement.dataset.ui='v2';var l=document.createElement('link');l.rel='stylesheet';l.id='uiv2';l.href='ui-v2.css';document.head.appendChild(l)}}catch(e){}</script>
 <style>a{color:var(--lnk)}:root{color-scheme:dark}:is([data-theme=light],[data-theme^=l-]){color-scheme:light}
 :root{--red:#ff4d6d;--gold:#3ddc84;--gr:61,220,132;--on:#032111;--bdbg:#ff3b30;--bdtx:#fff;--navy:#f4f4f4;--bg:#060b16;--card:#0d1526;--line:#1b2840;--mute:#8393ad;--hbg:#060b16;--inp:#091020;--nbg:#131d33;--ntx:#cfcfcf;--lnk:#fff;--sh:#000a}
 [data-theme=gold]{--gold:#e6b450;--gr:230,180,80;--on:#1a1200;--bg:#0a0a0a;--card:#141414;--line:#2a2a2a;--mute:#9a9a92;--hbg:#0a0a0a;--inp:#0f0f0f;--nbg:#1d1d1d}
@@ -193,7 +193,7 @@ header{border-bottom:1px solid var(--line)}
 .cmpt{border-collapse:collapse;width:100%;font-size:.85rem;white-space:nowrap}.cmpt th,.cmpt td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:right}.cmpt th:first-child,.cmpt td:first-child{text-align:left}.cmpt th{font-weight:600;color:var(--mute);font-size:.75rem}.cmpt .g{color:#3ddc84}.cmpt .r{color:#ff4d6d}
 .cwrap{display:block}#cmain{min-width:0;display:flex;flex-direction:column;gap:1rem}#cmain>.card{margin:0}
 #bdb{justify-content:center}#bdb .dg{flex:1;min-width:0;max-width:2.8rem;width:auto;height:3rem;font-size:1.3rem}#bdb .dg:nth-child(2),#bdb .dg:nth-child(4){margin-right:.6rem}
-#uipick{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}#uipick[hidden]{display:none}#uipc{max-width:40rem;width:100%;margin:0}#uipc h2{margin:0 0 .3rem}.uig{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}.uib{display:flex;flex-direction:column;gap:.4rem;text-align:left;padding:1rem;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--navy);font:inherit;cursor:pointer}.uib:hover,.uib:focus-visible{border-color:var(--gold)}.uib b{font-size:1.1rem}.uib small{color:var(--mute);line-height:1.5}.uib em{font-style:normal;color:var(--gold);font-size:.8rem}@media(max-width:520px){.uig{grid-template-columns:1fr}}#intro{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:1rem}#intro[hidden]{display:none}#introc{max-width:40rem;width:100%;margin:0;padding:1.8rem 2rem;max-height:90vh;overflow:auto}#introc h2{margin:0 0 1rem;font-size:1.6rem}.irow{display:flex;flex-direction:column;gap:.8rem;margin-top:.9rem}.irow label{display:flex;flex-direction:column;gap:.3rem;font-weight:600}.irow input,.irow select{min-height:42px;font-size:1rem}#introc .srow{margin-top:.4rem}
+#intro{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:1rem}#intro[hidden]{display:none}#introc{max-width:40rem;width:100%;margin:0;padding:1.8rem 2rem;max-height:90vh;overflow:auto}#introc h2{margin:0 0 1rem;font-size:1.6rem}.irow{display:flex;flex-direction:column;gap:.8rem;margin-top:.9rem}.irow label{display:flex;flex-direction:column;gap:.3rem;font-weight:600}.irow input,.irow select{min-height:42px;font-size:1rem}#introc .srow{margin-top:.4rem}
 .il{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem;font-size:1.05rem;line-height:1.55}.il li{padding:.55rem .9rem;background:var(--bg);border:1px solid var(--line);border-radius:12px}#introc .rbt2{margin-top:1.4rem}#introc .sbtn{min-height:44px;padding:.6rem 1.3rem}@media(max-width:600px){#introc{padding:1.2rem}.il{font-size:1rem}}.idots{display:flex;gap:.4rem;justify-content:center;margin:1rem 0 .2rem}.idots i{width:.5rem;height:.5rem;border-radius:50%;background:var(--line)}.idots i.on{background:var(--gold)}#introc .sbtn.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
 .pkc .rbt2,#rfq .rbt2{justify-content:flex-start}.pkc>div:last-child .rbt2{justify-content:center}.pkc .pk{font-size:1.5rem;letter-spacing:.12em}.rsec{border-top:1px solid var(--line);margin-top:1rem;padding-top:.8rem}.rsec h3{margin:0 0 .3rem;font-size:1rem}.pk{font:700 2rem Prompt,sans-serif;letter-spacing:.25em;color:var(--gold);text-align:center;margin:.6rem 0}.rbt2{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0 0}
 .hi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin:.6rem 0}.hi .hh{display:flex;justify-content:space-between;align-items:center;gap:.4rem .8rem;flex-wrap:wrap;margin:0}.hi:not(.cl) .hh{margin-bottom:.6rem}.hi .hh>b{font-size:.9rem}.hi .g{color:var(--gold)}.hi .r{color:var(--red)}.hi .ckc{margin:.15rem .2rem .15rem 0}.hi .ckc .nm{font-size:.95rem}
@@ -243,7 +243,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210140</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210144</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t6">ตรวจ</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -305,7 +305,7 @@ footer{padding-bottom:8rem}
     <div class="srow"><div><b>สำรองข้อมูล</b><small id="sbk">บันทึกใบที่ซื้อ ยอดจ่าย และการตั้งค่าเป็นไฟล์ .json เอาไปนำเข้าในเครื่องอื่นได้</small></div><span style="display:flex;gap:.5rem"><button id="sexp" class="sbtn">ส่งออก</button><button id="simp" class="sbtn">นำเข้า</button><input id="sfile" type="file" accept=".json,application/json" hidden></span></div>
   </div>
   <div class="card" id="set"><h2>การแสดงผล</h2>
-    <div class="srow"><div><b>หน้าตาเว็บ</b><small>ฟังก์ชันเหมือนกัน เปลี่ยนเฉพาะหน้าตา</small></div><select id="sui"><option value="1">แบบเดิม</option><option value="2">แบบใหม่ (V2)</option></select></div>
+    <div class="srow"><div><b>หน้าตาเว็บ</b><small>ฟังก์ชันเหมือนกัน เปลี่ยนเฉพาะหน้าตา</small></div><select id="sui"><option value="2">แบบใหม่ (V2)</option><option value="1">แบบเดิม</option></select></div>
     <div class="srow"><div><b>โหมดสี</b><small>เลือกชุดสีของทั้งเว็บ รวมแถบแท็บ</small></div><select id="sth"><optgroup label="มืด"><option value="dark">มืด</option><option value="gold">ดำ-ทอง (ค่าเริ่มต้น)</option><option value="mono">ดำ-ขาว</option></optgroup><optgroup label="สว่าง"><option value="light">สว่าง (ค่าเริ่มต้น)</option><option value="l-orange">สว่าง · ส้ม</option><option value="l-mono">สว่าง · ขาว-ดำ</option></optgroup></select></div>
     <div class="srow"><div><b>ราคาสลาก 6 หลักต่อใบ (เริ่มต้น)</b><small>ใช้คำนวณยอดจ่ายในรายการที่ซื้อ เมื่อไม่ได้ใส่ยอดรวมเอง</small></div><span><input id="ssp" type="number" inputmode="numeric" min="0"> บาท</span></div>
     <div class="srow"><div><b>ราคา N3 ต่อใบ</b><small>ใช้แสดงยอดรวมของใบ N3 (ไม่รวมในยอดจ่ายของสลาก 6 หลัก)</small></div><span><input id="snp" type="number" inputmode="numeric" min="0"> บาท</span></div>
@@ -351,7 +351,6 @@ footer{padding-bottom:8rem}
     <input id="fbh" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <div class="rbt2"><button id="fbs" class="sbtn on" type="button">ส่งความเห็น</button></div><div id="fbr" class="sub" aria-live="polite"></div></div>
   </div></div>
-<div id="uipick" hidden role="dialog" aria-modal="true" aria-label="เลือกหน้าตาเว็บ"><div class="card" id="uipc"><h2>เลือกหน้าตาที่ชอบ</h2><div class="sub">ฟังก์ชันเหมือนกันทุกอย่าง เปลี่ยนภายหลังได้ที่ ตั้งค่า &gt; การแสดงผล</div><div class="uig"><button type="button" class="uib" data-pick="1"><b>แบบเดิม</b><small>หัวเว็บใหญ่ แท็บอยู่ด้านบน (มือถือเป็นเมนู ☰) การ์ดมีกรอบชัด</small><em>ที่คุ้นเคย</em></button><button type="button" class="uib" data-pick="2"><b>แบบใหม่ (V2)</b><small>หัวเว็บบาง แท็บเส้นใต้ · มือถือแท็บอยู่ล่างจอพร้อมไอคอน การ์ดนุ่ม ปุ่มใหญ่กดง่าย</small><em>ทดลองใช้ · ปรับเยอะ</em></button></div></div></div>
 <div id="intro" hidden role="dialog" aria-modal="true" aria-label="แนะนำการใช้งาน"><div class="card" id="introc"></div></div>
 <footer><div>© 2026 Skydark Project · สงวนลิขสิทธิ์ ห้ามคัดลอกหรือนำไปเผยแพร่ซ้ำโดยไม่ได้รับอนุญาต</div>ข้อมูลจาก <a href="https://github.com/commission888/lotto-thai-feed">lotto-thai-feed</a> (คัดลอกจาก GLO) ตั้งแต่ 16 ธ.ค. 2559 — ไม่ใช่ข้อมูลทางการ · ข้างขึ้น/แรมคำนวณจากตำแหน่งดวงจันทร์ ณ 06:00 น. อาจต่างจากปฏิทินจันทรคติไทย ±1 วัน</footer>
 <aside id="drawer" aria-hidden="true" aria-label="รายละเอียดเลข"><button id="dclose" aria-label="ปิด">✕</button><div id="dbody"></div></aside>
@@ -778,9 +777,9 @@ $('intro').onclick=e=>{const b=e.target.closest('[data-i]'),k=b&&b.dataset.i;if(
 document.addEventListener('keydown',e=>{if(!$('intro').hidden&&e.key=='Escape')introHide()});
 $('sintro').onclick=()=>introShow(0);
 function setUi(v){try{localStorage.setItem('ui',v)}catch(e){}const h=document.documentElement;let l=$('uiv2');if(v=='2'){h.dataset.ui='v2';if(!l){l=document.createElement('link');l.rel='stylesheet';l.id='uiv2';l.href='ui-v2.css';document.head.appendChild(l)}}else{delete h.dataset.ui;if(l)l.remove()}$('sui').value=v=='2'?'2':'1'}
-$('sui').value=document.documentElement.dataset.ui=='v2'?'2':'1';$('sui').onchange=()=>setUi($('sui').value);
-$('uipick').onclick=e=>{const b=e.target.closest('button[data-pick]');if(!b)return;setUi(b.dataset.pick);$('uipick').hidden=true;try{if(!localStorage.getItem('intro'))introShow(0)}catch(x){}};
-try{if(!localStorage.getItem('ui'))$('uipick').hidden=false;else if(!localStorage.getItem('intro'))introShow(0)}catch(e){introShow(0)}
+$('sui').value=document.documentElement.dataset.ui=='v2'?'2':'1'; // ค่าเริ่มต้น = V2 (ไม่มีค่า ui ก็ถือเป็น V2)
+$('sui').onchange=()=>setUi($('sui').value);
+try{if(!localStorage.getItem('intro'))introShow(0)}catch(e){introShow(0)}
 try{if(localStorage.getItem('intro')&&!localStorage.getItem('fbHint')){localStorage.setItem('fbHint','1');setTimeout(()=>toast('💬 อยากแนะนำหรืออยากได้อะไรเพิ่มเติม ใส่ในคำแนะนำได้เลยนะ · กดปุ่ม ⋯ มุมขวาล่าง > ส่งความเห็น'),2500)}}catch(e){}
 // แท็บสถิติ: กดหัวข้อการ์ดเพื่อหุบ/ขยาย (ยกเว้นตารางความถี่)
 document.querySelectorAll('#t1 .side h2').forEach(h=>{h.tabIndex=0;h.setAttribute('role','button')});
@@ -1066,7 +1065,7 @@ fetch(URL_).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
 </script>
 <script>
 // การ์ดทั่วไปหุบ/กางได้ด้วยการกดหัวข้อ (การ์ดที่มีระบบหุบของตัวเองอยู่แล้วไม่ยุ่ง: งวดนี้ซื้อหรือยัง?, ตั้งค่า, การ์ดข้างในสถิติ)
-(()=>{const cs=[...document.querySelectorAll('.card')].filter(c=>c.id!='rec'&&!c.classList.contains('side')&&!c.closest('#t4')&&!c.closest('#rep,#fbp,#drawer,#intro,#uipick')&&c.querySelector('h2'));
+(()=>{const cs=[...document.querySelectorAll('.card')].filter(c=>c.id!='rec'&&!c.classList.contains('side')&&!c.closest('#t4')&&!c.closest('#rep,#fbp,#drawer,#intro')&&c.querySelector('h2'));
 for(const c of cs){const h=c.querySelector('h2');let head=h;while(head.parentElement!=c)head=head.parentElement;if(head==c)continue;
  head.classList.add('cch');h.dataset.cc='1';h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded',!c.classList.contains('cc'));const v=document.createElement('span');v.className='cchev';v.textContent='▾';v.setAttribute('aria-hidden','true');head.appendChild(v)}
 const tog=h=>{const c=h.closest('.card');c.classList.toggle('cc');h.setAttribute('aria-expanded',!c.classList.contains('cc'))};
