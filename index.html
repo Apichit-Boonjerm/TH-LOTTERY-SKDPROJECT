@@ -43,7 +43,7 @@ select{font:inherit;border-radius:10px;border:1px solid var(--line);background:v
 .heat small{font-size:.65em;opacity:.8}
 .rbt{display:flex;gap:.6rem;margin:.8rem 0}.rbt button{flex:1;padding:.7rem;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--navy);font:600 .95rem Prompt,sans-serif;cursor:pointer}
 .rbt button.cl{background:var(--nbg);color:var(--mute);cursor:not-allowed;border-color:var(--line)}.rbt button:hover{border-color:var(--gold)}.rbt button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}.rbt button[data-b="0"].on{background:#ff3b30;border-color:#ff3b30;color:#fff}.rbt button[data-b="0"]:hover{border-color:#ff3b30}
-.rn span.pin{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.rn span.pin em{display:block;font-style:normal;font-size:.68rem;font-weight:700;color:var(--gold)}.fst{display:inline-block;margin-left:.3rem;padding:.1rem .55rem;border-radius:99px;background:#2563eb;color:#fff;font-weight:700;font-size:.72rem;vertical-align:middle}.fst.on{background:#16a34a}.rg{margin:.7rem 0 .3rem;font-size:.8rem;color:var(--mute)}.rn{display:flex;gap:.4rem}.rn span{flex:1;text-align:center}.rn small b{color:var(--gold)}.rn span{background:var(--nbg);border:1px solid var(--line);border-radius:12px;padding:.4rem .6rem;font-weight:700;font-size:1.3rem;letter-spacing:.08em}.rn small{display:block;font-size:.62rem;font-weight:400;color:var(--mute);letter-spacing:0;text-align:center}
+.rn span.pin{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.rn span.pin em{display:block;font-style:normal;font-size:.68rem;font-weight:700;color:var(--gold)}.rn span.addt{cursor:pointer}.rn span.addt:hover{border-color:var(--gold)}.rn span em.ok{display:block;font-style:normal;font-size:.68rem;font-weight:700;color:var(--gold)}.fst{display:inline-block;margin-left:.3rem;padding:.1rem .55rem;border-radius:99px;background:#2563eb;color:#fff;font-weight:700;font-size:.72rem;vertical-align:middle}.fst.on{background:#16a34a}.rg{margin:.7rem 0 .3rem;font-size:.8rem;color:var(--mute)}.rn{display:flex;gap:.4rem}.rn span{flex:1;text-align:center}.rn small b{color:var(--gold)}.rn span{background:var(--nbg);border:1px solid var(--line);border-radius:12px;padding:.4rem .6rem;font-weight:700;font-size:1.3rem;letter-spacing:.08em}.rn small{display:block;font-size:.62rem;font-weight:400;color:var(--mute);letter-spacing:0;text-align:center}
 .rcol{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.rcol>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem}@media(max-width:700px){.rcol{grid-template-columns:1fr}}
 .rw{margin-top:.9rem;font-size:.78rem;color:var(--mute);line-height:1.5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:700px){.two{grid-template-columns:1fr}}
@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210057</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210059</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -747,7 +747,11 @@ function bdCb(){const d=bdNum();if(d.length<8)return;let y=+d.slice(4);if(y>2400
 const astTog=()=>{const h=$('astb').hidden=!$('astb').hidden;$('astx').textContent=h?'▸':'▾';$('asth').setAttribute('aria-expanded',!h)};
 $('asth').onclick=astTog;$('asth').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();astTog()}};
 // รูปแบบ: เลขท้าย 2 ตัว 3 ชุด · เลขท้าย 3 ตัว 3 ชุด (เก็บเป็น N3 ได้) · เลข 6 หลัก 1 ชุด
-const pickHtml=x=>`<div class="rcol pkc"><div><div class="rg">2 ตัวท้าย</div><div class="rbt2">${x.d2.map(n=>`<span class="sbtn">${n}</span>`).join('')}</div><div class="rg">3 ตัวท้าย (กดเก็บเป็น N3)</div><div class="rbt2">${x.d3.map(n=>`<button class="sbtn" data-add="${n}">${n}</button>`).join('')}</div></div><div><div class="rg">6 หลัก</div><div class="pk">${x.n6}</div><div class="rbt2"><button class="sbtn" data-add="${x.n6}">เก็บเลข 6 หลักนี้</button></div></div></div>${x.why?`<div class="sub">${esc(x.why)}</div>`:''}`;
+// เลขแนะนำแสดงเป็นกล่องเหมือนการ์ดสถิติ: เลข + ออกกี่ครั้ง + % ของงวด (2/3 ตัว = เลขที่ออกจริงในงวดทั้งหมด · 6 หลัก = ถูกรางวัลกี่งวด) · แตะเลข 3/6 หลักเพื่อเก็บ
+const occ=n=>{let c=0;if(n.length==2)c=all.filter(d=>d.last2==n).length;else if(n.length==3)all.forEach(d=>{c+=[...d.front3,...d.back3].filter(k=>k==n).length});else c=all.filter(d=>ckPay(n,d)>0).length;return[c,all.length||1]};
+const pkT=(n,add)=>{const[c,N]=occ(n);return`<span${add?` class="addt" data-add="${n}" role="button" tabindex="0"`:''}>${n}<small>${n.length==6?'ถูกรางวัล':'ออก'} ${c} ครั้ง</small><small><b>${(c/N*100).toFixed(1)}%</b> ของงวด</small></span>`},
+pkP=a=>a.length<3?'<span class="em">-<small>&nbsp;</small><small>&nbsp;</small></span>'.repeat(3-a.length):'';
+const pickHtml=x=>`<div class="rg">2 ตัวท้าย</div><div class="rn">${x.d2.map(n=>pkT(n)).join('')}${pkP(x.d2)}</div><div class="rg">3 ตัว (แตะเลขเพื่อเก็บเป็น N3)</div><div class="rn">${x.d3.map(n=>pkT(n,1)).join('')}${pkP(x.d3)}</div><div class="rg">6 หลัก (แตะเลขเพื่อเก็บ)</div><div class="rn">${pkT(x.n6,1)}</div>${x.why?`<div class="sub">${esc(x.why)}</div>`:''}`;
 // การ์ดเลขแนะนำ: ① AI จากสถิติ = บล็อก "ออกบ่อยที่สุด / เข้าเงื่อนไข" ใน reco() ② สุ่ม · เก็บลงประวัติของงวดที่กำลังจะออก
 const rnd10=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return[...a].map(x=>x%10).join('')};
 const rs=(n,k)=>{const q=new Set();while(q.size<k)q.add(rnd10().slice(0,n));return[...q]},rndSet=()=>({d2:rs(2,3),d3:rs(3,3),n6:rnd10(),why:''});let aiR=rndSet();
@@ -824,7 +828,8 @@ const sxTog=()=>{const o=$('sxb').hidden;$('sxb').hidden=!o;$('sxh').setAttribut
 $('ssm').onchange=()=>{S.sum=$('ssm').checked;sSave();featApply()};
 $('sast').onchange=()=>{S.astro=$('sast').checked;sSave();featApply()};
 $('spat').onchange=$('swk').onchange=()=>{S.pat=$('spat').checked;S.wk=$('swk').checked;sSave();featApply()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc,#rfq')){hAddN(nd.date,b.dataset.add);if(!b.textContent.endsWith('✓'))b.textContent+=' ✓';return}
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('.rn span[data-add]')){e.preventDefault();e.target.click()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&b.closest('#rndc,#astc,#rfq')){hAddN(nd.date,b.dataset.add);if(!b.dataset.ok){b.dataset.ok=1;b.insertAdjacentHTML('beforeend','<em class="ok">✓ เก็บแล้ว</em>')}return}
   if(e.target.id=='rndb'){aiR=rndSet();aiRender()}});
 // เทียบกับไฟล์ของคนอื่น: อ่านอย่างเดียว เก็บในหน่วยความจำ ไม่แตะ HL/ckL/localStorage
 let CMP=[];const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
