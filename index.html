@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210106</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210107</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t6">ตรวจ</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -774,7 +774,7 @@ $('intro').onclick=e=>{const b=e.target.closest('[data-i]'),k=b&&b.dataset.i;if(
 document.addEventListener('keydown',e=>{if(!$('intro').hidden&&e.key=='Escape')introHide()});
 $('sintro').onclick=()=>introShow(0);
 try{if(!localStorage.getItem('intro'))introShow(0)}catch(e){introShow(0)}
-try{if(localStorage.getItem('intro')&&!localStorage.getItem('fbHint')){localStorage.setItem('fbHint','1');setTimeout(()=>toast('💬 อยากได้ความเห็นไปพัฒนาต่อ · กดปุ่ม ⋯ มุมขวาล่าง > ส่งความเห็น'),2500)}}catch(e){}
+try{if(localStorage.getItem('intro')&&!localStorage.getItem('fbHint')){localStorage.setItem('fbHint','1');setTimeout(()=>toast('💬 อยากแนะนำหรืออยากได้อะไรเพิ่มเติม ใส่ในคำแนะนำได้เลยนะ · กดปุ่ม ⋯ มุมขวาล่าง > ส่งความเห็น'),2500)}}catch(e){}
 // แท็บสถิติ: กดหัวข้อการ์ดเพื่อหุบ/ขยาย (ยกเว้นตารางความถี่)
 document.querySelectorAll('#t1 .side h2').forEach(h=>{h.tabIndex=0;h.setAttribute('role','button')});
 const t1Tog=h=>h.closest('.card').classList.toggle('cl');
