@@ -241,7 +241,7 @@ footer{padding-bottom:8rem}
 }
 @media(hover:none){select:active{transform:scale(.96)}}
 </style>
-<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210055</div><p id="range" hidden>กำลังโหลด…</p></header>
+<header><h1>THE Lottery Statistics (TH)</h1><div class="pw">Powered by <b>Skydark Project</b></div><div class="ver" id="ver">V.1.11.5.202612210057</div><p id="range" hidden>กำลังโหลด…</p></header>
 <main>
   <div class="toptabs" role="tablist"><button id="burger" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="tabsmenu"><span>☰</span> <b id="burgerl">หน้าแรก</b></button><button role="tab" data-tt="t0" class="on">หน้าแรก</button><button role="tab" data-tt="t2">รางวัล</button><button role="tab" data-tt="t1">สถิติ</button><button role="tab" data-tt="t3">การวิเคราะห์</button><button role="tab" data-tt="t5">ประวัติ</button><button role="tab" data-tt="t4">ตั้งค่า</button></div>
   <div class="card" id="sum" hidden><div class="kpi" id="kpi"></div></div>
@@ -510,6 +510,7 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
   const cnt=L=>{const a=new Map(),b=new Map();L.forEach(x=>{a.set(x.last2,(a.get(x.last2)||0)+1);[...x.front3,...x.back3].forEach(k=>b.set(k,(b.get(k)||0)+1))});return[a,b]};
   const tp=(m,f,N)=>[...m].filter(([k])=>!f||!dimK(k)).sort((p,q)=>q[1]-p[1]||(p[0]<q[0]?-1:1)).slice(0,N||3);
   const sp=(a,N)=>a.map(([k,v])=>`<span>${k}<small>ออก ${v} ครั้ง</small><small><b>${(v/N*100).toFixed(1)}%</b> ของงวด</small></span>`).join('')||'<small>ไม่มีเลข</small>';
+  const sp3=(a,N)=>{const r=sp(a,N);return a.length&&a.length<3?r+'<span class="em">-<small>&nbsp;</small><small>&nbsp;</small></span>'.repeat(3-a.length):r}; // ไม่ครบ 3 ตัวแสดง -
   // เงื่อนไขเรียงตามความสำคัญ ถ้าเลขไม่ครบ 3 ตัดจากท้ายสุดทีละข้อ
   const C=[],ls=$('ls').value,ln=$('ln').value,df=$('df').value,dt=$('dt').value,nn=+$('n').value;
   if(act){
@@ -533,10 +534,9 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
     return pin.map(([k,v])=>`<span class="pin">${k}<small>ออก ${v} ครั้ง</small><small><b>${(v/Ns*100).toFixed(1)}%</b> ของ ${Ns} งวดที่ตรงครบ</small><em>★ ตรงทุกเงื่อนไข</em></span>`).join('')+sp(rest,N2)};
   const pinNote=Rs&&(tp(as2,pfs).length||tp(bs2,pfs).length)?'<div class="rg"><b style="color:var(--gold)">★</b> = ตรงเงื่อนไขครบทุกข้อ ('+Rs.length+' งวด) · ที่เหลือมาจากชุดที่ผ่อนเงื่อนไข</div>':'';
   const lbl=(q?C.slice(0,q).map(c=>c[0]).join(' · '):'ทุกงวด')+(dropped.length?' <b>(ตัดออก: '+dropped.join(', ')+')</b>':'');
-  $('rout').innerHTML='<div class="rcol"><div><div class="rg">ออกบ่อยที่สุด · ทั้งหมด '+all.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp(tp(a1),all.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp(tp(b1),all.length)+'</div></div><div><div class="rg">เข้าเงื่อนไข · '+lbl+' · '+R.length+' งวด <span class="fst '+(act&&q?'on':'')+'">'+(act&&q?'กรองสถิติ':'ยังไม่ได้กรองสถิติ')+'</span></div><div class="rg">2 ตัวท้าย</div><div class="rn">'+mix(as2,a2,Rs&&Rs.length,R.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+mix(bs2,b2,Rs&&Rs.length,R.length)+'</div></div></div>'+pinNote+'<div class="rw">เป็นแค่เลขที่ออกบ่อยในอดีต ไม่ใช่การทำนาย โอกาสถูกของทุกเลขเท่ากัน (2 ตัวท้ายราว 1 ใน 100) หวยเป็นการเสี่ยงโชค ซื้อแล้วอาจไม่ได้อะไรเลย ซื้อเท่าที่เสียได้ และไม่ซื้อก็เป็นทางเลือกที่ดี</div>';
+  $('rout').innerHTML='<div><div class="rg">ออกบ่อยที่สุด · ทั้งหมด '+all.length+' งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">'+sp3(tp(a1),all.length)+'</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">'+sp3(tp(b1),all.length)+'</div></div>'+'<div class="rw">เป็นแค่เลขที่ออกบ่อยในอดีต ไม่ใช่การทำนาย โอกาสถูกของทุกเลขเท่ากัน (2 ตัวท้ายราว 1 ใน 100) หวยเป็นการเสี่ยงโชค ซื้อแล้วอาจไม่ได้อะไรเลย ซื้อเท่าที่เสียได้ และไม่ซื้อก็เป็นทางเลือกที่ดี</div>';
   { // การ์ด "สถิติจากการกรองของคุณ": ตรงตัวกรองครบทุกข้อ (ไม่ผ่อน) top 3 เท่าที่เจอ + ตัดตัวกรองออกทีละข้อ
     const pc=x=>{let c=0;for(;x;x&=x-1)c++;return c};
-    const sp3=(a,N)=>{const r=sp(a,N);return a.length&&a.length<3?r+'<span class="em">-<small>&nbsp;</small><small>&nbsp;</small></span>'.repeat(3-a.length):r};
     const blk=(Cs)=>{const Rx=Cs.reduce((L,c)=>c[1](L),all),[ax,bx]=cnt(Rx),pz=Cs.some(c=>c[2]);return `<div class="rg">2 ตัวท้าย</div><div class="rn">${sp3(tp(ax,pz),Rx.length)}</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">${sp3(tp(bx,pz),Rx.length)}</div>`+(Rx.length?'':'')},
       nr=Cs=>Cs.reduce((L,c)=>c[1](L),all).length;
     const pill=act?'<span class="fst on">กรองสถิติ</span>':'<span class="fst">ยังไม่ได้กรองสถิติ</span>';
@@ -552,7 +552,7 @@ function reco0(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate
     let Y=+all[0].date.slice(0,4),Ry=all.filter(d=>+d.date.slice(0,4)==Y),note='';
     if(Ry.length<3){const P=Y-1,Rp=all.filter(d=>+d.date.slice(0,4)==P);if(Rp.length){note=`<div class="sub" style="color:var(--gold)">ปี ${Y+543} มีเพียง ${Ry.length} งวด จึงใช้ปี ${P+543} แทน</div>`;Y=P;Ry=Rp}}
     const [ay,by]=cnt(Ry);
-    $('ysto').innerHTML=note+`<div class="rg"><b>ปี พ.ศ. ${Y+543}</b> · ${Ry.length} งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">${sp(tp(ay),Ry.length)}</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">${sp(tp(by),Ry.length)}</div>`}
+    $('ysto').innerHTML=note+`<div class="rg"><b>ปี พ.ศ. ${Y+543}</b> · ${Ry.length} งวด</div><div class="rg">2 ตัวท้าย</div><div class="rn">${sp3(tp(ay),Ry.length)}</div><div class="rg">3 ตัว (หน้า/ท้าย)</div><div class="rn">${sp3(tp(by),Ry.length)}</div>`}
 }
 setInterval(reco,30000);
 document.querySelector('.rbt').onclick=e=>{const b=e.target.closest('button');if(!b)return;buy=buy==b.dataset.b?null:b.dataset.b;reco()};
